@@ -5,7 +5,7 @@ import test from 'node:test';
 const html = readFileSync(new URL('../fr/index.html', import.meta.url), 'utf8');
 const section = id => html.match(new RegExp(`<section[^>]*id="${id}"[^>]*>[\\s\\S]*?<\\/section>`))[0];
 const title = 'Mindrink | Suivi gratuit de la consommation d\u2019alcool';
-const description = 'Mindrink est un outil gratuit de suivi de la consommation d\u2019alcool. Consignez vos boissons et vos jours sans alcool, et comprenez vos habitudes de consommation.';
+const description = 'Mindrink est une application gratuite pour suivre votre consommation d\u2019alcool. Retrouvez vos verres et vos jours sans alcool dans un m\u00eame journal.';
 
 test('French responsive adjustments are not loaded on the English homepage', () => {
     assert.match(html, /href="\/assets\/homepage\/homepage-fr\.css\?v=/);
@@ -15,7 +15,8 @@ test('French responsive adjustments are not loaded on the English homepage', () 
 
 test('French homepage delivers localized product copy and the same six visible sections', () => {
     assert.ok(html.includes('<h1 id="hero-title">Mindrink : suivi gratuit de la consommation d\u2019alcool</h1>'));
-    assert.match(html, /Consignez vos boissons\. Observez vos habitudes\. Faites vos propres choix\./);
+    assert.ok(section('home').includes('<p class="home-hero-copy">Vos verres et vos jours sans alcool, semaine apr\u00e8s semaine.</p>'));
+    assert.ok(section('how-it-works').includes('<h3 id="logging-title">Ajouter un verre</h3>'));
     assert.deepEqual([...html.matchAll(/<section[^>]*id="([^"]+)"/g)].map(match => match[1]), ['home', 'how-it-works', 'questions', 'why-mindrink', 'resources', 'download']);
     assert.deepEqual([...section('questions').matchAll(/<dt>([^<]+)<\/dt>/g)].map(match => match[1]), [
         'Mindrink est-elle gratuite ?', 'Ai-je besoin d\u2019un compte ?',
