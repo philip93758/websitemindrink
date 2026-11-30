@@ -16,14 +16,15 @@ test('German responsive adjustments remain isolated from English and French', ()
 
 test('German homepage exposes its offer and all four practical answers in the approved composition', () => {
     assert.match(html, /<h1 id="hero-title">Mindrink: ein kostenloser Alkohol-Tracker<\/h1>/);
-    assert.ok(html.includes('Erfasse deine Getr\u00e4nke. Erkenne deine Muster. Triff deine eigenen Entscheidungen.'));
+    assert.ok(section('home').includes('Deine Getr\u00e4nke und deine alkoholfreien Tage, Woche f\u00fcr Woche.'));
     assert.deepEqual([...html.matchAll(/<section[^>]*id="([^"]+)"/g)].map(match => match[1]), ['home', 'how-it-works', 'questions', 'why-mindrink', 'resources', 'download']);
     assert.deepEqual([...section('questions').matchAll(/<dt>([^<]+)<\/dt>/g)].map(match => match[1]), [
         'Ist Mindrink kostenlos?', 'Brauche ich ein Konto?', 'Muss ich aufh\u00f6ren wollen?', 'Wo werden meine Trinkdaten gespeichert?',
     ]);
     assert.doesNotMatch(section('questions'), /<details|<summary|hidden/);
-    assert.match(section('questions'), /davon getrennte Absturzberichte/);
-    assert.match(section('questions'), /Nutzungsanalyse in den Einstellungen deaktivieren/);
+    assert.match(section('questions'), /eine zuf\u00e4llige ID, nicht deinen Namen/);
+    assert.match(section('questions'), /Absturzberichte werden separat erfasst\./);
+    assert.match(section('questions'), /Die Nutzungsanalyse kannst du in den Einstellungen ausschalten\./);
     assert.doesNotMatch(section('why-mindrink').replace(/<[^>]*>/g, ''), /\b(?:ich|wir|Philip)\b/i);
     assert.doesNotMatch(html, /<video|<iframe|newsletter|hero-description/);
 });

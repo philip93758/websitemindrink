@@ -5,7 +5,7 @@ import test from 'node:test';
 const languages = {
     en: ['Your drinking records stay on your device.', 'limited usage data using a random ID, not your name', 'separate crash reports', 'turn usage analytics off in Settings'],
     fr: ['restent sur votre appareil', 'identifiant aléatoire, et non à votre nom', 'rapports sur les arrêts inattendus de l’application', 'désactiver l’analyse des données d’utilisation'],
-    de: ['Trinkprotokolle bleiben auf deinem Gerät', 'zufällige ID statt über deinen Namen', 'davon getrennte Absturzberichte', 'Nutzungsanalyse in den Einstellungen deaktivieren'],
+    de: ['Trinkeinträge bleiben auf deinem Gerät', 'in begrenztem Umfang Nutzungsdaten', 'eine zufällige ID, nicht deinen Namen', 'Absturzberichte werden separat erfasst', 'Die Nutzungsanalyse kannst du in den Einstellungen ausschalten'],
     es: ['se guardan en tu dispositivo', 'identificador aleatorio, no a tu nombre', 'informes de fallos recopilados por separado', 'desactivar el análisis de uso en Ajustes'],
     pt: ['ficam no seu dispositivo', 'ID aleatório, não ao seu nome', 'relatórios de falhas coletados separadamente', 'desativar a análise de uso nos Ajustes'],
     id: ['tetap tersimpan di perangkatmu', 'ID acak, bukan namamu', 'aplikasi berhenti secara mendadak', 'secara terpisah dari data penggunaan', 'menonaktifkan analitik penggunaan di Pengaturan'],
