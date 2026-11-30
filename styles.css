@@ -1372,6 +1372,35 @@ body.answer-page main {
     margin-bottom: 24px;
 }
 
+.calculator-version {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+    margin-bottom: 16px;
+    color: var(--text-dark);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.calculator-version a {
+    color: inherit;
+    scroll-margin-top: 80px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.calculator-version a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.calculator-version small {
+    flex-basis: 100%;
+    font-size: inherit;
+    color: var(--text-light);
+}
+
 .calculator-shell h3 {
     font-size: 20px;
     line-height: 1.3;
@@ -1461,6 +1490,11 @@ body.answer-page main {
 
 .calculator-result {
     gap: 8px;
+}
+
+.calculator-result--primary {
+    border-color: var(--navy-outline);
+    background-color: var(--white);
 }
 
 .result-label,
@@ -3380,6 +3414,10 @@ body.history-article-page {
 @media (max-width: 767px) {
     .calculator-shell {
         padding: 20px;
+    }
+
+    .calculator-version > span {
+        flex-basis: 100%;
     }
 
     .drink-editor {

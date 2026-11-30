@@ -3,7 +3,7 @@ import {
   createAnalyticsController,
   resolveInternalNavigation,
   resolveStoreCta,
-} from '/scripts/analytics-core.js?v=analytics-20261107b';
+} from '/scripts/analytics-core.js?v=analytics-20261130';
 import { handleStoreCtaClick, observeCtaExposure, storeCtaPlacement } from '/scripts/analytics-cta.js?v=analytics-20261107b';
 
 const COPY = {

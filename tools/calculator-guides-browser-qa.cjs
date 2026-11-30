@@ -7,7 +7,7 @@ const { resolve, join, extname, sep } = require('node:path');
 const root = resolve(__dirname, '..');
 const origin = 'http://127.0.0.1:4176';
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.svg': 'image/svg+xml' };
-const locales = ['en', 'de', 'fr', 'es', 'pt', 'id', 'it', 'ja'];
+const editions = ['en', 'en-gb', 'de', 'fr', 'es', 'pt', 'id', 'it', 'ja'];
 const sdk = `let config; const memoryId = crypto.randomUUID();
 export default { init(token, options) { config = options; }, capture(event, properties) {
  const safe = config.before_send({ event, properties: { ...properties, distinct_id: memoryId,
@@ -57,12 +57,13 @@ export default { init(token, options) { config = options; }, capture(event, prop
     return { context, page, captured, assets };
   }
   try {
-    for (const locale of locales) for (const width of [390, 1280]) {
-      await check(`${locale}/${width}: result links, exposure, click delivery and locale navigation`, async () => {
+    for (const edition of editions) for (const width of [390, 1280]) {
+      await check(`${edition}/${width}: result links, exposure, click delivery and locale navigation`, async () => {
         const { context, page, captured } = await setup({ width, height: 844 });
         try {
+          const locale = edition.split('-')[0];
           const prefix = locale === 'en' ? '/' : `/${locale}/`;
-          const path = prefix + 'alcohol-unit-calculator/';
+          const path = (edition === 'en-gb' ? '/en-gb/' : prefix) + 'alcohol-unit-calculator/';
           await page.goto(origin + path);
           await page.waitForFunction(() => window.__events.some(e => e.event === 'site_page_viewed'));
           assert.equal(captured.filter(e => e.event === 'site_page_viewed').length, 1, 'duplicate analytics controller');
@@ -75,6 +76,9 @@ export default { init(token, options) { config = options; }, capture(event, prop
           await page.locator('#total-add-row').click();
           await weekly.scrollIntoViewIfNeeded();
           await page.waitForFunction(() => window.__events.some(e => e.event === 'calculator_guide_viewed' && e.properties.guide === 'weekly_patterns'));
+          for (const name of ['calculator_started', 'calculation_completed', 'calculator_total_added', 'calculator_guide_viewed']) {
+            assert.ok(captured.some(e => e.event === name && e.properties.page_path === path && e.properties.locale === locale), name);
+          }
           await units.scrollIntoViewIfNeeded();
           await weekly.scrollIntoViewIfNeeded();
           assert.equal(captured.filter(e => e.event === 'calculator_guide_viewed').length, 2, 'exposure must deduplicate');
@@ -85,7 +89,7 @@ export default { init(token, options) { config = options; }, capture(event, prop
           if (process.env.MINDRINK_QA_SCREENSHOT_DIR && ['en', 'de', 'it', 'ja'].includes(locale)) {
             mkdirSync(process.env.MINDRINK_QA_SCREENSHOT_DIR, { recursive: true });
             await units.scrollIntoViewIfNeeded();
-            await page.screenshot({ path: join(process.env.MINDRINK_QA_SCREENSHOT_DIR, `guide-${locale}-${width}.png`) });
+            await page.screenshot({ path: join(process.env.MINDRINK_QA_SCREENSHOT_DIR, `guide-${edition}-${width}.png`) });
           }
           const calculatorId = captured.find(e => e.event === 'site_page_viewed').properties.distinct_id;
           await units.click();
@@ -107,11 +111,74 @@ export default { init(token, options) { config = options; }, capture(event, prop
         } finally { await context.close(); }
       });
     }
-    for (const mode of ['gpc', 'dnt', 'optout']) {
-      await check(`${mode}: calculator guide exposure respects browser privacy`, async () => {
+    const international = '/alcohol-unit-calculator/';
+    const uk = '/en-gb/alcohol-unit-calculator/';
+    for (const width of [320, 1280]) {
+      await check(`English editions/${width}: keyboard switching, reset and UK servings`, async () => {
+        const { context, page, captured } = await setup({ width, height: 844 });
+        const field = name => page.locator('#selected-' + name);
+        const switchLink = page.locator('.calculator-version a');
+        const note = page.locator('#calculator-version-note');
+        try {
+          for (const path of [international, uk]) {
+            assert.equal((await page.goto(origin + path)).status(), 200);
+            assert.equal((await page.reload()).status(), 200);
+            await field('drink-type').locator('option').first().waitFor({ state: 'attached' });
+            assert.ok(await note.isHidden());
+            assert.equal(await field('volume').inputValue(), path === uk ? '568' : '500');
+            assert.equal(await field('abv').inputValue(), path === uk ? '4.5' : '5');
+            assert.equal(await page.locator('.calculator-version [aria-current]').textContent(),
+              (path === uk ? 'United Kingdom' : 'International') + ' (current)');
+            assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+            const box = await switchLink.boundingBox();
+            assert.ok(box.width > 0 && box.x >= 0 && box.x + box.width <= width);
+            for (let tab = 0; tab < 20 && !await switchLink.evaluate(a => a === document.activeElement); tab++) {
+              await page.keyboard.press('Tab');
+            }
+            assert.ok(await switchLink.evaluate(a => a.matches(':focus-visible') && parseFloat(getComputedStyle(a).outlineWidth) >= 2));
+            await page.keyboard.press('Tab');
+            assert.ok(await field('drink-type').evaluate(s => s === document.activeElement));
+            if (path === uk) {
+              assert.equal(await field('uk-units').textContent(), '2.6');
+              await page.getByRole('button', { name: 'Add this drink to total' }).click();
+              assert.ok(await note.isVisible(), 'adding the default pint must reveal the note');
+              await page.locator('#total-add-row').click();
+              assert.equal(await page.locator('#total-uk-units').textContent(), '5.1');
+              await page.locator('.total-remove').first().click();
+              assert.equal(await page.locator('#total-uk-units').textContent(), '2.6');
+              for (const [type, units] of [['wine','2.1'], ['spirits','1.0'], ['beer','2.6']]) {
+                await field('drink-type').selectOption(type);
+                assert.equal(await field('uk-units').textContent(), units);
+              }
+              await field('quantity').fill('2');
+              assert.equal(await field('uk-units').textContent(), '5.1');
+              await field('quantity').fill('1.5');
+              assert.ok(await page.locator('#total-add-row').isDisabled());
+            } else {
+              await field('volume').fill('350');
+              assert.ok(await note.isVisible(), 'editing alone must reveal the note');
+              await page.locator('#total-add-row').click();
+            }
+            assert.equal(await switchLink.getAttribute('aria-describedby'), 'calculator-version-note');
+            await switchLink.focus();
+            await page.keyboard.press('Enter');
+            await page.waitForURL(origin + (path === uk ? international : uk));
+            assert.ok(await note.isHidden());
+            assert.ok(await page.locator('#total-totals').isHidden());
+            assert.equal(await field('volume').inputValue(), path === uk ? '500' : '568');
+            assert.ok(captured.some(e => e.event === 'internal_navigation_clicked' && e.properties.from_page_path === path
+              && e.properties.to_page_path === (path === uk ? international : uk)));
+            await page.goBack();
+            assert.equal(page.url(), origin + path);
+          }
+        } finally { await context.close(); }
+      });
+    }
+    for (const path of [international, uk]) for (const mode of ['gpc', 'dnt', 'optout']) {
+      await check(`${path}/${mode}: calculator guide exposure respects browser privacy`, async () => {
         const { context, page, captured, assets } = await setup({ width: 390, height: 844 }, mode);
         try {
-          await page.goto(origin + '/alcohol-unit-calculator/');
+          await page.goto(origin + path);
           await page.locator('#total-add-row').click();
           await page.locator('[data-calculator-guide="drink_units"]').scrollIntoViewIfNeeded();
           await page.locator('[data-calculator-guide="weekly_patterns"]').scrollIntoViewIfNeeded();

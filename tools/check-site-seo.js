@@ -8,7 +8,7 @@ export const LOCALES = ['en', 'de', 'fr', 'es', 'pt', 'it', 'ja', 'id'];
 // Match the public artifact staged in deploy-pages.yml, not private authoring files.
 // A regression test guards this list against changes to that workflow.
 export const PUBLIC_DIRECTORIES = [
-  'alcohol-unit-calculator', 'assets', 'blog', 'de', 'discover', 'es', 'fr',
+  'alcohol-unit-calculator', 'assets', 'blog', 'de', 'discover', 'en-gb', 'es', 'fr',
   'id', 'it', 'ja', 'pt', 'science', 'scripts', 'shared',
 ];
 export const PUBLIC_ROOT_FILES = ['CNAME', 'robots.txt', 'site.webmanifest', 'sitemap.xml', 'styles.css'];
@@ -86,12 +86,12 @@ export function auditSite({ pages, files = new Set(pages.keys()), sitemap }) {
   let linkCount = 0, fragmentCount = 0;
   if (!pages.size) fail('site', 'empty-site', 'No public HTML pages found.');
 
-  const alternates = (items, file) => {
+  const alternates = (items, file, expectedLocales) => {
     const result = new Map();
     for (const tag of items.filter(tag => ['link', 'xhtml:link'].includes(tag.name) && hasRel(tag, 'alternate') && 'hreflang' in tag.attrs)) {
       const locale = tag.attrs.hreflang.toLowerCase();
       if (result.has(locale)) fail(file, 'hreflang-duplicate', `Duplicate alternate ${locale}.`);
-      if (![...LOCALES, 'x-default'].includes(locale)) fail(file, 'hreflang-locale', `Unsupported alternate ${locale}.`);
+      if (!expectedLocales.includes(locale)) fail(file, 'hreflang-locale', `Unsupported alternate ${locale}.`);
       result.set(locale, tag.attrs.href || '');
     }
     return result;
@@ -102,9 +102,12 @@ export function auditSite({ pages, files = new Set(pages.keys()), sitemap }) {
     const head = markup.match(/<head\b[^>]*>([\s\S]*?)<\/head\s*>/i)?.[1] || '';
     const headTags = tags(head), allTags = tags(markup);
     const expectedUrl = urlForPath(file);
-    const locale = LOCALES.slice(1).includes(file.split('/')[0]) ? file.split('/')[0] : 'en';
+    const prefix = file.split('/')[0];
+    const isCalculator = /^(?:[^/]+\/)?alcohol-unit-calculator\/index\.html$/.test(file);
+    const expectedLocales = isCalculator ? [...LOCALES, 'en-gb', 'x-default'] : [...LOCALES, 'x-default'];
+    const lang = prefix === 'en-gb' ? 'en-GB' : LOCALES.includes(prefix) ? prefix : 'en';
     const htmlTags = allTags.filter(tag => tag.name === 'html');
-    if (htmlTags.length !== 1 || htmlTags[0].attrs.lang !== locale) fail(file, 'html-lang', `Expected html lang="${locale}".`);
+    if (htmlTags.length !== 1 || htmlTags[0].attrs.lang !== lang) fail(file, 'html-lang', `Expected html lang="${lang}".`);
     for (const [tag, content] of [['title', head], ['h1', markup]]) {
       const elements = [...content.matchAll(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)<\\/${tag}\\s*>`, 'gi'))];
       if (elements.length !== 1 || !textContent(elements[0][1])) fail(file, `metadata-${tag}`, `Expected exactly one non-empty ${tag}.`);
@@ -124,14 +127,14 @@ export function auditSite({ pages, files = new Set(pages.keys()), sitemap }) {
     const socialUrls = headTags.filter(tag => tag.name === 'meta' && tag.attrs.property === 'og:url');
     if (socialUrls.some(tag => tag.attrs.content !== expectedUrl)) fail(file, 'social-url', 'Open Graph URL differs from the canonical route.');
     records.set(expectedUrl, {
-      file, locale, url: expectedUrl, alternates: alternates(headTags, file),
+      file, locale: lang.toLowerCase(), url: expectedUrl, expectedLocales, alternates: alternates(headTags, file, expectedLocales),
       ids: new Set(allTags.flatMap(tag => [tag.attrs.id, tag.name === 'a' ? tag.attrs.name : null]).filter(Boolean)),
       anchors: allTags.filter(tag => tag.name === 'a' && 'href' in tag.attrs).map(tag => tag.attrs.href),
     });
   }
 
   for (const page of records.values()) {
-    for (const locale of [...LOCALES, 'x-default']) {
+    for (const locale of page.expectedLocales) {
       const href = page.alternates.get(locale);
       const target = records.get(href);
       if (!href || !target) {
@@ -181,7 +184,7 @@ export function auditSite({ pages, files = new Set(pages.keys()), sitemap }) {
     locations.add(loc);
     const page = records.get(loc);
     if (!page) { fail('sitemap.xml', 'sitemap-target', `Not a published canonical page: ${loc}`); continue; }
-    const translated = alternates(tags(block), `sitemap.xml (${loc})`);
+    const translated = alternates(tags(block), `sitemap.xml (${loc})`, page.expectedLocales);
     if (JSON.stringify([...translated].sort()) !== JSON.stringify([...page.alternates].sort())) fail('sitemap.xml', 'sitemap-alternates', `Alternates differ from HTML for ${loc}.`);
   }
   for (const page of records.values()) {

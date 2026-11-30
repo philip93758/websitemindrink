@@ -13,7 +13,9 @@ export const WEBSITE_DRINK_PRESETS = [
   { id: 'custom', label: 'Custom', defaultVolumeMl: '', defaultAbvPercent: '' },
 ];
 
-// Get preset by ID
-export function getDrinkPreset(id) {
+const UK_BEER_PRESET = { id: 'beer', label: 'Beer', defaultVolumeMl: 568, defaultAbvPercent: 4.5 };
+
+export function getDrinkPreset(id, edition) {
+  if (edition === 'uk' && id === 'beer') return UK_BEER_PRESET;
   return WEBSITE_DRINK_PRESETS.find(p => p.id === id) || WEBSITE_DRINK_PRESETS[0];
 }

@@ -16,7 +16,7 @@ const plain = html => html.replace(/<[^>]+>/g, '').replace(/&#(\d+);/g, (_, n) =
 test('all public header logos retain the page language', () => {
   for (const path of listHtmlFiles()) {
     const html = readFileSync(path, 'utf8');
-    const locale = html.match(/<html[^>]+lang="([^"]+)"/)[1];
+    const locale = html.match(/<html[^>]+lang="([^"]+)"/)[1].split('-')[0];
     const logo = html.match(/<div class="logo-section">\s*<a[^>]+href="([^"]+)"/);
     assert.ok(logo, path);
     assert.equal(logo[1], locale === 'en' ? '/' : `/${locale}/`, path);

@@ -39,7 +39,7 @@ test('every published page has a menu name in its own language', () => {
   assert.ok(files.length > 0);
   for (const path of files) {
     const html = readFileSync(path, 'utf8');
-    const locale = html.match(/<html\b[^>]*\blang="([^"]+)"/)?.[1];
+    const locale = html.match(/<html\b[^>]*\blang="([^"]+)"/)?.[1].split('-')[0];
     assert.ok(locale && labels[locale], `${path}: supported document language`);
     const buttons = [...html.matchAll(/<button\b[^>]*\bclass="menu-toggle"[^>]*>/g)];
     assert.equal(buttons.length, 1, `${path}: one menu toggle`);

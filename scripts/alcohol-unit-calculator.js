@@ -1,4 +1,4 @@
-import { WEBSITE_DRINK_PRESETS, getDrinkPreset } from '/shared/alcohol/drinks.js?v=calculator-20260816c';
+import { WEBSITE_DRINK_PRESETS, getDrinkPreset } from '/shared/alcohol/drinks.js?v=calculator-20261130';
 import {
   calculateDrinkResult,
   calculateEquivalents,
@@ -213,10 +213,11 @@ const LOCALES = {
   },
 };
 
-function getLocaleCopy() {
-  const lang = document.documentElement.lang || 'en';
-  return LOCALES[lang] || LOCALES.en;
-}
+const language = document.documentElement.lang.split('-')[0];
+const edition = document.documentElement.dataset?.calculatorEdition;
+const copy = LOCALES[language] || LOCALES.en;
+const referenceGrams = CALCULATOR_REFERENCE_GRAMS_BY_LOCALE[language] || GLOBAL_STANDARD_DRINK_GRAMS;
+const initialBeer = getDrinkPreset('beer', edition);
 
 function t(template, values = {}) {
   return Object.entries(values).reduce(
@@ -225,11 +226,8 @@ function t(template, values = {}) {
   );
 }
 
-const copy = getLocaleCopy();
-const referenceGrams = CALCULATOR_REFERENCE_GRAMS_BY_LOCALE[document.documentElement.lang] || GLOBAL_STANDARD_DRINK_GRAMS;
-
 const calculatorState = {
-  draftDrink: { drinkType: 'beer', volumeMl: 500, abvPercent: 5, quantity: 1 },
+  draftDrink: { drinkType: initialBeer.id, volumeMl: initialBeer.defaultVolumeMl, abvPercent: initialBeer.defaultAbvPercent, quantity: 1 },
   totalRows: [],
   nextRowId: 1,
   lastCompletedDraftSignature: null,
@@ -247,6 +245,7 @@ function formatCalories(value) {
 }
 
 function formatUnitSummary(result) {
+  if (edition === 'uk') return `${formatNumber(result.ukUnits)} UK units`;
   const mindrink = `${formatNumber(result.globalStandardDrinks)} ${copy.standardUnits}`;
   return copy.italianUnits
     ? `${mindrink} · ${formatNumber(result.referenceUnits)} ${copy.italianUnits}`
@@ -329,11 +328,11 @@ function fillEquivalentCards(ids, alcoholGrams, visible) {
   }
 
   const equiv = calculateEquivalents(alcoholGrams);
-  const localeCopy = getLocaleCopy();
+  const equivalents = copy.equivalents;
 
   const labelEl = document.getElementById(ids.label);
   if (labelEl) {
-    labelEl.textContent = localeCopy.equivalents.heading;
+    labelEl.textContent = equivalents.heading;
   }
 
   const beerValueEl = document.getElementById(ids.beer);
@@ -343,12 +342,13 @@ function fillEquivalentCards(ids, alcoholGrams, visible) {
   if (beerValueEl && beerTitleEl && beerSubtitleEl) {
     const beerValue = equiv.beer500mlAt5Percent !== null ? equiv.beer500mlAt5Percent.toFixed(1) : '';
     beerValueEl.textContent = beerValue;
-    beerTitleEl.textContent = localeCopy.equivalents.beerTitle;
-    beerSubtitleEl.textContent = localeCopy.equivalents.beerSubtitle;
+    // The shared comparison is always 500 mL at 5%, even on the UK pint preset.
+    beerTitleEl.textContent = edition === 'uk' ? 'Bottle of beer' : equivalents.beerTitle;
+    beerSubtitleEl.textContent = equivalents.beerSubtitle;
     if (beerCard) {
       beerCard.setAttribute(
         'aria-label',
-        `${beerValue} ${localeCopy.equivalents.beerTitle}, ${localeCopy.equivalents.beerSubtitle}`
+        `${beerValue} ${beerTitleEl.textContent}, ${beerSubtitleEl.textContent}`
       );
     }
   }
@@ -360,12 +360,12 @@ function fillEquivalentCards(ids, alcoholGrams, visible) {
   if (wineValueEl && wineTitleEl && wineSubtitleEl) {
     const wineValue = equiv.wine750mlAt12Percent !== null ? equiv.wine750mlAt12Percent.toFixed(1) : '';
     wineValueEl.textContent = wineValue;
-    wineTitleEl.textContent = localeCopy.equivalents.wineTitle;
-    wineSubtitleEl.textContent = localeCopy.equivalents.wineSubtitle;
+    wineTitleEl.textContent = equivalents.wineTitle;
+    wineSubtitleEl.textContent = equivalents.wineSubtitle;
     if (wineCard) {
       wineCard.setAttribute(
         'aria-label',
-        `${wineValue} ${localeCopy.equivalents.wineTitle}, ${localeCopy.equivalents.wineSubtitle}`
+        `${wineValue} ${wineTitleEl.textContent}, ${wineSubtitleEl.textContent}`
       );
     }
   }
@@ -557,11 +557,20 @@ function parseNumericInput(value) {
 }
 
 function updateDraft(updater, syncFields = false) {
+  showVersionNote();
   trackCalculatorStarted();
   updater(calculatorState.draftDrink);
   // Preserve the active editor's raw text and caret while typing, including
   // intermediate decimal values. Preset changes explicitly replace fields.
   renderCalculator(syncFields);
+}
+
+function showVersionNote() {
+  const note = document.getElementById('calculator-version-note');
+  if (note?.hidden) {
+    note.hidden = false;
+    note.parentElement.querySelector('a').setAttribute('aria-describedby', note.id);
+  }
 }
 
 function trackCompletedDraft() {
@@ -589,6 +598,7 @@ function addDraftToTotal() {
     id: generateRowId(),
     ...calculatorState.draftDrink,
   });
+  showVersionNote();
   renderCalculator();
   trackCompletedDraft();
   trackCalculatorTotalAdded();
@@ -607,7 +617,7 @@ function setupEditorEvents() {
 
     drinkSelect.addEventListener('change', (event) => {
       updateDraft((draft) => {
-        const preset = getDrinkPreset(event.target.value);
+        const preset = getDrinkPreset(event.target.value, edition);
         draft.drinkType = preset.id;
         draft.volumeMl = preset.defaultVolumeMl;
         draft.abvPercent = preset.defaultAbvPercent;

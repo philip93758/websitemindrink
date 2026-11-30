@@ -51,7 +51,7 @@ jobs:
         run: |
           mkdir _site
           cp ./*.html CNAME robots.txt site.webmanifest sitemap.xml styles.css _site/
-          cp -R alcohol-unit-calculator assets blog de discover es fr id it ja pt science scripts shared _site/
+          cp -R alcohol-unit-calculator assets blog de discover en-gb es fr id it ja pt science scripts shared _site/
           rm -f _site/scripts/build-analytics-assets.js
           rm -f _site/scripts/update-analytics-loaders.js
           rm -f _site/scripts/update-sitemap-lastmod.js
