@@ -12,7 +12,7 @@ const copy = {
     en: { path: '/', heading: 'Mindrink: a free alcohol tracker', menu: 'Toggle menu', nav: ['Discover', 'Science', 'About'] },
     fr: { path: '/fr/', heading: 'Mindrink : suivi gratuit de la consommation d\u2019alcool', menu: 'Afficher le menu', nav: ['D\u00e9couvrir', 'Science', '\u00c0 propos'] },
     de: { path: '/de/', heading: 'Mindrink: ein kostenloser Alkohol-Tracker', menu: 'Men\u00fc \u00f6ffnen', nav: ['Entdecken', 'Wissenschaft', '\u00dcber uns'] },
-    es: { path: '/es/', heading: 'Mindrink: registro gratuito de consumo de alcohol', menu: 'Abrir men\u00fa', nav: ['Descubrir', 'Ciencia', 'Acerca de'] },
+    es: { path: '/es/', heading: 'Mindrink: una app gratuita para registrar tu consumo de alcohol', menu: 'Abrir men\u00fa', nav: ['Descubrir', 'Ciencia', 'Acerca de'] },
     pt: { path: '/pt/', heading: 'Mindrink: acompanhamento gratuito do consumo de \u00e1lcool', menu: 'Abrir menu', nav: ['Descobrir', 'Ci\u00eancia', 'Sobre'] },
     id: { path: '/id/', heading: 'Mindrink: pelacak konsumsi alkohol gratis', menu: 'Buka menu', nav: ['Jelajahi', 'Sains', 'Tentang'] },
     it: { path: '/it/', heading: 'Mindrink: un tracker gratuito del consumo di alcol', menu: 'Apri menu', nav: ['Scopri', 'Scienza', 'Chi siamo'] },

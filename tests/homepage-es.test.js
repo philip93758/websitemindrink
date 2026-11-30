@@ -6,14 +6,15 @@ const html = readFileSync(new URL('../es/index.html', import.meta.url), 'utf8');
 const section = id => html.match(new RegExp(`<section[^>]*id="${id}"[^>]*>[\\s\\S]*?<\\/section>`))[0];
 
 test('Spanish homepage keeps the approved sections and practical answers visible', () => {
-    assert.match(html, /<h1 id="hero-title">Mindrink: registro gratuito de consumo de alcohol<\/h1>/);
-    assert.ok(html.includes('Anota tus bebidas. Ve tus patrones. Toma tus propias decisiones.'));
-    assert.ok(html.includes('Tus registros de consumo de alcohol se guardan en tu dispositivo.'));
+    assert.match(html, /<h1 id="hero-title">Mindrink: una app gratuita para registrar tu consumo de alcohol<\/h1>/);
+    assert.ok(html.includes('Cu\u00e1nto bebes y cu\u00e1ntos d\u00edas pasas sin alcohol, semana a semana.'));
+    assert.ok(section('how-it-works').includes('<h3 id="logging-title">Anota lo que bebes.</h3>'));
+    assert.ok(section('questions').includes('Lo que anotas en tu diario se queda en tu dispositivo.'));
     assert.deepEqual([...html.matchAll(/<section[^>]*id="([^"]+)"/g)].map(match => match[1]), ['home', 'how-it-works', 'questions', 'why-mindrink', 'resources', 'download']);
     assert.equal([...section('questions').matchAll(/<dt>/g)].length, 4);
     assert.doesNotMatch(section('questions'), /<details|<summary|hidden/);
-    assert.match(section('questions'), /identificador aleatorio, no a tu nombre/);
-    assert.match(section('questions'), /informes de fallos recopilados por separado/);
+    assert.match(section('questions'), /identificador aleatorio, no con tu nombre/);
+    assert.match(section('questions'), /Los informes de fallos se recopilan por separado/);
     assert.match(html, /href="\/assets\/homepage\/homepage-es\.css\?v=/);
 });
 
@@ -36,7 +37,7 @@ test('Spanish metadata, structured data, images and store links remain consisten
     const page = schemas.find(schema => schema['@type'] === 'WebPage');
     assert.equal(page.url, 'https://mindrink.me/es/');
     assert.equal(page.inLanguage, 'es-ES');
-    assert.equal(page.name, 'Mindrink | Registro gratuito de consumo de alcohol');
+    assert.equal(page.name, 'Mindrink | App gratuita para registrar tu consumo de alcohol');
     assert.match(html, /src="\/assets\/homepage\/romans-seated-ac\.png"/);
     assert.equal([...html.matchAll(/aria-label="Descargar Mindrink en el App Store"/g)].length, 2);
     for (const file of ['app-main-analytics-varied', 'app-drink-entry']) assert.ok(html.includes(`src="/assets/homepage/${file}.png"`));

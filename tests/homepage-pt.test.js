@@ -7,7 +7,7 @@ const section = id => html.match(new RegExp(`<section[^>]*id="${id}"[^>]*>[\\s\\
 
 test('Portuguese homepage keeps its offer, practical answers and privacy distinctions', () => {
     assert.ok(html.includes('Mindrink: acompanhamento gratuito do consumo de \u00e1lcool'));
-    assert.ok(html.includes('Registre suas bebidas. Veja seus padr\u00f5es. Fa\u00e7a suas pr\u00f3prias escolhas.'));
+    assert.ok(html.includes('Sua semana em um s\u00f3 lugar: o que voc\u00ea bebeu e os dias sem \u00e1lcool.'));
     assert.ok(html.includes('o teor alco\u00f3lico e a quantidade, e salve no seu di\u00e1rio.'));
     assert.deepEqual([...html.matchAll(/<section[^>]*id="([^"]+)"/g)].map(match => match[1]), ['home', 'how-it-works', 'questions', 'why-mindrink', 'resources', 'download']);
     assert.equal([...section('questions').matchAll(/<dt>/g)].length, 4);
