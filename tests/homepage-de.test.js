@@ -5,7 +5,7 @@ import test from 'node:test';
 const html = readFileSync(new URL('../de/index.html', import.meta.url), 'utf8');
 const section = id => html.match(new RegExp(`<section[^>]*id="${id}"[^>]*>[\\s\\S]*?<\\/section>`))[0];
 const title = 'Mindrink | Kostenloser Alkohol-Tracker';
-const description = 'Mindrink ist ein kostenloser Alkohol-Tracker. Erfasse Getr\u00e4nke und alkoholfreie Tage und erkenne deine Trinkmuster.';
+const description = 'Mindrink ist ein kostenloser Alkohol-Tracker. Trag Getr\u00e4nke und alkoholfreie Tage ein und behalte deine Trinkgewohnheiten im Blick.';
 
 test('German responsive adjustments remain isolated from English and French', () => {
     assert.match(html, /href="\/assets\/homepage\/homepage-de\.css\?v=/);
