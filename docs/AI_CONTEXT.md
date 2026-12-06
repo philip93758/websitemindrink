@@ -107,6 +107,14 @@ expected article/reference structure before serving. It does not create site
 routes, update navigation or sitemap, or authorize publication. Treat it as a
 review aid; article integration and publication require the applicable approvals.
 
+Episode 1.5 uses `node tools/history-rome-preview.mjs <private-episode-source-folder> [port]`.
+It verifies the eight exact files against `web-handoff/WEB_IMPLEMENTER_PROMPT.md`
+and serves the Rome article, the Season 1 card and the Greece forward link
+in memory at `127.0.0.1:38965` by default. It leaves public HTML, sitemap and
+source files untouched and serves preview pages with noindex and no analytics.
+The image-free article uses the existing History layout without assigning a
+publication date.
+
 Episode 1.1's approved Markdown is in Atrium's `docs/marketing/Content/History series/Ep 1.1/approved/` folder. From this website repository, import the six revised editions and verify all eight with:
 
 ```bash

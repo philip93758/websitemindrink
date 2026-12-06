@@ -69,7 +69,10 @@ export function loadEpisode13Handoff(sourceDirectory) {
 function plain(text, locale, citations) {
   let html = escapeHtml(text).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
   if (html.includes('*')) throw new Error(`Unbalanced emphasis in ${locale}: ${text.slice(0, 80)}`);
-  if (citations) html = html.replace(/\[(\d+)\]/g, `<a class="citation" href="#ref-$1" aria-label="${EPISODE13_LOCALES[locale].reference} $1">[$1]</a>`);
+  const citation = (number, label) => `<a class="citation" href="#ref-${number}" aria-label="${EPISODE13_LOCALES[locale].reference} ${number}">${label}</a>`;
+  if (citations) html = html.replace(/\[(\d+(?:,\s*\d+)*)\]/g, (label, numbers) => numbers.includes(',')
+    ? `<span class="citation-group">[${numbers.replace(/\d+/g, number => citation(number, number))}]</span>`
+    : citation(numbers, label));
   return html;
 }
 
