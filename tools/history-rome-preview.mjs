@@ -72,15 +72,22 @@ export function parseRome(source, locale) {
   return { title, intro, body, referencesHeading: sources.heading, refs };
 }
 
-export function loadRome(sourceDir) {
-  const handoff = readFileSync(join(sourceDir, 'web-handoff', 'WEB_IMPLEMENTER_PROMPT.md'), 'utf8');
-  const rows = [...handoff.matchAll(/^\| (\w{2})[^|]*\| `([^`]+)` \| `([a-f0-9]{64})` \|/gm)];
-  if (rows.length !== 8 || new Set(rows.map(row => row[1])).size !== 8) throw new Error('Expected eight source pins');
+export function loadRome(handoffDir) {
+  const prompt = readFileSync(join(handoffDir, 'WEB_IMPLEMENTER_PROMPT.md'), 'utf8');
+  const manifest = JSON.parse(readFileSync(join(handoffDir, 'manifest.json'), 'utf8'));
+  const rows = [...prompt.matchAll(/^\| (\w{2})[^|]*\| `([^`]+)` \| `([a-f0-9]{64})` \|/gm)];
+  if (manifest.schema_version !== 1 || manifest.episode !== '1.5' ||
+      manifest.reference_count_per_article !== 10 || !Array.isArray(manifest.articles) ||
+      manifest.articles.length !== 8 || rows.length !== 8) throw new Error('Expected eight Episode 1.5 source pins');
   return Object.fromEntries(Object.entries(files).map(([locale, name]) => {
     const pin = rows.find(row => row[1] === locale);
-    if (pin?.[2] !== name) throw new Error(`Unexpected exact filename for ${locale}: ${name}`);
-    const bytes = readFileSync(join(sourceDir, name));
-    if (createHash('sha256').update(bytes).digest('hex') !== pin[3]) throw new Error(`Source hash mismatch: ${name}`);
+    const article = manifest.articles.find(item => item.language === locale);
+    if (pin?.[2] !== name || article?.file !== name) throw new Error(`Unexpected exact filename for ${locale}: ${name}`);
+    if (article.locale !== (locale === 'pt' ? 'pt-PT' : locale) || article.sha256 !== pin[3]) {
+      throw new Error(`Manifest and prompt disagree for ${locale}: ${name}`);
+    }
+    const bytes = readFileSync(join(handoffDir, name));
+    if (createHash('sha256').update(bytes).digest('hex') !== article.sha256) throw new Error(`Source hash mismatch: ${name}`);
     return [locale, parseRome(new TextDecoder('utf-8', { fatal: true }).decode(bytes), locale)];
   }));
 }
@@ -166,8 +173,8 @@ function previewHtml(html) {
   return html.replace('<head>', '<head>\n    <meta name="robots" content="noindex, nofollow">');
 }
 
-export function startRomePreview(sourceDir, port = 38965) {
-  const pages = buildOverlay(loadRome(sourceDir));
+export function startRomePreview(handoffDir, port = 38965) {
+  const pages = buildOverlay(loadRome(handoffDir));
   const server = createServer((req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');
@@ -205,7 +212,7 @@ export function startRomePreview(sourceDir, port = 38965) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const [, , sourceDir, port = '38965'] = process.argv;
-  if (!sourceDir || !/^\d+$/.test(port)) throw new Error('Usage: node tools/history-rome-preview.mjs <private-episode-source-folder> [port]');
-  startRomePreview(resolve(sourceDir), Number(port));
+  const [, , handoffDir, port = '38965'] = process.argv;
+  if (!handoffDir || !/^\d+$/.test(port)) throw new Error('Usage: node tools/history-rome-preview.mjs <private-episode-web-handoff-folder> [port]');
+  startRomePreview(resolve(handoffDir), Number(port));
 }

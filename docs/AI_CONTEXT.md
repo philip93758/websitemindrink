@@ -107,8 +107,8 @@ expected article/reference structure before serving. It does not create site
 routes, update navigation or sitemap, or authorize publication. Treat it as a
 review aid; article integration and publication require the applicable approvals.
 
-Episode 1.5 uses `node tools/history-rome-preview.mjs <private-episode-source-folder> [port]`.
-It verifies the eight exact files against `web-handoff/WEB_IMPLEMENTER_PROMPT.md`
+Episode 1.5 uses `node tools/history-rome-preview.mjs <private-episode-web-handoff-folder> [port]`.
+It verifies the eight colocated files against `manifest.json` and `WEB_IMPLEMENTER_PROMPT.md`
 and serves the Rome article, the Season 1 card and the Greece forward link
 in memory at `127.0.0.1:38965` by default. It leaves public HTML, sitemap and
 source files untouched and serves preview pages with noindex and no analytics.
