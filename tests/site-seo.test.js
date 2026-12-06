@@ -90,6 +90,21 @@ test('duplicate and unsupported hreflang plus incorrect x-default fail', () => {
   const wrongDefault = fixture(); change(wrongDefault, `href='${route('en')}' hreflang='x-default'`, `href='${route('fr')}' hreflang='x-default'`); has(wrongDefault, 'hreflang-default');
 });
 
+test('English-only support guide is indexed without pretending to have translations', () => {
+  const file = 'import-drinkcontrol-to-mindrink.html';
+  const url = `${ORIGIN}/${file}`;
+  const site = fixture();
+  const html = `<!doctype html><html lang="en"><head><title>Import guide</title>
+    <meta name="description" content="Import your diary"><link rel="canonical" href="${url}">
+    </head><body><h1>Import guide</h1></body></html>`;
+  site.pages.set(file, html);
+  site.files.add(file);
+  site.sitemap = site.sitemap.replace('</urlset>', `<url><loc>${url}</loc></url></urlset>`);
+  assert.deepEqual(auditSite(site).errors, []);
+  site.pages.set(file, html.replace('</head>', `<link rel="alternate" hreflang="fr" href="${route('fr')}"></head>`));
+  has(site, 'hreflang-locale');
+});
+
 test('internal links must target published files, not just an existing private file', () => {
   const site = fixture();
   change(site, '</body>', `<a href='/docs/private.html'>Not published</a><a href='missing.html'>Relative broken link</a></body>`);

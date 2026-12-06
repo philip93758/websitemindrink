@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Import Your DrinkControl Diary into Mindrink</title>
+    <meta name="description" content="Import drinks and recorded alcohol-free days from a DrinkControl JSON backup into Mindrink on iPhone or Android.">
+    <link rel="canonical" href="https://mindrink.me/import-drinkcontrol-to-mindrink.html">
+    <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicons/favicon-256x256.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://mindrink.me/import-drinkcontrol-to-mindrink.html">
+    <meta property="og:title" content="How to import your DrinkControl diary into Mindrink">
+    <meta property="og:description" content="Find the right backup file, import your diary and check which drinks and alcohol-free days transferred.">
+    <meta property="og:image" content="https://mindrink.me/assets/app-mindrink-way-social.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/styles.css?v=qa-20260913a">
+</head>
+<body class="answer-page">
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-section">
+                <a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;">
+                    <img src="/assets/mindrink_icon_256.png" alt="" class="logo-img" width="32" height="32">
+                    <span class="logo-text">Mindrink</span>
+                </a>
+            </div>
+            <button type="button" class="menu-toggle" aria-label="Toggle menu" aria-controls="site-nav" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="nav" id="site-nav" aria-label="Main navigation">
+                <a href="/discover/" class="nav-link">Discover</a>
+                <a href="/science/" class="nav-link">Science</a>
+                <a href="/about.html" class="nav-link">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="answer-hero">
+            <div class="container narrow">
+                <p class="breadcrumb"><a href="/faq.html">FAQ</a> / DrinkControl import</p>
+                <h1>How to import your DrinkControl diary into Mindrink</h1>
+                <p class="hero-intro">You can import drinks and recorded alcohol-free days from a DrinkControl JSON backup into Mindrink. The Mindrink steps are the same on iPhone and Android. Importing adds to your diary without replacing your existing drinks or settings.</p>
+            </div>
+        </section>
+
+        <section class="answer-content">
+            <div class="container narrow">
+                <section class="answer-block answer-first">
+                    <h2>Import your diary in four steps</h2>
+                    <ol class="answer-list">
+                        <li><strong>Make a DrinkControl backup.</strong> In DrinkControl, look for the data backup option in <strong>Settings</strong>. Save the original file somewhere you can access from the phone with Mindrink. Use a backup, not a CSV export. If you already use Mindrink, you can make a separate copy of your diary under <strong>Settings</strong> &rsaquo; <strong>Data Management</strong> &rsaquo; <strong>Export Mindrink Backup</strong>.</li>
+                        <li><strong>Find the JSON file.</strong> If the backup ends in <code>.zip</code>, unzip it in your file manager and find the <code>.json</code> file inside. If the backup already ends in <code>.json</code>, use it as is.</li>
+                        <li><strong>Select the file in Mindrink.</strong> Go to <strong>Settings</strong> &rsaquo; <strong>Data Management</strong> &rsaquo; <strong>Import from Drink Control (JSON)</strong>. Choose the DrinkControl JSON file. <strong>Import Mindrink Backup</strong> is a separate option for files created in Mindrink.</li>
+                        <li><strong>Check the result in Calendar.</strong> The summary counts drinks and alcohol-free days separately and flags unknown drink types, estimates or skipped entries when applicable. Check the serving size, strength and count on a date you recognize. Then check an alcohol-free day you marked and a date you left blank. Keep your backups until you've checked the result.</li>
+                    </ol>
+                </section>
+
+                <section class="answer-block">
+                    <h2>What transfers?</h2>
+                    <ul class="answer-list">
+                        <li><strong>Drinks and dates:</strong> Imported drinks keep their calendar date, serving size, alcohol strength and count when the backup has valid values. Mindrink calculates units and alcohol calories. The time of day may not carry over.</li>
+                        <li><strong>Drink categories:</strong> Shots appear under <strong>Spirits</strong> and fortified wine under <strong>Fortified Wine</strong>. Unfamiliar types with usable measurements can appear as <strong>Other</strong>. Mindrink may estimate missing measurements for a recognized type or skip entries it can't use.</li>
+                        <li><strong>Alcohol-free days:</strong> Only days you marked alcohol-free transfer as such. Blank dates aren't counted. If a date has a drink in either diary, the drink takes precedence over the alcohol-free marker. A file with only alcohol-free days can add days even if the summary shows zero drinks.</li>
+                    </ul>
+                </section>
+
+                <section class="answer-block">
+                    <h2>If the import doesn't go as expected</h2>
+                    <ul class="answer-list">
+                        <li><strong>File greyed out or rejected:</strong> Check that you've selected the original DrinkControl JSON, not the ZIP, a CSV, or a Mindrink backup. The file size limit is 5 MiB.</li>
+                        <li><strong>No records to import:</strong> Check that the backup you selected contains diary entries.</li>
+                        <li><strong>Already Imported:</strong> Choosing the same file again doesn't add any entries, even after restarting the app. Don't rely on that check for a new or edited export. Importing doesn't keep the two diaries in sync.</li>
+                    </ul>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text">&copy; <span id="current-year">2026</span> Mindrink. All rights reserved.</p>
+                <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+                    <a href="/privacy.html" class="footer-link">Privacy Policy</a>
+                    <a href="/discover/" class="footer-link">Discover</a>
+                    <a href="/science/" class="footer-link">Science</a>
+                    <a href="/about.html" class="footer-link">About</a>
+                    <a href="/#how-it-works" class="footer-link">How it works</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        const toggle = document.querySelector('.menu-toggle');
+        const nav = document.getElementById('site-nav');
+        function setMenuOpen(open) {
+            nav.classList.toggle('active', open);
+            toggle.classList.toggle('active', open);
+            toggle.setAttribute('aria-expanded', String(open));
+        }
+        toggle.addEventListener('click', () => setMenuOpen(toggle.getAttribute('aria-expanded') === 'false'));
+        document.addEventListener('click', event => {
+            if (!event.target.closest('.header-container') || event.target.closest('.nav-link')) {
+                setMenuOpen(false);
+            }
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+                setMenuOpen(false);
+                toggle.focus();
+            }
+        });
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+    <script type="module" src="/scripts/analytics.js?v=analytics-20261107b"></script>
+</body>
+</html>
