@@ -90,19 +90,18 @@ test('duplicate and unsupported hreflang plus incorrect x-default fail', () => {
   const wrongDefault = fixture(); change(wrongDefault, `href='${route('en')}' hreflang='x-default'`, `href='${route('fr')}' hreflang='x-default'`); has(wrongDefault, 'hreflang-default');
 });
 
-test('English-only support guide is indexed without pretending to have translations', () => {
-  const file = 'import-drinkcontrol-to-mindrink.html';
-  const url = `${ORIGIN}/${file}`;
-  const site = fixture();
-  const html = `<!doctype html><html lang="en"><head><title>Import guide</title>
-    <meta name="description" content="Import your diary"><link rel="canonical" href="${url}">
-    </head><body><h1>Import guide</h1></body></html>`;
-  site.pages.set(file, html);
-  site.files.add(file);
-  site.sitemap = site.sitemap.replace('</urlset>', `<url><loc>${url}</loc></url></urlset>`);
-  assert.deepEqual(auditSite(site).errors, []);
-  site.pages.set(file, html.replace('</head>', `<link rel="alternate" hreflang="fr" href="${route('fr')}"></head>`));
-  has(site, 'hreflang-locale');
+test('DrinkControl guide is linked from the comparison and backup FAQ in every locale', () => {
+  const { pages } = readSite();
+  for (const locale of LOCALES) {
+    const prefix = locale === 'en' ? '' : `${locale}/`;
+    const page = `${prefix}import-drinkcontrol-to-mindrink.html`;
+    const href = `href="/${page}"`;
+    assert.ok(pages.has(page), page);
+    for (const source of ['blog/best-alcohol-tracking-apps.html', 'faq.html']) {
+      const html = pages.get(prefix + source);
+      assert.equal(html.split(href).length, 2, `${prefix}${source} should link once to ${page}`);
+    }
+  }
 });
 
 test('internal links must target published files, not just an existing private file', () => {

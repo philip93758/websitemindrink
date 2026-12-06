@@ -5,7 +5,6 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const ORIGIN = 'https://mindrink.me';
 export const LOCALES = ['en', 'de', 'fr', 'es', 'pt', 'it', 'ja', 'id'];
-const ENGLISH_ONLY = new Set(['import-drinkcontrol-to-mindrink.html']);
 // Match the public artifact staged in deploy-pages.yml, not private authoring files.
 // A regression test guards this list against changes to that workflow.
 export const PUBLIC_DIRECTORIES = [
@@ -105,9 +104,7 @@ export function auditSite({ pages, files = new Set(pages.keys()), sitemap }) {
     const expectedUrl = urlForPath(file);
     const prefix = file.split('/')[0];
     const isCalculator = /^(?:[^/]+\/)?alcohol-unit-calculator\/index\.html$/.test(file);
-    const expectedLocales = ENGLISH_ONLY.has(file)
-      ? []
-      : [...LOCALES, ...(isCalculator ? ['en-gb'] : []), 'x-default'];
+    const expectedLocales = isCalculator ? [...LOCALES, 'en-gb', 'x-default'] : [...LOCALES, 'x-default'];
     const lang = prefix === 'en-gb' ? 'en-GB' : LOCALES.includes(prefix) ? prefix : 'en';
     const htmlTags = allTags.filter(tag => tag.name === 'html');
     if (htmlTags.length !== 1 || htmlTags[0].attrs.lang !== lang) fail(file, 'html-lang', `Expected html lang="${lang}".`);

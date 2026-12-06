@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DrinkControlの日記をMindrinkにインポートする方法</title>
+    <meta name="description" content="iPhoneまたはAndroidで、DrinkControlのJSONバックアップから、飲酒記録と「飲酒なし」と記録した日をMindrinkにインポートします。">
+    <link rel="canonical" href="https://mindrink.me/ja/import-drinkcontrol-to-mindrink.html">
+    <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicons/favicon-256x256.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://mindrink.me/ja/import-drinkcontrol-to-mindrink.html">
+    <meta property="og:title" content="DrinkControlの日記をMindrinkにインポートする方法">
+    <meta property="og:description" content="適切なバックアップファイルを確認して日記をインポートし、移行された飲酒記録と「飲酒なし」と記録した日を確認します。">
+    <meta property="og:image" content="https://mindrink.me/assets/app-mindrink-way-social.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/styles.css?v=qa-20260913a">
+    <link rel="alternate" hreflang="en" href="https://mindrink.me/import-drinkcontrol-to-mindrink.html">
+    <link rel="alternate" hreflang="fr" href="https://mindrink.me/fr/import-drinkcontrol-to-mindrink.html">
+    <link rel="alternate" hreflang="de" href="https://mindrink.me/de/import-drinkcontrol-to-mindrink.html">
+    <link rel="alternate" hreflang="es" href="https://mindrink.me/es/import-drinkcontrol-to-mindrink.html">
+    <link rel="alternate" hreflang="pt" href="https://mindrink.me/pt/import-drinkcontrol-to-mindrink.html">
+    <link rel="alternate" hreflang="id" href="https://mindrink.me/id/import-drinkcontrol-to-mindrink.html">
+    <link rel="alternate" hreflang="it" href="https://mindrink.me/it/import-drinkcontrol-to-mindrink.html">
+    <link rel="alternate" hreflang="ja" href="https://mindrink.me/ja/import-drinkcontrol-to-mindrink.html">
+    <link rel="alternate" hreflang="x-default" href="https://mindrink.me/import-drinkcontrol-to-mindrink.html">
+</head>
+<body class="answer-page">
+    <header class="header"><div class="header-container"><div class="logo-section"><a href="/ja/" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;"><img src="/assets/mindrink_icon_256.png" alt="Mindrink Logo" class="logo-img" width="32" height="32"><span class="logo-text">Mindrink</span></a></div><button type="button" class="menu-toggle" aria-controls="site-nav" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span><span></span></button><nav class="nav" id="site-nav"><a href="/ja/discover/" class="nav-link">ガイド</a>
+                <a href="/ja/science/" class="nav-link">科学</a>
+                <a href="/ja/about.html" class="nav-link">Mindrinkについて</a><details class="language-dropdown"><summary class="language-toggle" aria-label="Language selector">JA</summary><div class="language-menu"><a href="/import-drinkcontrol-to-mindrink.html" class="language-option">English</a><a href="/fr/import-drinkcontrol-to-mindrink.html" class="language-option">Français</a><a href="/de/import-drinkcontrol-to-mindrink.html" class="language-option">Deutsch</a><a href="/es/import-drinkcontrol-to-mindrink.html" class="language-option">Español</a><a href="/pt/import-drinkcontrol-to-mindrink.html" class="language-option">Português</a><a href="/id/import-drinkcontrol-to-mindrink.html" class="language-option">Bahasa Indonesia</a><a href="/it/import-drinkcontrol-to-mindrink.html" class="language-option">Italiano</a><a href="/ja/import-drinkcontrol-to-mindrink.html" class="language-option is-active" aria-current="page">日本語</a></div></details></nav></div></header>
+
+    <main>
+        <section class="answer-hero">
+            <div class="container narrow">
+                <p class="breadcrumb"><a href="/ja/faq.html">よくある質問</a> / DrinkControlからのインポート</p>
+                <h1>DrinkControlの日記をMindrinkにインポートする方法</h1>
+                <p class="hero-intro">DrinkControlのJSONバックアップから、飲酒記録と「飲酒なし」と記録した日をMindrinkにインポートできます。Mindrinkでの手順はiPhoneでもAndroidでも同じです。インポートすると、既存の飲酒記録や設定を置き換えずに、日記へ記録が追加されます。</p>
+            </div>
+        </section>
+
+        <section class="answer-content">
+            <div class="container narrow">
+                <section class="answer-block answer-first">
+                    <h2>4つの手順で日記をインポートする</h2>
+                    <ol class="answer-list">
+                        <li><strong>DrinkControlのバックアップを作成します。</strong> DrinkControlの<strong>Settings</strong>で、データのバックアップ機能を探します。元のファイルを、Mindrinkを使用するスマートフォンからアクセスできる場所に保存してください。CSVエクスポートではなく、バックアップを使用します。すでにMindrinkを使用している場合は、<strong>Settings</strong> › <strong>Data Management</strong> › <strong>Export Mindrink Backup</strong>で、現在の日記のコピーを別途作成できます。</li>
+                        <li><strong>JSONファイルを探します。</strong> バックアップのファイル名が<code>.zip</code>で終わる場合は、ファイル管理アプリで解凍し、中にある<code>.json</code>ファイルを探します。すでに<code>.json</code>で終わっている場合は、そのまま使用します。</li>
+                        <li><strong>Mindrinkでファイルを選択します。</strong> <strong>Settings</strong> › <strong>Data Management</strong> › <strong>Import from Drink Control (JSON)</strong>の順に進みます。DrinkControlのJSONファイルを選択してください。<strong>Import Mindrink Backup</strong>は、Mindrinkで作成したファイル用の別の項目です。</li>
+                        <li><strong>Calendarで結果を確認します。</strong> 結果の概要では、飲酒記録と「飲酒なし」と記録した日が別々に集計されます。該当する場合は、不明な飲み物の種類、推定値、またはスキップされた記録も表示されます。覚えている日付を選び、1杯の量、アルコール度数、杯数を確認してください。次に、「飲酒なし」と記録した日と、何も記録しなかった日付を確認します。結果の確認が終わるまで、バックアップは保管してください。</li>
+                    </ol>
+                </section>
+
+                <section class="answer-block">
+                    <h2>何が移行されますか？</h2>
+                    <ul class="answer-list">
+                        <li><strong>飲酒記録と日付：</strong> バックアップに有効な値が含まれている場合、インポートされた飲酒記録では、日付、1杯の量、アルコール度数、杯数が維持されます。Mindrinkがアルコール単位とアルコール由来のカロリーを計算します。時刻は移行されない場合があります。</li>
+                        <li><strong>飲み物のカテゴリー：</strong> ショットは<strong>Spirits</strong>、酒精強化ワインは<strong>Fortified Wine</strong>として表示されます。Mindrinkで認識されない種類でも、使用できる量の情報があれば<strong>Other</strong>として表示される場合があります。認識できる種類で量の情報が不足している場合、Mindrinkが推定することがあります。使用できない記録はスキップされる場合があります。</li>
+                        <li><strong>「飲酒なし」と記録した日：</strong> 「飲酒なし」と明示的に記録した日だけが、その状態で移行されます。何も記録していない日付は数えられません。どちらかの日記に飲酒記録がある日付では、「飲酒なし」の記録より飲酒記録が優先されます。「飲酒なし」の日だけを含むファイルでは、概要の飲酒記録が0件でも、その日付を追加できます。</li>
+                    </ul>
+                </section>
+
+                <section class="answer-block">
+                    <h2>インポートが想定どおりに進まない場合</h2>
+                    <ul class="answer-list">
+                        <li><strong>ファイルがグレー表示される、または拒否される場合：</strong> ZIP、CSV、Mindrinkのバックアップではなく、元のDrinkControl JSONを選択していることを確認してください。ファイルサイズの上限は5 MiBです。</li>
+                        <li><strong>No records to import：</strong> 選択したバックアップに日記の記録が含まれていることを確認してください。</li>
+                        <li><strong>Already Imported：</strong> 同じファイルをもう一度選択しても、アプリを再起動した後を含め、記録は追加されません。ただし、新しくエクスポートしたファイルや編集したファイルについては、この判定に頼らないでください。インポートしても、2つの日記が同期されるわけではありません。</li>
+                    </ul>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer"><div class="container"><div class="footer-content"><p class="footer-text">&copy; <span id="current-year">2026</span> Mindrink. 無断転載を禁じます。</p><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+                    <a href="/ja/privacy.html" class="footer-link">プライバシーポリシー</a>
+                    <a href="/ja/discover/" class="footer-link">ガイド</a>
+                    <a href="/ja/science/" class="footer-link">科学</a>
+                    <a href="/ja/about.html" class="footer-link">Mindrinkについて</a>
+                    <a href="/ja/#how-it-works" class="footer-link">使い方</a>
+                </div></div></div></footer>
+    <script>
+        const toggle = document.querySelector('.menu-toggle');
+        const nav = document.getElementById('site-nav');
+        function setMenuOpen(open) {
+            nav.classList.toggle('active', open);
+            toggle.classList.toggle('active', open);
+            toggle.setAttribute('aria-expanded', String(open));
+        }
+        toggle.addEventListener('click', () => setMenuOpen(toggle.getAttribute('aria-expanded') === 'false'));
+        document.addEventListener('click', event => {
+            if (!event.target.closest('.header-container') || event.target.closest('.nav-link')) {
+                setMenuOpen(false);
+            }
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+                setMenuOpen(false);
+                toggle.focus();
+            }
+        });
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+    <script type="module" src="/scripts/analytics.js?v=analytics-20261107b"></script>
+</body>
+</html>
