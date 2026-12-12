@@ -11,6 +11,7 @@ import {
   calculateTotals,
   calculateUkUnits,
   calculateUsStandardDrinks,
+  validateCalculatorDraft,
 } from '../shared/alcohol/formulas.js';
 
 describe('alcohol formulas', () => {
@@ -106,11 +107,11 @@ describe('alcohol formulas', () => {
     assert.equal(result.usStandardDrinks, null);
   });
 
-  it('treats zero values as valid zero results', () => {
+  it('treats a positive-volume drink at zero ABV as a valid zero result', () => {
     const result = calculateDrinkResult({
-      volumeMl: 0,
+      volumeMl: 500,
       abvPercent: 0,
-      quantity: 0,
+      quantity: 1,
     });
 
     assert.equal(result.isValid, true);
@@ -119,6 +120,28 @@ describe('alcohol formulas', () => {
     assert.equal(result.usStandardDrinks, 0);
     assert.equal(result.alcoholGrams, 0);
     assert.equal(result.calories, 0);
+  });
+
+  it('rejects nonpositive volumes for single and total calculations', () => {
+    const valid = { volumeMl: 500, abvPercent: 5, quantity: 1 };
+    for (const volumeMl of [0, -1]) {
+      const invalid = { ...valid, volumeMl };
+      assert.equal(calculateDrinkResult(invalid).isValid, false);
+      assert.equal(calculateTotals([invalid]).isValid, false);
+      assert.deepEqual(calculateTotals([valid, invalid]), calculateTotals([valid]));
+    }
+    assert.equal(calculateDrinkResult({ ...valid, volumeMl: 0.1 }).isValid, true);
+  });
+
+  it('reports the draft field and reason without clamping input', () => {
+    assert.deepEqual(validateCalculatorDraft({ volumeMl: null, abvPercent: -1, quantity: 101 }),
+      { volumeMl: 'missing', abvPercent: 'below', quantity: 'above' });
+    assert.deepEqual(validateCalculatorDraft({ volumeMl: 0, abvPercent: 0, quantity: 0 }),
+      { volumeMl: 'below', abvPercent: null, quantity: 'below' });
+    assert.deepEqual(validateCalculatorDraft({ volumeMl: 5001, abvPercent: 100.1, quantity: 1.5 }),
+      { volumeMl: 'above', abvPercent: 'above', quantity: 'whole' });
+    assert.deepEqual(validateCalculatorDraft({ volumeMl: 5000, abvPercent: 100, quantity: 100 }),
+      { volumeMl: null, abvPercent: null, quantity: null });
   });
 
   it('calculates totals for multiple rows', () => {

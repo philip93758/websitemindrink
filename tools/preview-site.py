@@ -8,7 +8,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_DIRECTORIES = {
-    "alcohol-unit-calculator", "assets", "blog", "de", "discover", "es",
+    "alcohol-unit-calculator", "assets", "blog", "de", "discover", "en-gb", "es",
     "fr", "id", "it", "ja", "pt", "science", "scripts", "shared",
 }
 PUBLIC_ROOT_FILES = {"CNAME", "robots.txt", "site.webmanifest", "sitemap.xml", "styles.css"}

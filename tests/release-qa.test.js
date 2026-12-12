@@ -66,22 +66,37 @@ for (const path of ['binge-drinking.html','dry-day.html','private-alcohol-tracki
 }
 
 test('calculator typing preserves editor text; explicit preset sync still replaces it', () => {
-  const fields = Object.fromEntries(['selected-drink-type','selected-volume','selected-abv','selected-quantity'].map(id => [id, {value:''}]));
+  const fields = {};
+  for (const id of ['selected-drink-type', 'selected-volume', 'selected-abv', 'selected-quantity']) {
+    fields[id] = {
+      value: '',
+      listeners: {},
+      attributes: {},
+      get valueAsNumber() { return this.value === '' ? NaN : Number(this.value); },
+      after(element) { fields[element.id] = element; },
+      addEventListener(event, listener) { this.listeners[event] = listener; },
+      setAttribute(name, value) { this.attributes[name] = value; },
+      removeAttribute(name) { delete this.attributes[name]; },
+    };
+  }
   const context = vm.createContext({ ...formulas, ...constants, ...drinks,
     trackCalculatorStarted() {},
-    document: {documentElement:{lang:'en'},readyState:'loading',addEventListener(){},getElementById:id => fields[id] || null},
+    document: {documentElement:{lang:'en'},readyState:'loading',addEventListener(){},createElement:() => ({}),getElementById:id => fields[id] || null},
   });
   const script = read('scripts/alcohol-unit-calculator.js').replace(/^import[\s\S]*?;\s*/gm, '');
-  vm.runInContext(script + '\nglobalThis.api={updateDraft,parseNumericInput,getInputHint};', context);
+  vm.runInContext(script + '\nsetupEditorEvents(); globalThis.api={calculatorState,updateDraft};', context);
+  const input = fields['selected-abv'];
   for (const raw of ['4.','4.5','0.5','12.5','']) {
-    fields['selected-abv'].value = raw;
-    context.api.updateDraft(draft => {draft.abvPercent = context.api.parseNumericInput(raw);});
-    assert.equal(fields['selected-abv'].value, raw);
+    input.value = raw;
+    input.listeners.input();
+    assert.equal(input.value, raw);
+    assert.equal(context.api.calculatorState.draftDrink.abvPercent, raw === '' ? null : Number(raw));
   }
+  assert.equal(input.attributes['aria-invalid'], 'true');
   context.api.updateDraft(draft => {draft.abvPercent=12; draft.volumeMl=175;}, true);
-  assert.equal(fields['selected-abv'].value, 12);
+  assert.equal(input.value, 12);
   assert.equal(fields['selected-volume'].value, 175);
-  assert.notEqual(context.api.getInputHint({volumeMl:500,abvPercent:5,quantity:1.5}), '');
+  assert.equal(input.attributes['aria-invalid'], undefined);
 });
 
 test('methodology source spans wrap and lazy image layout uses definite proportional widths', () => {

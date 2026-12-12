@@ -41,10 +41,27 @@ export function normalizeAlcoholInput(input) {
   if (!input) {
     return { volumeMl: null, abvPercent: null, quantity: null };
   }
+  const volumeMl = clampValue(input.volumeMl, MIN_VOLUME_ML, MAX_VOLUME_ML);
   return {
-    volumeMl: clampValue(input.volumeMl, MIN_VOLUME_ML, MAX_VOLUME_ML),
+    volumeMl: volumeMl > MIN_VOLUME_ML ? volumeMl : null,
     abvPercent: clampValue(input.abvPercent, MIN_ABV_PERCENT, MAX_ABV_PERCENT),
     quantity: clampValue(input.quantity, MIN_QUANTITY, MAX_QUANTITY),
+  };
+}
+
+function rangeIssue(value, min, max, exclusiveMin = false) {
+  if (!Number.isFinite(value)) return 'missing';
+  if (value < min || (exclusiveMin && value === min)) return 'below';
+  if (value > max) return 'above';
+  return null;
+}
+
+// The editor rejects invalid input instead of silently clamping it.
+export function validateCalculatorDraft({ volumeMl, abvPercent, quantity }) {
+  return {
+    volumeMl: rangeIssue(volumeMl, MIN_VOLUME_ML, MAX_VOLUME_ML, true),
+    abvPercent: rangeIssue(abvPercent, MIN_ABV_PERCENT, MAX_ABV_PERCENT),
+    quantity: rangeIssue(quantity, 1, MAX_QUANTITY) ?? (Number.isInteger(quantity) ? null : 'whole'),
   };
 }
 

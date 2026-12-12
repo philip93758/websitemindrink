@@ -854,6 +854,16 @@ html {
     scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+#example-week {
+    scroll-margin-top: 80px;
+}
+
 /* Focus states for accessibility */
 a:focus,
 button:focus {
@@ -1534,14 +1544,23 @@ body.answer-page main {
     font-size: 22px;
 }
 
-.calculator-status {
-    margin: 0;
-    padding: 12px 14px;
-    border-radius: var(--border-radius-small);
-    background-color: rgba(26, 26, 26, 0.05);
-    color: var(--text-light);
+.calculator-input[aria-invalid="true"] {
+    border-color: #9d3022;
+}
+
+.calculator-field-error {
+    color: #9d3022;
     font-size: 14px;
     line-height: 1.5;
+}
+
+.calculator-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 .weekly-builder {

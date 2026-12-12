@@ -3,7 +3,8 @@ import {
   calculateDrinkResult,
   calculateEquivalents,
   calculateTotals,
-} from '/shared/alcohol/formulas.js?v=calculator-20261012it';
+  validateCalculatorDraft,
+} from '/shared/alcohol/formulas.js?v=calculator-20261209';
 import {
   trackAppCtaClicked,
   trackAppCtaViewed,
@@ -21,7 +22,11 @@ import {
   MAX_VOLUME_ML,
 } from '/shared/alcohol/constants.js?v=calculator-20261012it';
 
-const MIN_ADD_QUANTITY = 1;
+const EDITOR_FIELDS = [
+  { field: 'volumeMl', id: 'selected-volume', max: MAX_VOLUME_ML },
+  { field: 'abvPercent', id: 'selected-abv', max: MAX_ABV_PERCENT },
+  { field: 'quantity', id: 'selected-quantity', max: MAX_QUANTITY },
+];
 
 const LOCALES = {
   en: {
@@ -37,8 +42,11 @@ const LOCALES = {
       custom: 'Custom',
     },
     incomplete: 'Incomplete',
-    enterDetails: 'Enter drink details to see results.',
-    limits: 'Use volume up to {volume}ml, ABV up to {abv}%, and quantity up to {quantity}.',
+    validation: {
+      volumeMl: { missing: 'Enter the volume in mL.', below: 'Volume must be greater than 0 mL.', above: 'Volume must be {max} mL or less.' },
+      abvPercent: { missing: 'Enter the alcohol strength (ABV).', below: 'Alcohol strength must be 0% or higher.', above: 'Alcohol strength must be {max}% or less.' },
+      quantity: { missing: 'Enter the number of drinks.', below: 'Enter at least 1 drink.', above: 'Enter no more than {max} drinks.', whole: 'Enter a whole number of drinks.' },
+    },
     totalEmpty: "No drinks added yet.",
     totalOptional: 'Optional: add the drink above to estimate a total.',
     rowDetail: '{quantity} x {volume}ml at {abv}%',
@@ -46,7 +54,6 @@ const LOCALES = {
     remove: 'Remove',
     byDrinkType: 'By drink type:',
     breakdown: '{count} drinks, {standard} standard units, {uk} UK units, {calories} calories',
-    totalIncomplete: 'Some rows need volume, ABV, and quantity before they count.',
     addToTotal: "Add this drink to total",
     equivalents: {
       heading: 'Equivalent to',
@@ -59,8 +66,11 @@ const LOCALES = {
   de: {
     drinks: { beer: 'Bier', wine: 'Wein', sparkling_wine: 'Sekt', cider: 'Cidre', spirits: 'Spirituosen', cocktail: 'Cocktail', liqueur: 'Likör', fortified_wine: 'Likörwein', custom: 'Eigene Eingabe' },
     incomplete: 'Unvollständig',
-    enterDetails: 'Getränkedaten eingeben, um Ergebnisse zu sehen.',
-    limits: 'Nutze höchstens {volume} ml, {abv}% ABV und Menge {quantity}.',
+    validation: {
+      volumeMl: { missing: 'Gib die Getränkemenge in ml ein.', below: 'Die Getränkemenge muss größer als 0 ml sein.', above: 'Die Getränkemenge darf höchstens {max} ml betragen.' },
+      abvPercent: { missing: 'Gib den Alkoholgehalt ein.', below: 'Der Alkoholgehalt muss mindestens 0 % betragen.', above: 'Der Alkoholgehalt darf höchstens {max} % betragen.' },
+      quantity: { missing: 'Gib die Anzahl der Getränke ein.', below: 'Gib mindestens 1 Getränk ein.', above: 'Gib höchstens {max} Getränke ein.', whole: 'Gib die Anzahl der Getränke als ganze Zahl ein.' },
+    },
     totalEmpty: "Noch keine Getränke hinzugefügt.",
     totalOptional: 'Freiwillig: Füge das Getränk oben hinzu, um eine Gesamtsumme zu schätzen.',
     rowDetail: '{quantity} x {volume} ml bei {abv}%',
@@ -68,7 +78,6 @@ const LOCALES = {
     remove: 'Entfernen',
     byDrinkType: 'Nach Getränk:',
     breakdown: '{count} Getränke, {standard} Standardeinheiten, {uk} UK-Einheiten, {calories} Kalorien',
-    totalIncomplete: 'Einige Zeilen brauchen Volumen, ABV und Anzahl.',
     addToTotal: "Dieses Getränk zur Summe hinzufügen",
     equivalents: {
       heading: 'Entspricht',
@@ -81,8 +90,11 @@ const LOCALES = {
   fr: {
     drinks: { beer: 'Bière', wine: 'Vin', sparkling_wine: 'Vin pétillant', cider: 'Cidre', spirits: 'Spiritueux', cocktail: 'Cocktail', liqueur: 'Liqueur', fortified_wine: 'Vin fortifié', custom: 'Personnalisé' },
     incomplete: 'Incomplet',
-    enterDetails: 'Saisissez les détails de la boisson pour voir les résultats.',
-    limits: 'Utilisez jusqu’à {volume} ml, {abv}% ABV et une quantité de {quantity}.',
+    validation: {
+      volumeMl: { missing: 'Indiquez le volume de la boisson en ml.', below: 'Le volume doit être supérieur à 0 ml.', above: 'Le volume ne peut pas dépasser {max} ml.' },
+      abvPercent: { missing: 'Indiquez le degré d’alcool.', below: 'Le degré d’alcool ne peut pas être négatif.', above: 'Le degré d’alcool ne peut pas dépasser {max} %.' },
+      quantity: { missing: 'Indiquez le nombre de boissons.', below: 'Indiquez au moins 1 boisson.', above: 'Indiquez au maximum {max} boissons.', whole: 'Indiquez un nombre entier de boissons.' },
+    },
     totalEmpty: "Aucune boisson ajoutée pour le moment.",
     totalOptional: 'Facultatif : ajoutez la boisson ci-dessus pour estimer un total.',
     rowDetail: '{quantity} x {volume} ml à {abv}%',
@@ -90,7 +102,6 @@ const LOCALES = {
     remove: 'Supprimer',
     byDrinkType: 'Par type de boisson :',
     breakdown: '{count} boissons, {standard} unités standard, {uk} unités UK, {calories} calories',
-    totalIncomplete: 'Certaines lignes ont besoin du volume, de l’ABV et de la quantité.',
     addToTotal: "Ajouter cette boisson au total",
     equivalents: {
       heading: 'Équivaut à',
@@ -103,8 +114,11 @@ const LOCALES = {
   es: {
     drinks: { beer: 'Cerveza', wine: 'Vino', sparkling_wine: 'Espumoso', cider: 'Sidra', spirits: 'Destilados', cocktail: 'Cóctel', liqueur: 'Licor', fortified_wine: 'Vino fortificado', custom: 'Personalizado' },
     incomplete: 'Incompleto',
-    enterDetails: 'Introduce los datos de la bebida para ver resultados.',
-    limits: 'Usa hasta {volume} ml, {abv}% ABV y cantidad {quantity}.',
+    validation: {
+      volumeMl: { missing: 'Introduce el volumen de la bebida en ml.', below: 'El volumen debe ser mayor que 0 ml.', above: 'El volumen no puede superar los {max} ml.' },
+      abvPercent: { missing: 'Introduce la graduación alcohólica.', below: 'La graduación alcohólica no puede ser negativa.', above: 'La graduación alcohólica no puede superar el {max} %.' },
+      quantity: { missing: 'Introduce el número de bebidas.', below: 'Introduce al menos 1 bebida.', above: 'Introduce como máximo {max} bebidas.', whole: 'Introduce un número entero de bebidas.' },
+    },
     totalEmpty: "Aún no has añadido bebidas.",
     totalOptional: 'Voluntario: añade la bebida de arriba para estimar un total.',
     rowDetail: '{quantity} x {volume} ml al {abv}%',
@@ -112,7 +126,6 @@ const LOCALES = {
     remove: 'Eliminar',
     byDrinkType: 'Por tipo de bebida:',
     breakdown: '{count} bebidas, {standard} unidades estándar, {uk} unidades UK, {calories} calorías',
-    totalIncomplete: 'Algunas filas necesitan volumen, ABV y cantidad.',
     addToTotal: "Añadir esta bebida al total",
     equivalents: {
       heading: 'Equivalente a',
@@ -125,8 +138,11 @@ const LOCALES = {
   pt: {
     drinks: { beer: 'Cerveja', wine: 'Vinho', sparkling_wine: 'Espumante', cider: 'Cidra', spirits: 'Destilados', cocktail: 'Coquetel', liqueur: 'Licor', fortified_wine: 'Vinho fortificado', custom: 'Personalizado' },
     incomplete: 'Incompleto',
-    enterDetails: 'Insira os dados da bebida para ver os resultados.',
-    limits: 'Use até {volume} ml, {abv}% ABV e quantidade {quantity}.',
+    validation: {
+      volumeMl: { missing: 'Informe o volume da bebida em ml.', below: 'O volume deve ser maior que 0 ml.', above: 'O volume não pode passar de {max} ml.' },
+      abvPercent: { missing: 'Informe o teor alcoólico.', below: 'O teor alcoólico não pode ser negativo.', above: 'O teor alcoólico não pode passar de {max}%.' },
+      quantity: { missing: 'Informe a quantidade de bebidas.', below: 'Informe pelo menos 1 bebida.', above: 'Informe no máximo {max} bebidas.', whole: 'Informe um número inteiro de bebidas.' },
+    },
     totalEmpty: "Nenhuma bebida adicionada ainda.",
     totalOptional: 'Voluntário: adicione a bebida acima para estimar um total.',
     rowDetail: '{quantity} x {volume} ml a {abv}%',
@@ -134,7 +150,6 @@ const LOCALES = {
     remove: 'Remover',
     byDrinkType: 'Por tipo de bebida:',
     breakdown: '{count} bebidas, {standard} unidades padrão, {uk} unidades UK, {calories} calorias',
-    totalIncomplete: 'Algumas linhas precisam de volume, ABV e quantidade.',
     addToTotal: "Adicionar esta bebida ao total",
     equivalents: {
       heading: 'Equivalente a',
@@ -147,8 +162,11 @@ const LOCALES = {
   id: {
     drinks: { beer: 'Bir', wine: 'Anggur', sparkling_wine: 'Sparkling wine', cider: 'Sider', spirits: 'Minuman keras', cocktail: 'Koktail', liqueur: 'Liqueur', fortified_wine: 'Anggur fortifikasi', custom: 'Kustom' },
     incomplete: 'Belum lengkap',
-    enterDetails: 'Masukkan detail minuman untuk melihat hasil.',
-    limits: 'Gunakan maksimal {volume} ml, ABV {abv}%, dan jumlah {quantity}.',
+    validation: {
+      volumeMl: { missing: 'Masukkan volume minuman dalam ml.', below: 'Volume minuman harus lebih dari 0 ml.', above: 'Volume minuman maksimal {max} ml.' },
+      abvPercent: { missing: 'Masukkan kadar alkohol.', below: 'Kadar alkohol tidak boleh kurang dari 0%.', above: 'Kadar alkohol maksimal {max}%.' },
+      quantity: { missing: 'Masukkan jumlah minuman.', below: 'Masukkan minimal 1 minuman.', above: 'Masukkan maksimal {max} minuman.', whole: 'Masukkan jumlah minuman dalam bilangan bulat.' },
+    },
     totalEmpty: "Belum ada minuman yang ditambahkan.",
     totalOptional: 'Sukarela: tambahkan minuman di atas untuk memperkirakan total.',
     rowDetail: '{quantity} x {volume} ml pada {abv}%',
@@ -156,7 +174,6 @@ const LOCALES = {
     remove: 'Hapus',
     byDrinkType: 'Menurut jenis minuman:',
     breakdown: '{count} minuman, {standard} unit standar, {uk} unit UK, {calories} kalori',
-    totalIncomplete: 'Beberapa baris membutuhkan volume, ABV, dan jumlah.',
     addToTotal: "Tambahkan minuman ini ke total",
     equivalents: {
       heading: 'Setara dengan',
@@ -169,8 +186,11 @@ const LOCALES = {
   it: {
     drinks: { beer: 'Birra', wine: 'Vino', sparkling_wine: 'Spumante', cider: 'Sidro', spirits: 'Superalcolici', cocktail: 'Cocktail', liqueur: 'Liquore', fortified_wine: 'Vino fortificato', custom: 'Personalizzato' },
     incomplete: 'Incompleto',
-    enterDetails: 'Inserisci i dettagli della bevanda per vedere i risultati.',
-    limits: 'Usa fino a {volume} ml, {abv}% ABV e quantità {quantity}.',
+    validation: {
+      volumeMl: { missing: 'Inserisci il volume della bevanda in ml.', below: 'Il volume deve essere superiore a 0 ml.', above: 'Il volume non può superare {max} ml.' },
+      abvPercent: { missing: 'Inserisci il grado alcolico.', below: 'Il grado alcolico non può essere negativo.', above: 'Il grado alcolico non può superare il {max}%.' },
+      quantity: { missing: 'Inserisci il numero di bevande.', below: 'Inserisci almeno 1 bevanda.', above: 'Inserisci al massimo {max} bevande.', whole: 'Inserisci un numero intero di bevande.' },
+    },
     totalEmpty: "Nessuna bevanda aggiunta.",
     totalOptional: 'Facoltativo: aggiungi la bevanda sopra per stimare un totale.',
     rowDetail: '{quantity} x {volume} ml al {abv}%',
@@ -179,7 +199,6 @@ const LOCALES = {
     remove: 'Rimuovi',
     byDrinkType: 'Per tipo di bevanda:',
     breakdown: '{count} bevande, {standard} unità Mindrink (10 g), {calories} calorie dell’alcol',
-    totalIncomplete: 'Alcune righe richiedono volume, ABV e quantità.',
     addToTotal: "Aggiungi questa bevanda al totale",
     equivalents: {
       heading: 'Equivalente a',
@@ -192,8 +211,11 @@ const LOCALES = {
   ja: {
     drinks: { beer: 'ビール', wine: 'ワイン', sparkling_wine: 'スパークリングワイン', cider: 'シードル', spirits: '蒸留酒', cocktail: 'カクテル', liqueur: 'リキュール', fortified_wine: '酒精強化ワイン', custom: 'その他（容量・度数を入力）' },
     incomplete: '未入力',
-    enterDetails: '結果を見るには飲み物の詳細を入力してください。',
-    limits: '容量は{volume} mlまで、アルコール度数は{abv}%まで、数量は{quantity}までです。',
+    validation: {
+      volumeMl: { missing: '飲み物の容量を ml で入力してください。', below: '容量は 0 ml より大きい値を入力してください。', above: '容量は {max} ml 以下で入力してください。' },
+      abvPercent: { missing: 'アルコール度数を入力してください。', below: 'アルコール度数は 0% 以上で入力してください。', above: 'アルコール度数は {max}% 以下で入力してください。' },
+      quantity: { missing: '飲み物の数量を入力してください。', below: '飲み物の数量は 1 以上で入力してください。', above: '飲み物の数量は {max} 以下で入力してください。', whole: '飲み物の数量は整数で入力してください。' },
+    },
     totalEmpty: "まだ飲み物が追加されていません。",
     totalOptional: '必要に応じて、上の飲み物を追加すると合計を確認できます。',
     rowDetail: '{volume} ml・{abv}% × {quantity}',
@@ -201,7 +223,6 @@ const LOCALES = {
     remove: '削除',
     byDrinkType: '飲み物別:',
     breakdown: '数量{count}、{standard}ドリンク（10 g）、{uk} UK単位、アルコール由来のカロリー{calories}',
-    totalIncomplete: '一部の行で容量、アルコール度数、数量を確認してください。',
     addToTotal: "この飲み物を合計に追加",
     equivalents: {
       heading: '換算すると',
@@ -260,27 +281,33 @@ function getDrinkLabel(drinkType) {
   return copy.drinks[drinkType] || getDrinkPreset(drinkType).label;
 }
 
-function getInputHint({ volumeMl, abvPercent, quantity }) {
-  if (volumeMl === null || volumeMl === '' || abvPercent === null || abvPercent === '' || quantity === null || quantity === '') {
-    return copy.enterDetails;
+function canAddDraft(issues = validateCalculatorDraft(calculatorState.draftDrink)) {
+  return !Object.values(issues).some(Boolean);
+}
+
+function renderValidation(issues) {
+  const messages = [];
+  for (const { field, id, max } of EDITOR_FIELDS) {
+    const input = document.getElementById(id);
+    const error = document.getElementById(`${id}-error`);
+    if (!input || !error) continue;
+
+    const message = issues[field] ? t(copy.validation[field][issues[field]], { max: max.toLocaleString(language) }) : '';
+    if (error.textContent !== message) error.textContent = message;
+    error.hidden = !message;
+    if (message) {
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', error.id);
+      messages.push(message);
+    } else {
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+    }
   }
 
-  if (quantity < MIN_ADD_QUANTITY || !Number.isInteger(quantity)) {
-    return copy.enterDetails;
-  }
-
-  if (
-    volumeMl < 0 ||
-    abvPercent < 0 ||
-    quantity < 0 ||
-    volumeMl > MAX_VOLUME_ML ||
-    abvPercent > MAX_ABV_PERCENT ||
-    quantity > MAX_QUANTITY
-  ) {
-    return t(copy.limits, { volume: MAX_VOLUME_ML, abv: MAX_ABV_PERCENT, quantity: MAX_QUANTITY });
-  }
-
-  return '';
+  const status = document.getElementById('selected-calculator-status');
+  const announcement = messages.join(' ');
+  if (status && status.textContent !== announcement) status.textContent = announcement;
 }
 
 function setText(id, value) {
@@ -289,32 +316,16 @@ function setText(id, value) {
 }
 
 function syncEditorFields() {
-  const fields = {
-    type: document.getElementById('selected-drink-type'),
-    volume: document.getElementById('selected-volume'),
-    abv: document.getElementById('selected-abv'),
-    quantity: document.getElementById('selected-quantity'),
-  };
   const draft = calculatorState.draftDrink;
-
-  if (fields.type) fields.type.value = draft.drinkType;
-  if (fields.volume) fields.volume.value = draft.volumeMl ?? '';
-  if (fields.abv) fields.abv.value = draft.abvPercent ?? '';
-  if (fields.quantity) fields.quantity.value = draft.quantity ?? '';
+  const type = document.getElementById('selected-drink-type');
+  if (type) type.value = draft.drinkType;
+  for (const { field, id } of EDITOR_FIELDS) {
+    const input = document.getElementById(id);
+    if (input) input.value = draft[field] ?? '';
+  }
 }
 
-function unroundedAlcoholGrams(drink) {
-  const volumeMl = Number(drink.volumeMl);
-  const abvPercent = Number(drink.abvPercent);
-  const quantity = Number(drink.quantity);
-
-  if (!Number.isFinite(volumeMl) || !Number.isFinite(abvPercent) || !Number.isFinite(quantity)) {
-    return null;
-  }
-  if (volumeMl < 0 || abvPercent < 0 || quantity < MIN_ADD_QUANTITY) {
-    return null;
-  }
-
+function unroundedAlcoholGrams({ volumeMl, abvPercent, quantity }) {
   return volumeMl * (abvPercent / 100) * ETHANOL_DENSITY_G_PER_ML * quantity;
 }
 
@@ -373,10 +384,7 @@ function fillEquivalentCards(ids, alcoholGrams, visible) {
   container.hidden = false;
 }
 
-function renderEquivalents() {
-  const draft = calculatorState.draftDrink;
-  const result = calculateDrinkResult(draft, referenceGrams);
-  const hint = getInputHint(draft);
+function renderEquivalents(visible) {
   fillEquivalentCards(
     {
       container: 'equivalent-container',
@@ -390,43 +398,29 @@ function renderEquivalents() {
       wineSubtitle: 'equivalent-wine-subtitle',
       wineCard: 'equivalent-wine-card',
     },
-    unroundedAlcoholGrams(draft),
-    result.isValid && hint === ''
+    visible ? unroundedAlcoholGrams(calculatorState.draftDrink) : null,
+    visible
   );
 }
 
-function renderDraftResults() {
+function renderDraftResults(syncFields = false) {
+  if (syncFields) syncEditorFields();
   const draft = calculatorState.draftDrink;
-  const hint = getInputHint(draft);
-  const result = calculateDrinkResult(draft, referenceGrams);
-  const statusEl = document.getElementById('selected-calculator-status');
-  const resultIds = [
-    'selected-uk-units',
-    'selected-italian',
-    'selected-global',
-    'selected-us',
-    'selected-grams',
-    'selected-calories',
-  ];
+  const issues = validateCalculatorDraft(draft);
+  const valid = canAddDraft(issues);
+  const result = valid ? calculateDrinkResult(draft, referenceGrams) : null;
+  renderValidation(issues);
 
-  if (statusEl) {
-    statusEl.textContent = hint;
-    statusEl.hidden = hint === '';
-  }
+  const addButton = document.getElementById('total-add-row');
+  if (addButton) addButton.disabled = !valid;
 
-  if (!result.isValid || hint !== '') {
-    resultIds.forEach((id) => setText(id, ''));
-    renderEquivalents();
-    return;
-  }
-
-  setText('selected-uk-units', formatNumber(result.ukUnits));
-  setText('selected-global', formatNumber(result.globalStandardDrinks));
-  setText('selected-italian', formatNumber(result.referenceUnits));
-  setText('selected-us', formatNumber(result.usStandardDrinks));
-  setText('selected-grams', formatNumber(result.alcoholGrams));
-  setText('selected-calories', formatCalories(result.calories));
-  renderEquivalents();
+  setText('selected-uk-units', formatNumber(result?.ukUnits));
+  setText('selected-global', formatNumber(result?.globalStandardDrinks));
+  setText('selected-italian', formatNumber(result?.referenceUnits));
+  setText('selected-us', formatNumber(result?.usStandardDrinks));
+  setText('selected-grams', formatNumber(result?.alcoholGrams));
+  setText('selected-calories', formatCalories(result?.calories));
+  renderEquivalents(valid);
 }
 
 function renderTotalRows() {
@@ -493,10 +487,6 @@ function renderTotalTotals() {
     emptyState.hidden = hasRows;
   }
   const totals = calculateTotals(calculatorState.totalRows, referenceGrams);
-  const rowHints = calculatorState.totalRows.map(getInputHint).filter(Boolean);
-  const blockingHint = rowHints.find((message) => message !== copy.enterDetails) || '';
-  const totalHint = blockingHint ||
-    (!totals.isValid && rowHints.length > 0 ? copy.totalIncomplete : '');
 
   const totalsContainer = document.getElementById('total-totals');
   if (!totalsContainer) return;
@@ -507,7 +497,7 @@ function renderTotalTotals() {
     return;
   }
 
-  if (totals.isValid && totalHint === '') {
+  if (totals.isValid) {
     setText('total-global', formatNumber(totals.totalGlobalStandardDrinks));
     setText('total-italian', formatNumber(totals.totalReferenceUnits));
     setText('total-uk-units', formatNumber(totals.totalUkUnits));
@@ -519,41 +509,21 @@ function renderTotalTotals() {
       .forEach((id) => setText(id, ''));
   }
 
-  const totalGrams = calculatorState.totalRows.reduce((sum, row) => {
-    const grams = unroundedAlcoholGrams(row);
-    return grams == null ? sum : sum + grams;
-  }, 0);
+  const totalGrams = calculatorState.totalRows.reduce((sum, row) => sum + unroundedAlcoholGrams(row), 0);
 
   fillEquivalentCards(
     TOTAL_EQUIVALENT_IDS,
     totalGrams,
-    totals.isValid && totalHint === '' && totalGrams > 0
+    totals.isValid && totalGrams > 0
   );
 
-  totalsContainer.hidden = !hasRows || totalHint !== '';
+  totalsContainer.hidden = !totals.isValid;
 }
 
-function syncAddButton() {
-  const addRowBtn = document.getElementById('total-add-row');
-  if (!addRowBtn) return;
-
-  const hint = getInputHint(calculatorState.draftDrink);
-  const result = calculateDrinkResult(calculatorState.draftDrink, referenceGrams);
-  addRowBtn.disabled = hint !== '' || !result.isValid;
-}
-
-function renderCalculator(syncFields = true) {
-  if (syncFields) syncEditorFields();
-  renderDraftResults();
+function renderCalculator() {
+  renderDraftResults(true);
   renderTotalRows();
   renderTotalTotals();
-  syncAddButton();
-}
-
-function parseNumericInput(value) {
-  if (value === '') return null;
-  const parsed = Number(value);
-  return Number.isNaN(parsed) ? null : parsed;
 }
 
 function updateDraft(updater, syncFields = false) {
@@ -562,7 +532,7 @@ function updateDraft(updater, syncFields = false) {
   updater(calculatorState.draftDrink);
   // Preserve the active editor's raw text and caret while typing, including
   // intermediate decimal values. Preset changes explicitly replace fields.
-  renderCalculator(syncFields);
+  renderDraftResults(syncFields);
 }
 
 function showVersionNote() {
@@ -574,9 +544,7 @@ function showVersionNote() {
 }
 
 function trackCompletedDraft() {
-  const hint = getInputHint(calculatorState.draftDrink);
-  const result = calculateDrinkResult(calculatorState.draftDrink, referenceGrams);
-  if (hint !== '' || !result.isValid) return;
+  if (!canAddDraft()) return;
 
   // The signature stays in page memory only and is never passed to analytics.
   const signature = JSON.stringify(calculatorState.draftDrink);
@@ -587,10 +555,8 @@ function trackCompletedDraft() {
 
 function addDraftToTotal() {
   trackCalculatorStarted();
-  const hint = getInputHint(calculatorState.draftDrink);
-  const result = calculateDrinkResult(calculatorState.draftDrink, referenceGrams);
-  if (hint !== '' || !result.isValid) {
-    renderCalculator();
+  if (!canAddDraft()) {
+    renderDraftResults();
     return;
   }
 
@@ -606,9 +572,6 @@ function addDraftToTotal() {
 
 function setupEditorEvents() {
   const drinkSelect = document.getElementById('selected-drink-type');
-  const volumeInput = document.getElementById('selected-volume');
-  const abvInput = document.getElementById('selected-abv');
-  const quantityInput = document.getElementById('selected-quantity');
 
   if (drinkSelect) {
     drinkSelect.innerHTML = WEBSITE_DRINK_PRESETS.map((preset) =>
@@ -626,31 +589,22 @@ function setupEditorEvents() {
     });
   }
 
-  if (volumeInput) {
-    volumeInput.addEventListener('input', (event) => {
-      updateDraft((draft) => {
-        draft.volumeMl = parseNumericInput(event.target.value);
-      });
-    });
-    volumeInput.addEventListener('change', trackCompletedDraft);
-  }
+  for (const { field, id } of EDITOR_FIELDS) {
+    const input = document.getElementById(id);
+    if (!input) continue;
+    const error = document.createElement('span');
+    error.id = `${id}-error`;
+    error.className = 'calculator-field-error';
+    error.hidden = true;
+    input.after(error);
 
-  if (abvInput) {
-    abvInput.addEventListener('input', (event) => {
+    input.addEventListener('input', () => {
       updateDraft((draft) => {
-        draft.abvPercent = parseNumericInput(event.target.value);
+        const value = input.valueAsNumber;
+        draft[field] = Number.isFinite(value) ? value : null;
       });
     });
-    abvInput.addEventListener('change', trackCompletedDraft);
-  }
-
-  if (quantityInput) {
-    quantityInput.addEventListener('input', (event) => {
-      updateDraft((draft) => {
-        draft.quantity = parseNumericInput(event.target.value);
-      });
-    });
-    quantityInput.addEventListener('change', trackCompletedDraft);
+    input.addEventListener('change', trackCompletedDraft);
   }
 }
 

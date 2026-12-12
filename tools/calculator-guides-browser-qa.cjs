@@ -8,6 +8,16 @@ const root = resolve(__dirname, '..');
 const origin = 'http://127.0.0.1:4176';
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.svg': 'image/svg+xml' };
 const editions = ['en', 'en-gb', 'de', 'fr', 'es', 'pt', 'id', 'it', 'ja'];
+const fieldWords = {
+  en: [/volume/i, /alcohol strength/i, /drinks?/i],
+  de: [/Getränkemenge/i, /Alkoholgehalt/i, /Getränke?/i],
+  fr: [/volume/i, /degré d’alcool/i, /boissons?/i],
+  es: [/volumen/i, /graduación alcohólica/i, /bebidas?/i],
+  pt: [/volume/i, /teor alcoólico/i, /bebidas?/i],
+  id: [/volume minuman/i, /kadar alkohol/i, /minuman/i],
+  it: [/volume/i, /grado alcolico/i, /bevande|bevanda/i],
+  ja: [/容量/u, /アルコール度数/u, /数量/u],
+};
 const sdk = `let config; const memoryId = crypto.randomUUID();
 export default { init(token, options) { config = options; }, capture(event, properties) {
  const safe = config.before_send({ event, properties: { ...properties, distinct_id: memoryId,
@@ -24,8 +34,8 @@ export default { init(token, options) { config = options; }, capture(event, prop
     try { await fn(); passed++; }
     catch (e) { failures.push({ name, error: e.message }); }
   }
-  async function setup(viewport, privacy) {
-    const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
+  async function setup(viewport, privacy, reducedMotion) {
+    const context = await browser.newContext({ viewport, serviceWorkers: 'block', reducedMotion });
     const captured = [], assets = [];
     await context.exposeBinding('__recordAnalytics', (_, event) => captured.push(event));
     await context.addInitScript(mode => {
@@ -113,6 +123,140 @@ export default { init(token, options) { config = options; }, capture(event, prop
     }
     const international = '/alcohol-unit-calculator/';
     const uk = '/en-gb/alcohol-unit-calculator/';
+    for (const edition of editions) {
+      await check(`${edition}/320: localized field errors, zero volume and valid zero ABV`, async () => {
+        const { context, page } = await setup({ width: 320, height: 844 });
+        const field = name => page.locator('#selected-' + name);
+        const add = page.locator('#total-add-row');
+        const rows = page.locator('#total-rows .total-row');
+        const totalValues = page.locator('#total-totals .result-value');
+        const status = page.locator('#selected-calculator-status');
+        const addedEvents = () => page.evaluate(() => window.__events.filter(e => e.event === 'calculator_total_added').length);
+        const lang = edition.split('-')[0];
+        const path = edition === 'en' ? international : `/${edition}${international}`;
+        try {
+          await page.goto(origin + path);
+          await add.click();
+          const totalsBefore = await totalValues.allTextContents();
+          const rowBefore = await rows.first().innerText();
+          assert.equal(await addedEvents(), 1);
+          assert.equal(await status.getAttribute('role'), 'status');
+          assert.equal(await status.getAttribute('aria-atomic'), 'true');
+          if (edition === 'ja') assert.equal(await rows.first().locator('.drink-list-detail').innerText(), '500 ml・5% × 1');
+          if (edition === 'en-gb') assert.equal(await page.locator('#total-uk-units').textContent(), '2.6');
+
+          async function checkError(name, value, word) {
+            const input = field(name);
+            await input.fill(value);
+            const message = page.locator(`#selected-${name}-error`);
+            assert.ok(await add.isDisabled());
+            assert.equal(await input.getAttribute('aria-invalid'), 'true');
+            assert.equal(await input.getAttribute('aria-describedby'), `selected-${name}-error`);
+            assert.ok(await message.isVisible());
+            const text = await message.innerText();
+            assert.match(text, word);
+            assert.equal(await status.textContent(), text);
+            assert.equal(await field('grams').textContent(), '');
+            assert.equal(await rows.count(), 1);
+            assert.deepEqual(await totalValues.allTextContents(), totalsBefore);
+            return text;
+          }
+
+          const names = ['volume', 'abv', 'quantity'];
+          for (const [index, name] of names.entries()) {
+            const input = field(name);
+            const original = await input.inputValue();
+            const max = ['5000', '100', '100'][index];
+            const word = fieldWords[lang][index];
+            const missing = await checkError(name, '', word);
+            const below = await checkError(name, '-1', word);
+            const above = await checkError(name, String(Number(max) + 1), word);
+            assert.equal(new Set([missing, below, above]).size, 3);
+            assert.equal(above.replace(/\D/g, ''), max);
+            await input.fill(max);
+            assert.ok(await add.isEnabled(), 'upper boundary must be valid');
+            assert.equal(await input.getAttribute('aria-invalid'), null);
+            assert.equal(await input.getAttribute('aria-describedby'), null);
+            assert.equal(await status.textContent(), '');
+            if (name === 'quantity') {
+              const whole = await checkError(name, '1.5', word);
+              assert.notEqual(whole, below);
+              await checkError(name, '0', word);
+            }
+            await input.fill(original);
+          }
+
+          await checkError('volume', '0', fieldWords[lang][0]);
+          await field('drink-type').focus();
+          await page.keyboard.press('Tab');
+          assert.ok(await field('volume').evaluate(input => input === document.activeElement));
+          // A disabled button also must not add a row if its handler is dispatched directly.
+          await add.dispatchEvent('click');
+          assert.equal(await rows.count(), 1);
+          assert.equal(await rows.first().innerText(), rowBefore);
+          assert.equal(await addedEvents(), 1);
+
+          await field('volume').fill('0.5');
+          assert.ok(await add.isEnabled(), 'positive fractional volume must be valid');
+          assert.ok(await field('volume').evaluate(input => input.validity.valid));
+          await field('volume').fill('250');
+          await field('abv').fill('0');
+          assert.ok(await add.isEnabled(), 'zero ABV must be valid');
+          assert.equal(Number((await field('grams').textContent()).replace(',', '.')), 0);
+          await add.click();
+          assert.equal(await rows.count(), 2);
+          assert.deepEqual(await totalValues.allTextContents(), totalsBefore);
+          if (edition === 'ja') assert.equal(await rows.last().locator('.drink-list-detail').innerText(), '250 ml・0% × 1');
+          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        } finally { await context.close(); }
+      });
+    }
+
+    for (const [prefix, source] of [
+      ['/', 'dry-day.html'],
+      ['/', 'blog/how-to-track-alcohol-consumption-without-rules.html'],
+      ['/fr/', 'dry-day.html'],
+    ]) for (const width of [320, 1280]) for (const motion of ['reduce', 'no-preference']) {
+      await check(`${prefix}${source}/${width}: example week with motion ${motion}`, async () => {
+        const { context, page } = await setup({ width, height: 844 }, undefined, motion);
+        try {
+          await context.addInitScript(() => {
+            if (!location.pathname.endsWith('/why-weekly-drinking-patterns-matter.html')) return;
+            window.__exampleScrollFrames = [];
+            function sample() {
+              window.__exampleScrollFrames.push(scrollY);
+              if (window.__exampleScrollFrames.length < 32) requestAnimationFrame(sample);
+            }
+            document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(sample), { once: true });
+          });
+          await page.goto(origin + prefix + source);
+          const link = page.locator('a[href$="#example-week"]').first();
+          await link.focus();
+          await page.keyboard.press('Enter');
+          await page.waitForURL(origin + prefix + 'blog/why-weekly-drinking-patterns-matter.html#example-week');
+          await page.waitForFunction(() => window.__exampleScrollFrames?.length === 32);
+          const { samples, end, behavior, reduced, headingTop, headingBottom, headerBottom, viewportHeight } = await page.evaluate(() => ({
+            samples: window.__exampleScrollFrames,
+            end: scrollY,
+            behavior: getComputedStyle(document.documentElement).scrollBehavior,
+            reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
+            headingTop: document.querySelector('#example-week').getBoundingClientRect().top,
+            headingBottom: document.querySelector('#example-week').getBoundingClientRect().bottom,
+            headerBottom: document.querySelector('header').getBoundingClientRect().bottom,
+            viewportHeight: innerHeight,
+          }));
+          assert.ok(end > 100);
+          assert.ok(headingTop >= headerBottom && headingBottom < viewportHeight,
+            `Heading ${headingTop}–${headingBottom}px; header ends at ${headerBottom}px; viewport ${viewportHeight}px`);
+          assert.equal(reduced, motion === 'reduce');
+          assert.equal(behavior, reduced ? 'auto' : 'smooth');
+          const intermediate = samples.filter(y => y > 2 && y < end - 2);
+          if (reduced) assert.equal(intermediate.length, 0, `scroll positions: ${samples}`);
+          else assert.ok(intermediate.length > 1, `scroll positions: ${samples}`);
+        } finally { await context.close(); }
+      });
+    }
+
     for (const width of [320, 1280]) {
       await check(`English editions/${width}: keyboard switching, reset and UK servings`, async () => {
         const { context, page, captured } = await setup({ width, height: 844 });
