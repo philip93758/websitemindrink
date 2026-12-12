@@ -1,15 +1,14 @@
 // In-memory preview overlay: never write draft copy into site pages or the sitemap.
 import { createHash } from 'node:crypto';
-import { createReadStream, readFileSync, realpathSync, statSync } from 'node:fs';
-import { createServer } from 'node:http';
-import { extname, join, resolve, sep } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { EPISODE13_LOCALES } from '../scripts/history-episode13-config.js';
 import { escapeHtml } from '../scripts/sync-history-episode12-content.js';
 import { episode13Inline } from '../scripts/sync-history-episode13-content.js';
 import { linkNextHistoryEpisode } from '../scripts/history-series-navigation.js';
+import { historyPreviewRoot as root, startHistoryPreview } from './history-preview-server.mjs';
 
-const root = realpathSync(join(import.meta.dirname, '..'));
 const files = {
   en: 'en-draft-v2-2026-11-30.md',
   fr: 'Rome and the wine on the table.fr.v2.md',
@@ -20,20 +19,13 @@ const files = {
   ja: 'Rome and the wine on the table.ja.pipeline-output-v1.md',
   id: 'Rome and the wine on the table.id.v3.md',
 };
-const labels = {
+export const historyPreviewLabels = {
   en: 'Preview', fr: 'Aperçu', de: 'Vorschau', es: 'Vista previa',
   pt: 'Pré-visualização', it: 'Anteprima', ja: 'プレビュー', id: 'Pratinjau',
 };
 const greece = 'greece-wine-and-the-human-mind.html';
 const rome = 'rome-and-the-wine-on-the-table.html';
 const site = 'https://mindrink.me';
-const types = {
-  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg', '.ico': 'image/x-icon', '.woff2': 'font/woff2',
-  '.webmanifest': 'application/manifest+json',
-};
 
 function extract(text, pattern) {
   const found = text.match(pattern);
@@ -92,7 +84,7 @@ export function loadRome(handoffDir) {
   }));
 }
 
-function updateSchema(html, transform) {
+export function updatePreviewSchema(html, transform) {
   return html.replace(/(<script type="application\/ld\+json">)\s*([^]*?)\s*(<\/script>)/g,
     (_, open, data, close) => `${open}\n${JSON.stringify(transform(JSON.parse(data)), null, 2).replaceAll('<', '\\u003c')}\n${close}`);
 }
@@ -109,14 +101,23 @@ function renderRome(template, content, locale, description, prefix) {
     if (!refs[+number - 1]) throw new Error(`Unresolved citation: ${locale} [${number}]`);
   }
   const [, prevTitle] = extract(template, /<h1 class="history-title">([^<]+)<\/h1>/);
+  return renderHistoryPreview(template, {
+    title, description, introHtml, copy, slug: rome, episode: '1.5', previousHref: prefix + greece, previousTitle: prevTitle,
+  });
+}
+
+export function renderHistoryPreview(template, {
+  title, description, introHtml, copy, slug, episode, previousHref, previousTitle, styles = '',
+}) {
   const escapedTitle = escapeHtml(title);
   const escapedDescription = escapeHtml(description);
-  let html = template.replaceAll(greece, rome).replaceAll('1.4', '1.5');
+  let html = template.replaceAll(greece, slug).replaceAll('1.4', episode);
   html = replace(html, /<title>[^<]+<\/title>/, () => `<title>${escapedTitle} | Mindrink</title>`);
   html = html.replace('</head>', `<style>
     .citation-group { margin-left: 2px; color: #8f531f; font-size: .72em; font-weight: 700;
       line-height: 0; vertical-align: super; white-space: nowrap; }
     .citation-group .citation { margin-left: 0; font-size: inherit; vertical-align: baseline; }
+    ${styles}
   </style>\n</head>`);
   html = replace(html, /(<h1 class="history-title">)[^<]+(<\/h1>)/, (_, open, close) => open + escapedTitle + close);
   html = html.replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]+/g, (_, open) => open + escapedDescription)
@@ -125,8 +126,8 @@ function renderRome(template, content, locale, description, prefix) {
   html = replace(html, /(<div class="history-standfirst">)[\s\S]*?(<\/div>)/, (_, open, close) => open + introHtml + close);
   html = replace(html, /(<div class="history-copy">)[\s\S]*?(<nav class="history-series-navigation")/, (_, open, nav) => open + copy + '\n' + nav);
   html = replace(html, /<a href="[^"]+" rel="prev"><span>([^<]+)<\/span><strong>[^<]+<\/strong><\/a>/,
-    (_, label) => `<a href="${prefix + greece}" rel="prev"><span>${label}</span><strong>${prevTitle}</strong></a>`);
-  return updateSchema(html, data => {
+    (_, label) => `<a href="${previousHref}" rel="prev"><span>${label}</span><strong>${previousTitle}</strong></a>`);
+  return updatePreviewSchema(html, data => {
     if (data['@type'] === 'Article') return { ...data, headline: title, description };
     if (data['@type'] === 'BreadcrumbList') {
       data.itemListElement.at(-1).name = title;
@@ -135,7 +136,7 @@ function renderRome(template, content, locale, description, prefix) {
   });
 }
 
-function buildOverlay(drafts) {
+export function buildRomeOverlay(drafts) {
   const pages = new Map();
   const read = route => readFileSync(join(root, route.endsWith('/') ? route + 'index.html' : route), 'utf8');
   for (const [locale, draft] of Object.entries(drafts)) {
@@ -152,8 +153,8 @@ function buildOverlay(drafts) {
     const href = prefix + rome;
     const updatedCard = card.replace('data-status="forthcoming"', 'data-status="preview"')
       .replace(/<h3>[^<]+<\/h3>/, () => `<h3>${escapeHtml(draft.title)}</h3>`)
-      .replace(/<span class="science-episode-status">[^<]+<\/span>/, `<a class="science-card-link" href="${href}">${labels[locale]}</a>`);
-    const hubPreview = updateSchema(hub.replace(card, () => updatedCard), data => {
+      .replace(/<span class="science-episode-status">[^<]+<\/span>/, `<a class="science-card-link" href="${href}">${historyPreviewLabels[locale]}</a>`);
+    const hubPreview = updatePreviewSchema(hub.replace(card, () => updatedCard), data => {
       if (data['@type'] === 'CollectionPage') data.hasPart.push({ '@type': 'Article', headline: draft.title, url: site + href });
       return data;
     });
@@ -167,48 +168,8 @@ function buildOverlay(drafts) {
   return pages;
 }
 
-function previewHtml(html) {
-  html = html.replace(/<meta name="robots"[^>]+>\s*/g, '')
-    .replace(/<script[^>]+src="\/scripts\/analytics\.js[^"]*"[^>]*><\/script>/g, '');
-  return html.replace('<head>', '<head>\n    <meta name="robots" content="noindex, nofollow">');
-}
-
 export function startRomePreview(handoffDir, port = 38965) {
-  const pages = buildOverlay(loadRome(handoffDir));
-  const server = createServer((req, res) => {
-    res.setHeader('Cache-Control', 'no-store');
-    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
-    res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; frame-ancestors 'none'");
-    try {
-      if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405).end(); return; }
-      const path = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
-      let html = pages.get(path);
-      const name = path.endsWith('/') ? path + 'index.html' : path;
-      const ext = extname(name);
-      if (!html) {
-        if (!types[ext] || !/^\/[a-zA-Z0-9._/-]+$/.test(name) || name.includes('//') ||
-            name.split('/').some(part => part.startsWith('.')) ||
-            /^\/(?:docs|tools|tests|node_modules)\//.test(name)) {
-          res.writeHead(404).end(); return;
-        }
-        const file = realpathSync(join(root, name));
-        if (!file.startsWith(root + sep) || !statSync(file).isFile()) { res.writeHead(404).end(); return; }
-        if (ext === '.html') html = readFileSync(file, 'utf8');
-        else {
-          res.writeHead(200, { 'Content-Type': types[ext] });
-          if (req.method === 'HEAD') res.end();
-          else createReadStream(file).on('error', () => res.destroy()).pipe(res);
-          return;
-        }
-      }
-      res.writeHead(200, { 'Content-Type': types['.html'] });
-      res.end(req.method === 'HEAD' ? undefined : previewHtml(html));
-    } catch (error) {
-      res.writeHead(error.code === 'ENOENT' ? 404 : 400).end();
-    }
-  });
-  server.listen(port, '127.0.0.1', () => console.log(`Rome preview: http://127.0.0.1:${server.address().port}/science/${rome}`));
-  return server;
+  return startHistoryPreview({ pages: buildRomeOverlay(loadRome(handoffDir)), port, entry: '/science/' + rome, label: 'Rome preview' });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
