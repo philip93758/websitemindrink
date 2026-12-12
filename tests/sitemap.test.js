@@ -36,7 +36,7 @@ test('keeps sitemap lastmod values synchronized with page sources', () => {
   const sitemapText = readFileSync(SITEMAP_PATH, 'utf8');
   const { changes, entries, output } = buildExpectedSitemap(sitemapText);
 
-  assert.equal(entries.length, 233); // Includes the regional UK calculator and eight editions of the import guide.
+  assert.equal(entries.length, 234); // Includes the standalone German support page.
   assert.deepEqual(
     changes,
     [],

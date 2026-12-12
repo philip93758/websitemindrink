@@ -90,6 +90,44 @@ test('duplicate and unsupported hreflang plus incorrect x-default fail', () => {
   const wrongDefault = fixture(); change(wrongDefault, `href='${route('en')}' hreflang='x-default'`, `href='${route('fr')}' hreflang='x-default'`); has(wrongDefault, 'hreflang-default');
 });
 
+test('only the German help route can be published without language alternates', () => {
+  const supportPage = (url, alternates = '') => `<!DOCTYPE html><html lang="de"><head>
+    <title>Hilfe finden</title><meta name="description" content="Information about support">
+    <link rel="canonical" href="${url}">${alternates}
+    </head><body><h1>Hilfe finden</h1></body></html>`;
+  const help = fixture();
+  const helpUrl = ORIGIN + '/de/hilfe/';
+  help.pages.set('de/hilfe/index.html', supportPage(helpUrl));
+  help.files.add('de/hilfe/index.html');
+  help.sitemap = help.sitemap.replace('</urlset>', `<url><loc>${helpUrl}</loc></url></urlset>`);
+  assert.deepEqual(auditSite(help).errors, []);
+
+  help.pages.set('de/hilfe/index.html', supportPage(helpUrl, `<link rel="alternate" hreflang="en" href="${route('en')}">`));
+  has(help, 'hreflang-locale');
+
+  const other = fixture();
+  other.pages.set('de/another/index.html', supportPage(ORIGIN + '/de/another/'));
+  other.files.add('de/another/index.html');
+  has(other, 'hreflang-target');
+});
+
+test('German pages link to the help page and distinguish local from online support', () => {
+  const { pages } = readSite();
+  const discover = pages.get('de/discover/index.html');
+  assert.match(discover, /<a class="discover-try-card" href="\/de\/hilfe\/">/);
+  for (const [file, html] of pages) {
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0] ?? '';
+    const helpLinks = footer.match(/href="\/de\/hilfe\/"/g) ?? [];
+    assert.equal(helpLinks.length, file.startsWith('de/') ? 1 : 0, file);
+  }
+  const help = pages.get('de/hilfe/index.html');
+  const groups = [...help.matchAll(/<section class="answer-block" aria-labelledby="([^"]+)">([\s\S]*?)<\/section>/g)];
+  assert.deepEqual(groups.map(([, id, html]) => [id, [...html.matchAll(/href="([^"]+)"/g)].map(match => match[1])]), [
+    ['hilfe-vor-ort', ['https://hoffnungsanker.com/finder', 'https://www.dhs.de/service/suchthilfeverzeichnis']],
+    ['online-beratung', ['https://www.suchtberatung.digital/']],
+  ]);
+});
+
 test('DrinkControl guide is linked from the comparison and backup FAQ in every locale', () => {
   const { pages } = readSite();
   for (const locale of LOCALES) {

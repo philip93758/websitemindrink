@@ -104,7 +104,10 @@ export function auditSite({ pages, files = new Set(pages.keys()), sitemap }) {
     const expectedUrl = urlForPath(file);
     const prefix = file.split('/')[0];
     const isCalculator = /^(?:[^/]+\/)?alcohol-unit-calculator\/index\.html$/.test(file);
-    const expectedLocales = isCalculator ? [...LOCALES, 'en-gb', 'x-default'] : [...LOCALES, 'x-default'];
+    let expectedLocales = [...LOCALES, 'x-default'];
+    if (isCalculator) expectedLocales = [...LOCALES, 'en-gb', 'x-default'];
+    // The German support page has no translated equivalents.
+    if (file === 'de/hilfe/index.html') expectedLocales = [];
     const lang = prefix === 'en-gb' ? 'en-GB' : LOCALES.includes(prefix) ? prefix : 'en';
     const htmlTags = allTags.filter(tag => tag.name === 'html');
     if (htmlTags.length !== 1 || htmlTags[0].attrs.lang !== lang) fail(file, 'html-lang', `Expected html lang="${lang}".`);
