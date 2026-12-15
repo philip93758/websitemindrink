@@ -9,16 +9,10 @@ import { episode13Inline } from '../scripts/sync-history-episode13-content.js';
 import { linkNextHistoryEpisode } from '../scripts/history-series-navigation.js';
 import { historyPreviewRoot as root, startHistoryPreview } from './history-preview-server.mjs';
 
-const files = {
-  en: 'en-draft-v2-2026-11-30.md',
-  fr: 'Rome and the wine on the table.fr.v2.md',
-  de: 'Rome and the wine on the table.de.v2.md',
-  es: 'Rome and the wine on the table.es.v3.md',
-  pt: 'Rome and the wine on the table.pt.v3.md',
-  it: 'Rome and the wine on the table.it.v2.md',
-  ja: 'Rome and the wine on the table.ja.pipeline-output-v1.md',
-  id: 'Rome and the wine on the table.id.v3.md',
-};
+const images = [
+  { file: 'images/princeton-y1965-216-mosaic.jpg', accession: 'y1965-216', width: 1024, height: 1018, href: '/assets/history-rome-preview/mosaic.jpg' },
+  { file: 'images/met-81.10.125-glass-cup.jpg', accession: '81.10.125', width: 3000, height: 4000, href: '/assets/history-rome-preview/cup.jpg' },
+];
 export const historyPreviewLabels = {
   en: 'Preview', fr: 'Aperçu', de: 'Vorschau', es: 'Vista previa',
   pt: 'Pré-visualização', it: 'Anteprima', ja: 'プレビュー', id: 'Pratinjau',
@@ -38,12 +32,12 @@ function replace(text, pattern, replacement) {
   return text.replace(pattern, replacement);
 }
 
-export function parseRome(source, locale) {
+export function parseRome(source, locale, figures = []) {
   const clean = source.replaceAll('\r\n', '\n').replace(/^<!-- section:(?:harvest|morning|guest) -->\s*$/gm, '').trim();
   const [, title] = extract(clean, /^# ([^\n]+)\n/);
   const parts = clean.slice(title.length + 2).trim().split(/^## /m);
   const paragraphs = text => text.trim().split(/\n\s*\n/).map(p => p.trim().replaceAll('\n', ' '));
-  if (parts.length !== 5 || !parts[0] || /<!--|!\[|^### /m.test(clean)) {
+  if (parts.length !== 5 || !parts[0] || /<!--|^### /m.test(clean)) {
     throw new Error(`Unexpected Rome article structure: ${locale}`);
   }
   const [opening, ...sections] = parts;
@@ -59,29 +53,66 @@ export function parseRome(source, locale) {
   if (refs.length !== 10) throw new Error(`Expected ten references: ${locale}`);
   const intro = paragraphs(opening);
   const body = [harvest, morning, guest].map(({ heading, body }) => ({ heading, paragraphs: paragraphs(body) }));
+  // Keep the supplied image position, caption and alt text together.
+  for (const [i, figure] of figures.entries()) {
+    const group = i === 0 ? intro : body[1].paragraphs;
+    const pos = group.findIndex(line => line.startsWith('!['));
+    if (i === 0 ? pos !== 0 : pos < 1 || pos + 2 >= group.length) {
+      throw new Error('Unexpected Rome illustration placement: ' + locale);
+    }
+    const [, alt, sourceUrl] = extract(group[pos], /^!\[([^\]]+)\]\((.+)\)$/);
+    const [, caption] = extract(group[pos + 1], /^\*(.+)\*$/);
+    if (sourceUrl !== figure.source || !caption.includes(figure.accession)) throw new Error('Unexpected figure credit: ' + locale);
+    group.splice(pos, 2, { figure, alt, caption });
+  }
+  if ([...intro, ...body.flatMap(section => section.paragraphs)].some(line => typeof line === 'string' && line.includes('!['))) {
+    throw new Error('Unexpected Rome image: ' + locale);
+  }
   const last = body.at(-1).paragraphs.slice(-2).join(' ');
   if (!last.includes('[10]')) throw new Error(`Closing reference missing: ${locale}`);
   return { title, intro, body, referencesHeading: sources.heading, refs };
 }
 
-export function loadRome(handoffDir) {
-  const prompt = readFileSync(join(handoffDir, 'WEB_IMPLEMENTER_PROMPT.md'), 'utf8');
-  const manifest = JSON.parse(readFileSync(join(handoffDir, 'manifest.json'), 'utf8'));
-  const rows = [...prompt.matchAll(/^\| (\w{2})[^|]*\| `([^`]+)` \| `([a-f0-9]{64})` \|/gm)];
-  if (manifest.schema_version !== 1 || manifest.episode !== '1.5' ||
-      manifest.reference_count_per_article !== 10 || !Array.isArray(manifest.articles) ||
-      manifest.articles.length !== 8 || rows.length !== 8) throw new Error('Expected eight Episode 1.5 source pins');
-  return Object.fromEntries(Object.entries(files).map(([locale, name]) => {
-    const pin = rows.find(row => row[1] === locale);
-    const article = manifest.articles.find(item => item.language === locale);
-    if (pin?.[2] !== name || article?.file !== name) throw new Error(`Unexpected exact filename for ${locale}: ${name}`);
-    if (article.locale !== (locale === 'pt' ? 'pt-PT' : locale) || article.sha256 !== pin[3]) {
-      throw new Error(`Manifest and prompt disagree for ${locale}: ${name}`);
+export function loadRomePackage(handoffDir) {
+  const read = file => readFileSync(join(handoffDir, file));
+  const manifest = JSON.parse(read('manifest.json'));
+  const records = JSON.parse(read('image-manifest.json')).images;
+  if (manifest.schema_version !== 1 || manifest.episode !== '1.5' || manifest.handoff_date !== '2026-12-15' ||
+      manifest.reference_count_per_article !== 10 || manifest.articles?.length !== 8 ||
+      !manifest.english_and_images_human_approved || manifest.images?.length !== 2 || records?.length !== 2) {
+    throw new Error('Expected the illustrated Episode 1.5 V16 package');
+  }
+  function verified(entry) {
+    const bytes = read(entry.file);
+    if (createHash('sha256').update(bytes).digest('hex') !== entry.sha256) throw new Error('Source hash mismatch: ' + entry.file);
+    return bytes;
+  }
+  const assets = new Map();
+  const figures = images.map(image => {
+    const record = records.find(item => item.file === image.file);
+    const pin = manifest.images.find(item => item.file === image.file);
+    if (!pin || !record || record.accession !== image.accession ||
+        ['sha256', 'accession', 'source', 'credit', 'bytes', 'collection', 'reuse'].some(key => !record[key] || pin[key] !== record[key])) {
+      throw new Error('Image manifests disagree: ' + image.file);
     }
-    const bytes = readFileSync(join(handoffDir, name));
-    if (createHash('sha256').update(bytes).digest('hex') !== article.sha256) throw new Error(`Source hash mismatch: ${name}`);
-    return [locale, parseRome(new TextDecoder('utf-8', { fatal: true }).decode(bytes), locale)];
-  }));
+    const bytes = verified(record);
+    if (bytes.length !== record.bytes) throw new Error('Image size mismatch: ' + image.file);
+    assets.set(image.href, bytes);
+    return { ...image, source: record.source };
+  });
+  const selected = Object.keys(historyPreviewLabels).map(locale => {
+    const article = manifest.articles.find(item => item.locale === (locale === 'pt' ? 'pt-PT' : locale));
+    const file = locale === 'en' ? 'rome.en.v16.md' : 'rome.' + locale + '.en-v16.md';
+    if (article?.file !== file || (locale === 'en'
+      ? article.status !== 'human_approved' || article.sha256 !== manifest.english_master_sha256
+      : article.status !== 'reviewed_human_reference_signoff_pending')) {
+      throw new Error('Unexpected Rome preview selection or review state: ' + file);
+    }
+    return [locale, verified(article)];
+  });
+  const decoder = new TextDecoder('utf-8', { fatal: true });
+  const drafts = Object.fromEntries(selected.map(([locale, bytes]) => [locale, parseRome(decoder.decode(bytes), locale, figures)]));
+  return { drafts, assets };
 }
 
 export function updatePreviewSchema(html, transform) {
@@ -92,7 +123,15 @@ export function updatePreviewSchema(html, transform) {
 function renderRome(template, content, locale, description, prefix) {
   const { title, intro, body, referencesHeading, refs } = content;
   const inline = (text, citations = true) => episode13Inline(text, locale, citations);
-  const paragraph = text => `<p>${inline(text)}</p>`;
+  const paragraph = block => {
+    if (typeof block === 'string') return `<p>${inline(block)}</p>`;
+    const { figure: { width, height, href }, alt, caption } = block;
+    const lead = href === images[0].href;
+    return `<figure class="history-figure history-figure--${lead ? 'lead' : 'portrait'}">
+      <img src="${href}" width="${width}" height="${height}" style="--history-image-ratio: ${width} / ${height}" alt="${escapeHtml(alt)}" loading="${lead ? 'eager' : 'lazy'}" decoding="async">
+      <figcaption>${inline(caption, false)}</figcaption>
+    </figure>`;
+  };
   const section = ({ heading, paragraphs }) => `<section><h2>${inline(heading, false)}</h2>\n${paragraphs.map(paragraph).join('\n')}\n</section>`;
   const list = refs.map((item, i) => `<li id="ref-${i + 1}">${inline(item, false)}</li>`).join('\n');
   const copy = body.map(section).join('\n') + `\n<section class="history-references"><h2>${inline(referencesHeading, false)}</h2><ol>\n${list}\n</ol></section>`;
@@ -169,7 +208,8 @@ export function buildRomeOverlay(drafts) {
 }
 
 export function startRomePreview(handoffDir, port = 38965) {
-  return startHistoryPreview({ pages: buildRomeOverlay(loadRome(handoffDir)), port, entry: '/science/' + rome, label: 'Rome preview' });
+  const { drafts, assets } = loadRomePackage(handoffDir);
+  return startHistoryPreview({ pages: buildRomeOverlay(drafts), assets, port, entry: '/science/' + rome, label: 'Rome preview' });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

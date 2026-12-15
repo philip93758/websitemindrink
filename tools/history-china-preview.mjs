@@ -8,7 +8,7 @@ import { escapeHtml } from '../scripts/sync-history-episode12-content.js';
 import { episode13Inline } from '../scripts/sync-history-episode13-content.js';
 import { linkNextHistoryEpisode } from '../scripts/history-series-navigation.js';
 import { historyPreviewRoot, startHistoryPreview } from './history-preview-server.mjs';
-import { buildRomeOverlay, historyPreviewLabels, loadRome, renderHistoryPreview, updatePreviewSchema } from './history-rome-preview.mjs';
+import { buildRomeOverlay, historyPreviewLabels, loadRomePackage, renderHistoryPreview, updatePreviewSchema } from './history-rome-preview.mjs';
 
 export const chinaSlug = 'when-the-cups-went-round-in-ancient-china.html';
 const romeSlug = 'rome-and-the-wine-on-the-table.html';
@@ -185,12 +185,12 @@ function buildChinaOverlay(china, rome, figures) {
 
 export function startChinaPreview({ handoffDir, romeDir, assetDir, port = 38966 }) {
   const drafts = loadChina(handoffDir);
-  const rome = loadRome(romeDir);
+  const { drafts: rome, assets } = loadRomePackage(romeDir);
   const figures = loadFigures(assetDir);
   if (!figures.has('grandfather-yi-vessel')) console.warn("Preview only: waiting for the museum's six-megapixel grandfather-yi-vessel.jpg");
   return startHistoryPreview({
     pages: buildChinaOverlay(drafts, rome, figures),
-    assets: new Map([...figures.values()].map(({ href, bytes }) => [href, bytes])),
+    assets: new Map([...assets, ...[...figures.values()].map(({ href, bytes }) => [href, bytes])]),
     port, entry: '/science/' + chinaSlug, label: 'Episode 1.6 preview',
   });
 }

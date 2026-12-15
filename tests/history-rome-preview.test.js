@@ -35,6 +35,18 @@ test('Rome parser preserves the three sections, closing quote and reference sequ
   assert.throws(() => parseRome(sample.replace('2. Entry', '3. Entry'), 'en'), /reference/i);
 });
 
+test('Rome keeps the lead before the opening and the cup between the two accounts', () => {
+  const figures = ['floor', 'cup'].map(accession => ({ accession, source: 'https://example.org/' + accession }));
+  const markup = ({ source, accession }) => `![Description](${source})\n\n*Credit: ${accession}.*`;
+  const illustrated = sample.replace('Opening.', markup(figures[0]) + '\n\nOpening.')
+    .replace('Advice [6].', 'Account [5].\n\n' + markup(figures[1]) + '\n\nAdvice [6].');
+  const { intro, body } = parseRome(illustrated, 'en', figures);
+  assert.deepEqual(intro, [{ figure: figures[0], alt: 'Description', caption: 'Credit: floor.' }, 'Opening.']);
+  assert.deepEqual(body[1].paragraphs, ['Account [5].', { figure: figures[1], alt: 'Description', caption: 'Credit: cup.' }, 'Advice [6].']);
+  assert.throws(() => parseRome(illustrated.replace('Credit: cup.', 'No attribution.'), 'en', figures), /credit/);
+  assert.throws(() => parseRome(illustrated.replace('Account [5].\n\n', ''), 'en', figures), /placement/);
+});
+
 test('Grouped citations link each number while keeping the original punctuation', () => {
   const html = episode13Inline('Wine [2, 7] and oysters [10].', 'fr');
   assert.deepEqual([...html.matchAll(/href="#ref-(\d+)"/g)].map(match => match[1]), ['2', '7', '10']);
