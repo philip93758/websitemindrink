@@ -1274,6 +1274,42 @@ body.answer-page main {
     padding: 32px 20px 80px;
 }
 
+@media (max-width: 767px) {
+    body.web-mentions .answer-content .container.narrow {
+        padding-inline: 20px;
+    }
+}
+
+.web-mentions h1,
+.web-mentions .hero-intro {
+    text-wrap: balance;
+}
+
+.web-mentions .answer-content {
+    background: var(--white);
+}
+
+.web-mentions .answer-content section + section {
+    margin-top: 40px;
+}
+
+.web-mentions h2 {
+    font-size: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--amber);
+}
+
+.web-mentions article {
+    margin-top: 22px;
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.web-mentions article a {
+    color: var(--blue-accent);
+    text-underline-offset: 3px;
+}
+
 .answer-block {
     background-color: var(--white);
     border-radius: var(--border-radius-small);

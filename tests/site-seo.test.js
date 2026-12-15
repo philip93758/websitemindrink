@@ -90,7 +90,19 @@ test('duplicate and unsupported hreflang plus incorrect x-default fail', () => {
   const wrongDefault = fixture(); change(wrongDefault, `href='${route('en')}' hreflang='x-default'`, `href='${route('fr')}' hreflang='x-default'`); has(wrongDefault, 'hreflang-default');
 });
 
-test('only the German help route can be published without language alternates', () => {
+test('Around the web is a standalone page linked only from English footers', () => {
+  const { pages } = readSite();
+  for (const [file, html] of pages) {
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0] ?? '';
+    const english = /<html lang="en(?:-GB)?"/i.test(html);
+    assert.equal((footer.match(/href="\/around-the-web\/"/g) ?? []).length, english ? 1 : 0, file);
+  }
+  const page = pages.get('around-the-web/index.html');
+  assert.doesNotMatch(page, /hreflang=/);
+  assert.match(page, /<h1>Mindrink around the web<\/h1>/);
+});
+
+test('German help needs no alternates but unrelated routes still do', () => {
   const supportPage = (url, alternates = '') => `<!DOCTYPE html><html lang="de"><head>
     <title>Hilfe finden</title><meta name="description" content="Information about support">
     <link rel="canonical" href="${url}">${alternates}

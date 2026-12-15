@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindrink around the web</title>
+    <meta name="description" content="Find Mindrink in independent app reviews, alcohol tracking resources and app directories.">
+    <link rel="canonical" href="https://mindrink.me/around-the-web/">
+    <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicons/favicon-256x256.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mindrink.me/around-the-web/">
+    <meta property="og:title" content="Mindrink around the web">
+    <meta property="og:description" content="Find Mindrink in independent app reviews, alcohol tracking resources and app directories.">
+    <meta property="og:locale" content="en_US">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="answer-page web-mentions">
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-section">
+                <a href="/" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit;">
+                    <img src="/assets/mindrink_icon_256.png" alt="" class="logo-img" width="32" height="32">
+                    <span class="logo-text">Mindrink</span>
+                </a>
+            </div>
+            <nav class="nav" id="site-nav">
+                <a href="/discover/" class="nav-link">Discover</a>
+                <a href="/science/" class="nav-link">Science</a>
+                <a href="/about.html" class="nav-link">About</a>
+            </nav>
+            <button type="button" class="menu-toggle" aria-controls="site-nav" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <header class="answer-hero">
+            <div class="container narrow">
+                <h1>Mindrink around the web</h1>
+                <p class="hero-intro">A selection of websites, independent publications and resources where you can find Mindrink.</p>
+            </div>
+        </header>
+        <div class="answer-content">
+            <div class="container narrow">
+                <section aria-labelledby="resources">
+                    <h2 id="resources">Resources and reviews</h2>
+                    <article>
+                        <h3><a href="https://hoffnungsanker.com/mediathek?tab=apps">Hoffnungsanker</a></h3>
+                        <p>This German-language resource for addiction prevention and recovery includes Mindrink in its selection of alcohol tracking apps.</p>
+                    </article>
+                    <article>
+                        <h3><a href="https://iapp4me.com/apps/mindrink">iApp4Me</a></h3>
+                        <p>This independent app discovery site describes Mindrink’s drink diary, how to mark alcohol-free days and how to review weekly and monthly totals.</p>
+                    </article>
+                </section>
+                <section aria-labelledby="directories">
+                    <h2 id="directories">App directories</h2>
+                    <article id="apptierlist">
+                        <h3><a href="https://apptierlist.com/apps/mindrink-alcohol-tracker-6756892721/">AppTierList</a></h3>
+                        <p>Mindrink appears in the Alcohol Tracking category.</p>
+                    </article>
+                </section>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text">© <span id="current-year">2026</span> Mindrink. All rights reserved.</p>
+                <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+                    <a href="/discover/" class="footer-link">Discover</a>
+                    <a href="/science/" class="footer-link">Science</a>
+                    <a href="/about.html" class="footer-link">About</a>
+                    <a href="/around-the-web/" class="footer-link" aria-current="page">Around the web</a>
+                    <a href="/#how-it-works" class="footer-link">How it works</a>
+                    <a href="https://tally.so/r/WOr06N?source=website_footer" class="footer-link" target="_blank" rel="noopener noreferrer">Feedback</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        const toggle = document.querySelector('.menu-toggle');
+        const nav = document.getElementById('site-nav');
+        function setMenuOpen(open) {
+            nav.classList.toggle('active', open);
+            toggle.classList.toggle('active', open);
+            toggle.setAttribute('aria-expanded', String(open));
+        }
+        toggle.addEventListener('click', () => setMenuOpen(toggle.getAttribute('aria-expanded') === 'false'));
+        document.addEventListener('click', event => {
+            if (!event.target.closest('.header-container') || event.target.closest('.nav-link')) {
+                setMenuOpen(false);
+            }
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+                setMenuOpen(false);
+                toggle.focus();
+            }
+        });
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+    <script type="module" src="/scripts/analytics.js?v=analytics-20261107b"></script>
+</body>
+</html>
