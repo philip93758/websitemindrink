@@ -156,7 +156,13 @@
                 <strong>Analytics.</strong> App analytics is on by default and can be turned off in Data Management. While enabled, we send usage events to Amplitude (European Union), such as opening a screen or adding a drink entry. These events do not include the drink type, amount, alcohol strength, drinking records, reflections, notes or goals. Usage events can show when a drink entry is added or a dry day is marked, even though they do not contain the recorded drink details. Analytics uses an app-generated identifier that can persist between sessions, not your name, email address or a Mindrink account. On Android, an App Set ID may also be sent if available. Usage data may also include app version, device class, manufacturer and model, operating system, mobile carrier, screen size, country derived from device locale, language, theme, reminder preference and your selected guideline profile. On Android, the analytics SDK may also report country from your mobile network. The analytics configuration disables collection of advertising identifiers and IP addresses. On iOS, analytics may also include recordings of screen interactions; standard text and input fields are masked. The replay can still show screen layouts and interactions.
             </p>
             <p class="feature-text">
-                <strong>Website analytics.</strong> Mindrink sends a small set of explicit aggregate events to PostHog Cloud EU: page views, clicks to another page on mindrink.me, calculator interactions, visibility of the calculator’s Explore Mindrink button, and clicks on Mindrink’s app-store buttons on home and comparison pages. Events may include only the language, normalized page paths, calculator type, page family, CTA location, and store (App Store or Google Play) where relevant. They never include link text, referrers, drink inputs, volume, ABV, quantity, calculated results, totals, health information, free text, query parameters, or complete URLs. PostHog uses an ephemeral identifier in page memory only; no identifier persists to the next page, so full journeys are not stitched to one visitor. Autocapture, person profiles, session replay, heatmaps, performance capture, GeoIP enrichment, and persistent PostHog storage are disabled. Global Privacy Control and Do Not Track are respected automatically. Only an opt-out preference is stored if you turn website analytics off below.
+                <strong>Website analytics.</strong> Mindrink sends selected events to PostHog Cloud EU: page views, internal clicks, calculator actions, when guide links, the Mindrink comparison section or app buttons come into view, and clicks on app buttons. Events can include the language, normalized page paths, page and calculator types, guide or section, button placement and store (App Store or Google Play).
+            </p>
+            <p class="feature-text">
+                On selected pages, your browser groups how you arrived into a broad category: Google, another search service, a link within Mindrink, another website or unknown. Only the category is sent, not the referring address or search terms. We also record when the page has been visible and in focus for a total of 10 and 30 seconds. This does not tell us whether you read the page.
+            </p>
+            <p class="feature-text">
+                These events never include link text, referrers, drink inputs, volume, ABV, quantity, calculated results, totals, health information, free text, query parameters, or complete URLs. PostHog uses an ephemeral identifier in page memory only; no identifier persists to the next page, so full journeys are not stitched to one visitor. Autocapture, person profiles, session replay, heatmaps, performance capture, GeoIP enrichment, and persistent PostHog storage are disabled. Global Privacy Control and Do Not Track are respected automatically. Only an opt-out preference is stored if you turn website analytics off below.
             </p>
             <div class="analytics-opt-out" data-analytics-opt-out></div>
             <p class="feature-text">
@@ -293,6 +299,6 @@
             }
         })();
     </script>
-    <script type="module" src="/scripts/analytics.js?v=analytics-20261107b"></script>
+    <script type="module" src="/scripts/analytics.js?v=analytics-20261216"></script>
 </body>
 </html>

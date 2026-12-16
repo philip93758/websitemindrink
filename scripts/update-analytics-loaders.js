@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 export const ROOT_DIR = resolve(SCRIPT_DIR, '..');
-export const ANALYTICS_LOADER = '<script type="module" src="/scripts/analytics.js?v=analytics-20261107b"></script>';
+export const ANALYTICS_LOADER = '<script type="module" src="/scripts/analytics.js?v=analytics-20261216"></script>';
 
 const IGNORED_DIRECTORIES = new Set(['.git', '.codex', '.agents', 'node_modules']);
 const ANALYTICS_LOADER_PATTERN = /[ \t]*<script\s+type=["']module["']\s+src=["']\/scripts\/analytics\.js\?v=[^"']+["']\s*><\/script>[ \t]*(?:\r?\n)?/g;
@@ -25,7 +25,8 @@ export function listHtmlFiles(directory = ROOT_DIR) {
 
 export function withAnalyticsLoader(html) {
   const newline = html.includes('\r\n') ? '\r\n' : '\n';
-  const withoutExistingLoader = html.replace(ANALYTICS_LOADER_PATTERN, '');
+  const withoutExistingLoader = html.replace(ANALYTICS_LOADER_PATTERN, '')
+    .replaceAll('/scripts/alcohol-unit-calculator.js?v=calculator-20261209"', '/scripts/alcohol-unit-calculator.js?v=calculator-20261216"');
   const bodyIndex = withoutExistingLoader.indexOf('</body>');
   if (bodyIndex === -1) {
     throw new Error('HTML document has no closing body tag');

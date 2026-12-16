@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const { readFileSync, mkdirSync } = require('node:fs');
 const { resolve, join, extname, sep } = require('node:path');
 const root = resolve(__dirname, '..');
-const origin = 'http://127.0.0.1:4178';
+const origin = 'https://mindrink.me'; // Intercepted locally, never forwarded.
 const types = { '.html':'text/html; charset=utf-8', '.css':'text/css', '.js':'text/javascript', '.jpg':'image/jpeg', '.webp':'image/webp', '.avif':'image/avif', '.png':'image/png', '.svg':'image/svg+xml' };
 const locales = ['en', 'de', 'fr', 'es', 'pt', 'id', 'it', 'ja'];
 const sdk = 'let config; const memoryId = crypto.randomUUID();\n'

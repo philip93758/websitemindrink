@@ -1,4 +1,7 @@
+import { classifyArrival, engagementLocale, observeForeground } from './analytics-engagement.js?v=analytics-20261216';
+
 export const ANALYTICS_EVENTS = Object.freeze({
+  foregroundReached: 'page_foreground_reached',
   sitePageViewed: 'site_page_viewed',
   internalNavigationClicked: 'internal_navigation_clicked',
   calculatorStarted: 'calculator_started',
@@ -24,21 +27,8 @@ const SDK_PROPERTY_KEYS = new Set([
   '$device_id',
   '$lib',
   '$lib_version',
-  '$process_person_profile',
-  '$geoip_disable',
 ]);
-const EVENT_PROPERTY_KEYS = new Set([
-  'locale',
-  'page_path',
-  'from_page_path',
-  'to_page_path',
-  'calculator_type',
-  'cta_location',
-  'page_family',
-  'store',
-  'guide',
-  'section',
-]);
+const SOURCES = new Set(['internal', 'google', 'other_search', 'other_external', 'unknown']);
 
 function validComparisonSection(section, pathname) {
   return section === 'mindrink'
@@ -77,12 +67,13 @@ export function resolveStoreCta(href, pathname, placement) {
   }
 }
 
-export function normalizePagePath(pathname = '/') {
-  const pathOnly = String(pathname).split(/[?#]/, 1)[0].replace(/\\/g, '/');
-  const withLeadingSlash = pathOnly.startsWith('/') ? pathOnly : `/${pathOnly}`;
-  const normalized = withLeadingSlash.replace(/\/{2,}/g, '/');
-  const path = normalized.length > 1 && normalized.endsWith('/') ? normalized : normalized || '/';
-  return path.length <= 240 ? path : '/';
+export function normalizePagePath(pathname) {
+  if (typeof pathname !== 'string') return null;
+  const path = pathname.split(/[?#]/, 1)[0];
+  if (!/^\/[a-zA-Z0-9._/-]*$/.test(path) || path.length > 240 || path.includes('//')
+    || /\/\.{1,2}(?:\/|$)/.test(path)) return null;
+  const directory = path.replace(/\/index\.html$/, '/');
+  return engagementLocale(directory) ? directory : path;
 }
 
 export function resolveInternalNavigation(href, { origin, pathname } = {}) {
@@ -93,7 +84,7 @@ export function resolveInternalNavigation(href, { origin, pathname } = {}) {
 
     const fromPagePath = normalizePagePath(pathname);
     const toPagePath = normalizePagePath(destination.pathname);
-    if (fromPagePath === toPagePath) return null;
+    if (!fromPagePath || !toPagePath || fromPagePath === toPagePath) return null;
 
     return {
       from_page_path: fromPagePath,
@@ -118,50 +109,68 @@ export function browserPrivacySignalActive({
 }
 
 export function sanitizePosthogEvent(event) {
-  if (!event || !ALLOWED_EVENT_NAMES.has(event.event)) return null;
-
+  const name = event?.event;
+  if (!ALLOWED_EVENT_NAMES.has(name)) return null;
+  const input = event.properties || {};
   const properties = {};
-  for (const [key, value] of Object.entries(event.properties || {})) {
-    if ((SDK_PROPERTY_KEYS.has(key) || EVENT_PROPERTY_KEYS.has(key)) && value !== undefined) {
-      properties[key] = value;
-    }
+  for (const key of SDK_PROPERTY_KEYS) {
+    if (typeof input[key] === 'string' && /^[a-zA-Z0-9._+-]{1,160}$/.test(input[key])) properties[key] = input[key];
+  }
+  if ('$process_person_profile' in input) properties.$process_person_profile = false;
+  if ('$geoip_disable' in input) properties.$geoip_disable = true;
+  if (SUPPORTED_LOCALES.has(input.locale)) properties.locale = input.locale;
+  const path = normalizePagePath(input.page_path);
+  const eligible = path && path === input.page_path && engagementLocale(path) === properties.locale;
+  if (name === ANALYTICS_EVENTS.internalNavigationClicked) {
+    const from = normalizePagePath(input.from_page_path);
+    const to = normalizePagePath(input.to_page_path);
+    if (!from || !to || from === to) return null;
+    properties.from_page_path = from;
+    properties.to_page_path = to;
+  } else if (path) {
+    properties.page_path = path;
+  } else if (input.page_path !== undefined) return null;
+
+  switch (name) {
+    case ANALYTICS_EVENTS.sitePageViewed:
+      if (eligible && SOURCES.has(input.arrival_source)) properties.arrival_source = input.arrival_source;
+      break;
+    case ANALYTICS_EVENTS.foregroundReached:
+      if (!eligible || ![10, 30].includes(input.threshold_seconds)) return null;
+      properties.threshold_seconds = input.threshold_seconds;
+      break;
+    case ANALYTICS_EVENTS.internalNavigationClicked:
+      break;
+    case ANALYTICS_EVENTS.appComparisonSectionViewed:
+      if (!validComparisonSection(input.section, path)) return null;
+      properties.section = 'mindrink';
+      properties.page_family = 'app_comparison';
+      break;
+    case ANALYTICS_EVENTS.appStoreClicked:
+    case ANALYTICS_EVENTS.appStoreViewed:
+      if (!['app_store', 'google_play'].includes(input.store)
+        || !input.page_family || storePageFamily(path, input.cta_location) !== input.page_family) return null;
+      properties.store = input.store;
+      properties.page_family = input.page_family;
+      properties.cta_location = input.cta_location;
+      break;
+    default:
+      if (input.calculator_type === 'alcohol_unit') properties.calculator_type = input.calculator_type;
+      if (name === ANALYTICS_EVENTS.calculatorGuideViewed) {
+        if (!ALLOWED_CALCULATOR_GUIDES.has(input.guide)) return null;
+        properties.guide = input.guide;
+      }
+      if ([ANALYTICS_EVENTS.appCtaViewed, ANALYTICS_EVENTS.appCtaClicked].includes(name)) {
+        if (!ALLOWED_CTA_LOCATIONS.has(input.cta_location)) return null;
+        properties.cta_location = input.cta_location;
+      }
   }
 
-  if (event.event === ANALYTICS_EVENTS.calculatorGuideViewed) {
-    if (!ALLOWED_CALCULATOR_GUIDES.has(properties.guide)) return null;
-  } else {
-    delete properties.guide;
-  }
-
-  if (event.event === ANALYTICS_EVENTS.appComparisonSectionViewed) {
-    if (!validComparisonSection(properties.section, properties.page_path)) return null;
-    properties.page_path = normalizePagePath(properties.page_path);
-    properties.page_family = 'app_comparison';
-    delete properties.calculator_type;
-    delete properties.cta_location;
-    delete properties.from_page_path;
-    delete properties.to_page_path;
-    delete properties.store;
-  } else if (event.event === ANALYTICS_EVENTS.appStoreClicked || event.event === ANALYTICS_EVENTS.appStoreViewed) {
-    if (event.event === ANALYTICS_EVENTS.appStoreViewed) {
-      if (storePageFamily(properties.page_path, properties.cta_location) !== properties.page_family) return null;
-      properties.page_path = normalizePagePath(properties.page_path);
-    }
-    if (!['app_store', 'google_play'].includes(properties.store)) return null;
-    const placements = properties.page_family === 'home'
-      ? ['home_hero', 'home_footer']
-      : properties.page_family === 'app_comparison' ? ['comparison_footer'] : [];
-    if (!placements.includes(properties.cta_location)) return null;
-    delete properties.calculator_type;
-    delete properties.from_page_path;
-    delete properties.to_page_path;
-  } else {
-    delete properties.store;
-    delete properties.page_family;
-  }
-  if (event.event !== ANALYTICS_EVENTS.appComparisonSectionViewed) delete properties.section;
-
-  return { ...event, properties };
+  const safe = { event: name, properties };
+  if (typeof event.uuid === 'string' && /^[a-f0-9-]{36}$/i.test(event.uuid)) safe.uuid = event.uuid;
+  if (event.timestamp instanceof Date || Number.isFinite(event.timestamp)) safe.timestamp = event.timestamp;
+  if (Number.isFinite(event.offset)) safe.offset = event.offset;
+  return safe;
 }
 
 function validConfig(config) {
@@ -169,7 +178,7 @@ function validConfig(config) {
 
   try {
     const apiHost = new URL(config.apiHost || 'https://eu.i.posthog.com');
-    if (apiHost.protocol !== 'https:' || apiHost.hostname !== 'eu.i.posthog.com') return null;
+    if (!config.publicToken.trim() || apiHost.href !== 'https://eu.i.posthog.com/') return null;
     return { publicToken: config.publicToken.trim(), apiHost: apiHost.origin };
   } catch {
     return null;
@@ -199,9 +208,15 @@ export function createAnalyticsController({
   storage,
   getContext,
   privacySignal = false,
+  browser,
+  onView,
+  onStop,
 }) {
-  const blockedByPrivacySignal = Boolean(privacySignal);
+  const veto = () => typeof privacySignal === 'function' ? privacySignal() : privacySignal;
+  let blockedByPrivacySignal = veto();
   let optedOut = blockedByPrivacySignal || safeStorageRead(storage);
+  let stopForeground;
+  let failed = false;
   let sdk = null;
   let initialization = null;
   let eventQueue = [];
@@ -223,10 +238,51 @@ export function createAnalyticsController({
     return properties;
   }
 
-  function captureNow(item) {
-    if (optedOut || !sdk) return false;
+  function suspend() {
+    optedOut = true;
+    eventQueue = [];
+    stopForeground?.();
+    onStop?.();
     try {
-      sdk.capture(item.event, { ...item.properties, $geoip_disable: true });
+      sdk?.stopSessionRecording?.();
+      sdk?.persistence?.clear?.();
+      sdk?.sessionPersistence?.clear?.();
+    } catch {
+      // The controller gate still blocks all further events.
+    }
+  }
+
+  function enabled() {
+    blockedByPrivacySignal ||= veto();
+    if (!optedOut && (blockedByPrivacySignal || safeStorageRead(storage))) suspend();
+    return !optedOut && !failed;
+  }
+
+  function captureNow(item) {
+    if (!enabled() || !sdk) return false;
+    try {
+      const { locale, page_path } = item.properties;
+      const view = item.event === ANALYTICS_EVENTS.sitePageViewed;
+      const eligible = view && engagementLocale(page_path) === locale;
+      const properties = { ...item.properties, $geoip_disable: true };
+      if (eligible) {
+        try {
+          properties.arrival_source = classifyArrival(browser?.document.referrer);
+        } catch {
+          properties.arrival_source = 'unknown';
+        }
+      }
+      const captured = sdk.capture(item.event, properties);
+      if (sdk.__loaded && !captured) return false;
+      if (view && enabled()) {
+        if (eligible && browser) {
+          stopForeground = observeForeground(browser, () => enabled()
+            && normalizePagePath(getContext().pathname) === page_path, threshold_seconds => {
+            captureNow({ event: ANALYTICS_EVENTS.foregroundReached, properties: { locale, page_path, threshold_seconds } });
+          });
+        }
+        onView?.();
+      }
       return true;
     } catch {
       return false;
@@ -240,7 +296,7 @@ export function createAnalyticsController({
   }
 
   async function ensureInitialized() {
-    if (optedOut) return null;
+    if (!enabled()) return null;
     if (sdk) {
       flushQueue();
       return sdk;
@@ -249,13 +305,16 @@ export function createAnalyticsController({
 
     initialization = (async () => {
       const config = validConfig(await loadConfig());
-      if (!config || optedOut) return null;
+      if (!config || !enabled()) return null;
 
       const loadedSdk = await loadPosthog();
-      if (!loadedSdk || typeof loadedSdk.init !== 'function' || optedOut) return null;
+      if (!loadedSdk || typeof loadedSdk.init !== 'function' || !enabled()) return null;
 
       loadedSdk.init(config.publicToken, {
         api_host: config.apiHost,
+        ip: false,
+        debug: false,
+        get_current_url: () => 'https://mindrink.me/',
         autocapture: false,
         capture_pageview: false,
         capture_pageleave: false,
@@ -270,10 +329,29 @@ export function createAnalyticsController({
         person_profiles: 'never',
         persistence: 'memory',
         disableDeviceModel: true,
-        before_send: sanitizePosthogEvent,
+        save_referrer: false,
+        save_campaign_params: false,
+        disable_scroll_properties: true,
+        disable_external_dependency_loading: true,
+        disable_web_experiments: true,
+        disable_capture_url_hashes: true,
+        request_batching: false,
+        disable_beacon: true,
+        __preview_disable_xhr_credentials: true,
+        before_send: event => enabled() ? sanitizePosthogEvent(event) : null,
       });
 
-      if (optedOut) return null;
+      if (!enabled()) return null;
+      // Pinned slim SDK: save_referrer alone does not disable search keywords
+      // or session attribution. Do not retain failed requests for later replay.
+      if (loadedSdk.__loaded) {
+        if (typeof loadedSdk.sessionPersistence?.update_search_keyword !== 'function'
+          || typeof loadedSdk.sessionPropsManager?._sessionSourceParamGenerator !== 'function'
+          || typeof loadedSdk._retryQueue?._enqueue !== 'function') return null;
+        loadedSdk.sessionPersistence.update_search_keyword = () => {};
+        loadedSdk.sessionPropsManager._sessionSourceParamGenerator = () => ({});
+        loadedSdk._retryQueue._enqueue = () => {};
+      }
       sdk = loadedSdk;
       flushQueue();
       return sdk;
@@ -281,6 +359,10 @@ export function createAnalyticsController({
       eventQueue = [];
       return null;
     }).finally(() => {
+      if (!sdk) {
+        eventQueue = [];
+        failed = true;
+      }
       initialization = null;
     });
 
@@ -288,11 +370,12 @@ export function createAnalyticsController({
   }
 
   function enqueue(event, extraProperties = {}, contextOptions = {}) {
-    if (optedOut || !ALLOWED_EVENT_NAMES.has(event)) return false;
+    if (!enabled() || !ALLOWED_EVENT_NAMES.has(event)) return false;
     const item = {
       event,
       properties: { ...contextProperties(contextOptions), ...extraProperties },
     };
+    if (item.properties.page_path === null) return false;
     if (sdk) return captureNow(item);
     eventQueue.push(item);
     void ensureInitialized();
@@ -307,24 +390,13 @@ export function createAnalyticsController({
   }
 
   async function setOptOut(nextOptOut) {
-    if (blockedByPrivacySignal && !nextOptOut) return false;
-    optedOut = Boolean(nextOptOut);
-    safeStorageWrite(storage, optedOut);
-
-    if (optedOut) {
-      eventQueue = [];
-      if (sdk) {
-        try {
-          sdk.stopSessionRecording?.();
-          sdk.persistence?.clear?.();
-          sdk.sessionPersistence?.clear?.();
-        } catch {
-          // The controller state still prevents every future capture call.
-        }
-      }
+    if ((blockedByPrivacySignal || veto()) && !nextOptOut) return false;
+    safeStorageWrite(storage, nextOptOut);
+    if (nextOptOut) {
+      suspend();
       return true;
     }
-
+    optedOut = false;
     if (sitePageViewRequested) requestSitePageView();
     await ensureInitialized();
     return true;
@@ -333,13 +405,15 @@ export function createAnalyticsController({
   return Object.freeze({
     getState: () => (blockedByPrivacySignal ? 'blocked' : optedOut ? 'opted_out' : 'enabled'),
     setOptOut,
+    recheck: enabled,
+    suspend,
     ready: () => initialization || Promise.resolve(sdk),
     sitePageViewed: requestSitePageView,
     internalNavigationClicked(toPagePath) {
       const context = getContext?.() || {};
       const fromPagePath = normalizePagePath(context.pathname);
       const normalizedDestination = normalizePagePath(toPagePath);
-      if (fromPagePath === normalizedDestination) return false;
+      if (!fromPagePath || !normalizedDestination || fromPagePath === normalizedDestination) return false;
       return enqueue(
         ANALYTICS_EVENTS.internalNavigationClicked,
         {

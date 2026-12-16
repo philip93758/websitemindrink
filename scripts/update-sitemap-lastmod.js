@@ -89,7 +89,11 @@ export function significantPathsFromDiff(diff) {
     } else if (path && /^[+-]/.test(line) && !/^(---|\+\+\+)/.test(line)) {
       const content = line.slice(1).trim();
       const analyticsLoader = /^<script type="module" src="\/scripts\/analytics\.js\?v=[^"]+"><\/script>$/.test(content);
-      if (content && !(path.endsWith('.html') && analyticsLoader)) paths.add(path);
+      const calculatorLoader = path.endsWith(CALCULATOR_PAGE_SUFFIX)
+        && /^(?:<script type="module" src="|<link rel="preload" href=")\/scripts\/alcohol-unit-calculator\.js\?v=[^"]+"(?:><\/script>| as="script">)$/.test(content);
+      const calculatorAnalytics = path === 'scripts/alcohol-unit-calculator.js'
+        && /^(?:.*from '\/scripts\/analytics(?:-cta)?\.js\?v=[^']+';|trackAppCtaViewed,|observeCtaExposure\(ctaBtn, .*;)$/.test(content);
+      if (content && !calculatorLoader && !calculatorAnalytics && !(path.endsWith('.html') && analyticsLoader)) paths.add(path);
     }
   }
   return paths;

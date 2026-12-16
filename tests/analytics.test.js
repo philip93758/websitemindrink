@@ -160,6 +160,7 @@ test('aggregate navigation and calculator events contain only approved propertie
 
   const pageView = calls.capture[0][1];
   assert.deepEqual(pageView, {
+    arrival_source: 'unknown',
     locale: 'de',
     page_path: '/de/alcohol-unit-calculator/',
     $geoip_disable: true,

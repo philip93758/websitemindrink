@@ -7,12 +7,10 @@ import {
 } from '/shared/alcohol/formulas.js?v=calculator-20261209';
 import {
   trackAppCtaClicked,
-  trackAppCtaViewed,
   trackCalculationCompleted,
   trackCalculatorStarted,
   trackCalculatorTotalAdded,
-} from '/scripts/analytics.js?v=analytics-20261107b';
-import { observeCtaExposure } from '/scripts/analytics-cta.js?v=analytics-20261107b';
+} from '/scripts/analytics.js?v=analytics-20261216';
 import {
   ETHANOL_DENSITY_G_PER_ML,
   GLOBAL_STANDARD_DRINK_GRAMS,
@@ -632,7 +630,6 @@ function setupListEvents() {
 function setupCTAEvent() {
   const ctaBtn = document.querySelector('.answer-cta a, .answer-cta button');
   if (ctaBtn) {
-    observeCtaExposure(ctaBtn, () => trackAppCtaViewed('calculator_footer'));
     ctaBtn.addEventListener('click', () => {
       trackAppCtaClicked('calculator_footer');
     });

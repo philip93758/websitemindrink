@@ -1,9 +1,10 @@
 import {
+  ANALYTICS_OPT_OUT_KEY,
   browserPrivacySignalActive,
   createAnalyticsController,
   resolveInternalNavigation,
   resolveStoreCta,
-} from '/scripts/analytics-core.js?v=analytics-20261130';
+} from '/scripts/analytics-core.js?v=analytics-20261216';
 import { handleStoreCtaClick, observeCtaExposure, storeCtaPlacement } from '/scripts/analytics-cta.js?v=analytics-20261107b';
 
 const COPY = {
@@ -85,18 +86,37 @@ function getBrowserStorage() {
   }
 }
 
-const privacySignal = browserPrivacySignalActive({
+const privacySignal = () => browserPrivacySignalActive({
   globalPrivacyControl: navigator.globalPrivacyControl,
   navigatorDoNotTrack: navigator.doNotTrack,
   windowDoNotTrack: window.doNotTrack,
   msDoNotTrack: navigator.msDoNotTrack,
 });
 
+const observers = new Set();
+function observe(target, callback) {
+  observers.add(observeCtaExposure(target, callback));
+}
+
 const controller = createAnalyticsController({
+  browser: window,
+  onView() {
+    observeCalculatorGuideLinks();
+    observeAppDiscovery();
+    if (location.pathname.includes('/alcohol-unit-calculator/')) {
+      observe(document.querySelector('.answer-cta a, .answer-cta button'),
+        () => controller.appCtaViewed('calculator_footer'));
+    }
+  },
+  onStop() {
+    for (const stop of observers) stop();
+    observers.clear();
+  },
   storage: getBrowserStorage(),
   privacySignal,
   getContext: () => ({ locale, pathname: window.location.pathname }),
   loadConfig: async () => {
+    if (!['https://mindrink.me', 'https://www.mindrink.me'].includes(location.origin)) return null;
     const module = await import('/scripts/analytics-config.js');
     return module.POSTHOG_CONFIG;
   },
@@ -153,38 +173,37 @@ function handleInternalNavigation(event) {
 function observeCalculatorGuideLinks() {
   if (controller.getState() !== 'enabled') return;
   document.querySelectorAll('[data-calculator-guide]').forEach(anchor => {
-    observeCtaExposure(anchor, () => controller.calculatorGuideViewed(anchor.dataset.calculatorGuide));
+    observe(anchor, () => controller.calculatorGuideViewed(anchor.dataset.calculatorGuide));
   });
 }
 
 function observeAppDiscovery() {
   if (controller.getState() !== 'enabled') return;
   document.querySelectorAll('[data-app-comparison-section]').forEach(heading => {
-    observeCtaExposure(heading, () => controller.appComparisonSectionViewed(heading.dataset.appComparisonSection));
+    observe(heading, () => controller.appComparisonSectionViewed(heading.dataset.appComparisonSection));
   });
   document.querySelectorAll('a.btn[href]').forEach(anchor => {
     const placement = storeCtaPlacement(anchor);
     if (!resolveStoreCta(anchor.href, window.location.pathname, placement)) return;
-    observeCtaExposure(anchor, () => controller.appStoreViewed(anchor.href, placement));
+    observe(anchor, () => controller.appStoreViewed(anchor.href, placement));
   });
 }
 
+window.addEventListener('storage', event => {
+  if (event.key !== ANALYTICS_OPT_OUT_KEY || event.newValue !== 'true') return;
+  controller.suspend();
+  renderOptOutControl();
+});
+window.addEventListener('pageshow', () => {
+  if (!controller.recheck()) renderOptOutControl();
+});
 controller.sitePageViewed();
 document.addEventListener('click', handleInternalNavigation, { capture: true });
 document.addEventListener('click', event => handleStoreCtaClick(event, controller));
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', renderOptOutControl, { once: true });
-  document.addEventListener('DOMContentLoaded', observeCalculatorGuideLinks, { once: true });
-  document.addEventListener('DOMContentLoaded', observeAppDiscovery, { once: true });
-} else {
-  renderOptOutControl();
-  observeCalculatorGuideLinks();
-  observeAppDiscovery();
-}
+renderOptOutControl();
 
 export const trackCalculatorStarted = () => controller.calculatorStarted();
 export const trackCalculationCompleted = () => controller.calculationCompleted();
 export const trackCalculatorTotalAdded = () => controller.calculatorTotalAdded();
 export const trackAppCtaClicked = (ctaLocation) => controller.appCtaClicked(ctaLocation);
-export const trackAppCtaViewed = (ctaLocation) => controller.appCtaViewed(ctaLocation);

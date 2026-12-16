@@ -6,7 +6,7 @@ const { resolve, join, extname, sep } = require('node:path');
 const { checkHomepageReflow } = require('./homepage-reflow-qa.cjs');
 
 const root = resolve(__dirname, '..');
-const origin = 'http://127.0.0.1:4181';
+const origin = 'https://mindrink.me'; // Intercepted locally, never forwarded.
 const locale = process.env.MINDRINK_HOMEPAGE_LOCALE || 'en';
 const copy = {
     en: { path: '/', heading: 'Mindrink: a free alcohol tracker', menu: 'Toggle menu', nav: ['Discover', 'Science', 'About'] },

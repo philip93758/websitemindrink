@@ -23,7 +23,8 @@ The generated `scripts/analytics-config.js` file remains ignored. Do not commit 
 
 | Event | Trigger | Approved properties |
 |---|---|---|
-| `site_page_viewed` | Once when any website page loads | `locale`, `page_path` |
+| `site_page_viewed` | Once when any website page loads | `locale`, `page_path`; on selected pages only, `arrival_source` |
+| `page_foreground_reached` | Once at each cumulative visible, focused threshold on selected pages | `locale`, `page_path`, numeric `threshold_seconds` (10 or 30) |
 | `internal_navigation_clicked` | A link to a different page on mindrink.me is clicked | `locale`, `from_page_path`, `to_page_path` |
 | `calculator_started` | First meaningful calculator interaction on a page | `locale`, `page_path`, `calculator_type` |
 | `calculation_completed` | A valid, deliberately committed calculation that differs from the previous completed draft | `locale`, `page_path`, `calculator_type` |
@@ -35,7 +36,9 @@ The generated `scripts/analytics-config.js` file remains ignored. Do not commit 
 | `app_store_viewed` | Once per placement and store per page when at least half of that store button is visible in a foreground document | Same fixed properties as `app_store_clicked` |
 | `app_comparison_section_viewed` | Once per page when at least half of the existing Mindrink section heading is visible in a foreground document | `locale`, `page_path`, `page_family: app_comparison`, `section: mindrink` |
 
-Paths never contain query parameters or fragments. Link text, referrers, full URLs, calculator inputs, drink values, results, health information, and free text are never sent.
+Selected pages are the eight homepages, all nine calculators (both International and UK use `en`), and the eight editions each of the app comparison, drink units and weekly patterns articles. On these pages only, the browser reduces the immediate referrer to `internal`, `google`, `other_search`, `other_external` or `unknown`. Absence of the property is not `unknown`. The category does not establish a search or its terms. Foreground time excludes hidden, unfocused, frozen and prerendered intervals and does not prove reading. A cache restore continues the same document.
+
+Paths never contain query parameters or fragments. Link text, referring addresses, search terms, full URLs, calculator inputs, drink values, results, health information, and free text are never sent.
 
 Store detection accepts only HTTPS links to Mindrink's exact Apple app ID or Google Play package, and only the existing button placements above. URL parameters are used locally to recognize the Google Play package; the URL and app ID are not event properties. The existing calculator CTA still links to the same-language homepage, not directly to a store. `app_cta_clicked` therefore must not be interpreted as a store click.
 
@@ -95,7 +98,9 @@ npm test
 npm run build
 ```
 
-Then verify in a browser with a real public token:
+Run `node tools/engagement-browser-qa.cjs` with the same Playwright configuration as the browser suite. The fixture intercepts all requests, supplies a synthetic configuration and lets the pinned SDK accept automated browser traffic only in the test. Check this on SDK upgrades: the controller disables the pinned client's implicit search and session attribution and retry queue before sending. Analytics configuration is loaded only on approved production origins.
+
+For an authorized release, verify:
 
 1. A normal page sends one allowlisted `site_page_viewed` event without showing a banner.
 2. An internal page link sends one transition with normalized `from_page_path` and `to_page_path`.
