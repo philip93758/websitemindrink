@@ -2,6 +2,7 @@
 // or an in-memory analytics stub; no production events or server are used.
 const { chromium } = require(process.env.MINDRINK_PLAYWRIGHT_MODULE || 'playwright');
 const assert = require('node:assert/strict');
+const mobileChecks = require('./calculator-mobile-qa.cjs');
 const { readFileSync, mkdirSync } = require('node:fs');
 const { resolve, join, extname, sep } = require('node:path');
 const root = resolve(__dirname, '..');
@@ -34,8 +35,8 @@ export default { init(token, options) { config = options; }, capture(event, prop
     try { await fn(); passed++; }
     catch (e) { failures.push({ name, error: e.message }); }
   }
-  async function setup(viewport, privacy, reducedMotion) {
-    const context = await browser.newContext({ viewport, serviceWorkers: 'block', reducedMotion });
+  async function setup(viewport, privacy, reducedMotion, options = {}) {
+    const context = await browser.newContext({ viewport, serviceWorkers: 'block', reducedMotion, ...options });
     const captured = [], assets = [];
     await context.exposeBinding('__recordAnalytics', (_, event) => captured.push(event));
     await context.addInitScript(mode => {
@@ -67,6 +68,7 @@ export default { init(token, options) { config = options; }, capture(event, prop
     return { context, page, captured, assets };
   }
   try {
+    await mobileChecks({ check, setup, editions, origin });
     for (const edition of editions) for (const width of [390, 1280]) {
       await check(`${edition}/${width}: result links, exposure, click delivery and locale navigation`, async () => {
         const { context, page, captured } = await setup({ width, height: 844 });
@@ -269,12 +271,16 @@ export default { init(token, options) { config = options; }, capture(event, prop
         const field = name => page.locator('#selected-' + name);
         const switchLink = page.locator('.calculator-version a');
         const note = page.locator('#calculator-version-note');
+        async function checkNotice() {
+          assert.ok(await note.isVisible());
+          assert.equal(await switchLink.getAttribute('aria-describedby'), 'calculator-version-note');
+        }
         try {
           for (const path of [international, uk]) {
             assert.equal((await page.goto(origin + path)).status(), 200);
             assert.equal((await page.reload()).status(), 200);
             await field('drink-type').locator('option').first().waitFor({ state: 'attached' });
-            assert.ok(await note.isHidden());
+            await checkNotice();
             assert.equal(await field('volume').inputValue(), path === uk ? '568' : '500');
             assert.equal(await field('abv').inputValue(), path === uk ? '4.5' : '5');
             assert.equal(await page.locator('.calculator-version [aria-current]').textContent(),
@@ -291,7 +297,7 @@ export default { init(token, options) { config = options; }, capture(event, prop
             if (path === uk) {
               assert.equal(await field('uk-units').textContent(), '2.6');
               await page.getByRole('button', { name: 'Add this drink to total' }).click();
-              assert.ok(await note.isVisible(), 'adding the default pint must reveal the note');
+              await checkNotice();
               await page.locator('#total-add-row').click();
               assert.equal(await page.locator('#total-uk-units').textContent(), '5.1');
               await page.locator('.total-remove').first().click();
@@ -306,14 +312,14 @@ export default { init(token, options) { config = options; }, capture(event, prop
               assert.ok(await page.locator('#total-add-row').isDisabled());
             } else {
               await field('volume').fill('350');
-              assert.ok(await note.isVisible(), 'editing alone must reveal the note');
+              await checkNotice();
               await page.locator('#total-add-row').click();
             }
             assert.equal(await switchLink.getAttribute('aria-describedby'), 'calculator-version-note');
             await switchLink.focus();
             await page.keyboard.press('Enter');
             await page.waitForURL(origin + (path === uk ? international : uk));
-            assert.ok(await note.isHidden());
+            await checkNotice();
             assert.ok(await page.locator('#total-totals').isHidden());
             assert.equal(await field('volume').inputValue(), path === uk ? '500' : '568');
             assert.ok(captured.some(e => e.event === 'internal_navigation_clicked' && e.properties.from_page_path === path

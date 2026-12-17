@@ -9,6 +9,15 @@ const uk = '/en-gb' + international;
 const page = path => read(path.slice(1) + 'index.html');
 const locales = ['en', 'fr', 'de', 'es', 'pt', 'it', 'id', 'ja'];
 
+test('English switches describe their reset behavior in the initial HTML', () => {
+  for (const path of [international, uk]) {
+    const nav = page(path).match(/<nav class="calculator-version"[^]*?<\/nav>/)[0];
+    assert.match(nav, /<small id="calculator-version-note">Switching versions starts a new calculation\.<\/small>/);
+    assert.match(nav, /<a [^>]*aria-describedby="calculator-version-note"/);
+    assert.equal(nav.match(/aria-current=/g).length, 1);
+  }
+});
+
 test('English editions share controls, sections, guide links and the English app invitation', () => {
   const original = page(international);
   const regional = page(uk);

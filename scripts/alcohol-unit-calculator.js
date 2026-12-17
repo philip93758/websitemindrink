@@ -525,20 +525,11 @@ function renderCalculator() {
 }
 
 function updateDraft(updater, syncFields = false) {
-  showVersionNote();
   trackCalculatorStarted();
   updater(calculatorState.draftDrink);
   // Preserve the active editor's raw text and caret while typing, including
   // intermediate decimal values. Preset changes explicitly replace fields.
   renderDraftResults(syncFields);
-}
-
-function showVersionNote() {
-  const note = document.getElementById('calculator-version-note');
-  if (note?.hidden) {
-    note.hidden = false;
-    note.parentElement.querySelector('a').setAttribute('aria-describedby', note.id);
-  }
 }
 
 function trackCompletedDraft() {
@@ -562,7 +553,6 @@ function addDraftToTotal() {
     id: generateRowId(),
     ...calculatorState.draftDrink,
   });
-  showVersionNote();
   renderCalculator();
   trackCompletedDraft();
   trackCalculatorTotalAdded();
