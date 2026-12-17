@@ -42,7 +42,7 @@ const LOCALES = {
     incomplete: 'Incomplete',
     validation: {
       volumeMl: { missing: 'Enter the volume in mL.', below: 'Volume must be greater than 0 mL.', above: 'Volume must be {max} mL or less.' },
-      abvPercent: { missing: 'Enter the alcohol strength (ABV).', below: 'Alcohol strength must be 0% or higher.', above: 'Alcohol strength must be {max}% or less.' },
+      abvPercent: { single: 'Enter one alcohol strength, such as 4.5%.', missing: 'Enter the alcohol strength (ABV).', below: 'Alcohol strength must be 0% or higher.', above: 'Alcohol strength must be {max}% or less.' },
       quantity: { missing: 'Enter the number of drinks.', below: 'Enter at least 1 drink.', above: 'Enter no more than {max} drinks.', whole: 'Enter a whole number of drinks.' },
     },
     totalEmpty: "No drinks added yet.",
@@ -66,7 +66,7 @@ const LOCALES = {
     incomplete: 'Unvollständig',
     validation: {
       volumeMl: { missing: 'Gib die Getränkemenge in ml ein.', below: 'Die Getränkemenge muss größer als 0 ml sein.', above: 'Die Getränkemenge darf höchstens {max} ml betragen.' },
-      abvPercent: { missing: 'Gib den Alkoholgehalt ein.', below: 'Der Alkoholgehalt muss mindestens 0 % betragen.', above: 'Der Alkoholgehalt darf höchstens {max} % betragen.' },
+      abvPercent: { single: 'Gib einen einzelnen Alkoholgehalt ein, z. B. 4,5 %.', missing: 'Gib den Alkoholgehalt ein.', below: 'Der Alkoholgehalt muss mindestens 0 % betragen.', above: 'Der Alkoholgehalt darf höchstens {max} % betragen.' },
       quantity: { missing: 'Gib die Anzahl der Getränke ein.', below: 'Gib mindestens 1 Getränk ein.', above: 'Gib höchstens {max} Getränke ein.', whole: 'Gib die Anzahl der Getränke als ganze Zahl ein.' },
     },
     totalEmpty: "Noch keine Getränke hinzugefügt.",
@@ -90,7 +90,7 @@ const LOCALES = {
     incomplete: 'Incomplet',
     validation: {
       volumeMl: { missing: 'Indiquez le volume de la boisson en ml.', below: 'Le volume doit être supérieur à 0 ml.', above: 'Le volume ne peut pas dépasser {max} ml.' },
-      abvPercent: { missing: 'Indiquez le degré d’alcool.', below: 'Le degré d’alcool ne peut pas être négatif.', above: 'Le degré d’alcool ne peut pas dépasser {max} %.' },
+      abvPercent: { single: 'Indiquez un seul degré d’alcool, par exemple 4,5 %.', missing: 'Indiquez le degré d’alcool.', below: 'Le degré d’alcool ne peut pas être négatif.', above: 'Le degré d’alcool ne peut pas dépasser {max} %.' },
       quantity: { missing: 'Indiquez le nombre de boissons.', below: 'Indiquez au moins 1 boisson.', above: 'Indiquez au maximum {max} boissons.', whole: 'Indiquez un nombre entier de boissons.' },
     },
     totalEmpty: "Aucune boisson ajoutée pour le moment.",
@@ -114,7 +114,7 @@ const LOCALES = {
     incomplete: 'Incompleto',
     validation: {
       volumeMl: { missing: 'Introduce el volumen de la bebida en ml.', below: 'El volumen debe ser mayor que 0 ml.', above: 'El volumen no puede superar los {max} ml.' },
-      abvPercent: { missing: 'Introduce la graduación alcohólica.', below: 'La graduación alcohólica no puede ser negativa.', above: 'La graduación alcohólica no puede superar el {max} %.' },
+      abvPercent: { single: 'Introduce una sola graduación alcohólica, por ejemplo, 4,5 %.', missing: 'Introduce la graduación alcohólica.', below: 'La graduación alcohólica no puede ser negativa.', above: 'La graduación alcohólica no puede superar el {max} %.' },
       quantity: { missing: 'Introduce el número de bebidas.', below: 'Introduce al menos 1 bebida.', above: 'Introduce como máximo {max} bebidas.', whole: 'Introduce un número entero de bebidas.' },
     },
     totalEmpty: "Aún no has añadido bebidas.",
@@ -138,7 +138,7 @@ const LOCALES = {
     incomplete: 'Incompleto',
     validation: {
       volumeMl: { missing: 'Informe o volume da bebida em ml.', below: 'O volume deve ser maior que 0 ml.', above: 'O volume não pode passar de {max} ml.' },
-      abvPercent: { missing: 'Informe o teor alcoólico.', below: 'O teor alcoólico não pode ser negativo.', above: 'O teor alcoólico não pode passar de {max}%.' },
+      abvPercent: { single: 'Indique apenas um teor alcoólico, por exemplo, 4,5%.', missing: 'Informe o teor alcoólico.', below: 'O teor alcoólico não pode ser negativo.', above: 'O teor alcoólico não pode passar de {max}%.' },
       quantity: { missing: 'Informe a quantidade de bebidas.', below: 'Informe pelo menos 1 bebida.', above: 'Informe no máximo {max} bebidas.', whole: 'Informe um número inteiro de bebidas.' },
     },
     totalEmpty: "Nenhuma bebida adicionada ainda.",
@@ -162,7 +162,7 @@ const LOCALES = {
     incomplete: 'Belum lengkap',
     validation: {
       volumeMl: { missing: 'Masukkan volume minuman dalam ml.', below: 'Volume minuman harus lebih dari 0 ml.', above: 'Volume minuman maksimal {max} ml.' },
-      abvPercent: { missing: 'Masukkan kadar alkohol.', below: 'Kadar alkohol tidak boleh kurang dari 0%.', above: 'Kadar alkohol maksimal {max}%.' },
+      abvPercent: { single: 'Masukkan satu nilai kadar alkohol, misalnya 4,5%.', missing: 'Masukkan kadar alkohol.', below: 'Kadar alkohol tidak boleh kurang dari 0%.', above: 'Kadar alkohol maksimal {max}%.' },
       quantity: { missing: 'Masukkan jumlah minuman.', below: 'Masukkan minimal 1 minuman.', above: 'Masukkan maksimal {max} minuman.', whole: 'Masukkan jumlah minuman dalam bilangan bulat.' },
     },
     totalEmpty: "Belum ada minuman yang ditambahkan.",
@@ -186,7 +186,7 @@ const LOCALES = {
     incomplete: 'Incompleto',
     validation: {
       volumeMl: { missing: 'Inserisci il volume della bevanda in ml.', below: 'Il volume deve essere superiore a 0 ml.', above: 'Il volume non può superare {max} ml.' },
-      abvPercent: { missing: 'Inserisci il grado alcolico.', below: 'Il grado alcolico non può essere negativo.', above: 'Il grado alcolico non può superare il {max}%.' },
+      abvPercent: { single: 'Inserisci un solo grado alcolico, ad esempio 4,5%.', missing: 'Inserisci il grado alcolico.', below: 'Il grado alcolico non può essere negativo.', above: 'Il grado alcolico non può superare il {max}%.' },
       quantity: { missing: 'Inserisci il numero di bevande.', below: 'Inserisci almeno 1 bevanda.', above: 'Inserisci al massimo {max} bevande.', whole: 'Inserisci un numero intero di bevande.' },
     },
     totalEmpty: "Nessuna bevanda aggiunta.",
@@ -211,7 +211,7 @@ const LOCALES = {
     incomplete: '未入力',
     validation: {
       volumeMl: { missing: '飲み物の容量を ml で入力してください。', below: '容量は 0 ml より大きい値を入力してください。', above: '容量は {max} ml 以下で入力してください。' },
-      abvPercent: { missing: 'アルコール度数を入力してください。', below: 'アルコール度数は 0% 以上で入力してください。', above: 'アルコール度数は {max}% 以下で入力してください。' },
+      abvPercent: { single: 'アルコール度数は「4.5%」のように、数値を1つだけ入力してください。', missing: 'アルコール度数を入力してください。', below: 'アルコール度数は 0% 以上で入力してください。', above: 'アルコール度数は {max}% 以下で入力してください。' },
       quantity: { missing: '飲み物の数量を入力してください。', below: '飲み物の数量は 1 以上で入力してください。', above: '飲み物の数量は {max} 以下で入力してください。', whole: '飲み物の数量は整数で入力してください。' },
     },
     totalEmpty: "まだ飲み物が追加されていません。",
@@ -248,6 +248,7 @@ function t(template, values = {}) {
 const calculatorState = {
   draftDrink: { drinkType: initialBeer.id, volumeMl: initialBeer.defaultVolumeMl, abvPercent: initialBeer.defaultAbvPercent, quantity: 1 },
   totalRows: [],
+  invalidStrengthPaste: false,
   nextRowId: 1,
   lastCompletedDraftSignature: null,
 };
@@ -405,6 +406,7 @@ function renderDraftResults(syncFields = false) {
   if (syncFields) syncEditorFields();
   const draft = calculatorState.draftDrink;
   const issues = validateCalculatorDraft(draft);
+  if (calculatorState.invalidStrengthPaste) issues.abvPercent = 'single';
   const valid = canAddDraft(issues);
   const result = valid ? calculateDrinkResult(draft, referenceGrams) : null;
   renderValidation(issues);
@@ -558,6 +560,22 @@ function addDraftToTotal() {
   trackCalculatorTotalAdded();
 }
 
+function pasteStrength(event) {
+  // Number inputs can silently strip separators before the input event.
+  const raw = event.clipboardData?.getData('text/plain') ?? '';
+  const single = raw.trim().replace(/[０-９．，％]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+    .replace(',', '.').match(/^(-?(?:\d+(?:\.\d+)?|\.\d+))\s*%?$/);
+  if (single && raw === single[1]) return; // Keep native editing for plain numbers.
+
+  event.preventDefault();
+  const input = event.currentTarget;
+  input.value = single ? single[1] : '';
+  calculatorState.invalidStrengthPaste = !single;
+  updateDraft(draft => {
+    draft.abvPercent = Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : null;
+  });
+}
+
 function setupEditorEvents() {
   const drinkSelect = document.getElementById('selected-drink-type');
 
@@ -569,6 +587,7 @@ function setupEditorEvents() {
     drinkSelect.addEventListener('change', (event) => {
       updateDraft((draft) => {
         const preset = getDrinkPreset(event.target.value, edition);
+        calculatorState.invalidStrengthPaste = false;
         draft.drinkType = preset.id;
         draft.volumeMl = preset.defaultVolumeMl;
         draft.abvPercent = preset.defaultAbvPercent;
@@ -586,7 +605,9 @@ function setupEditorEvents() {
     error.hidden = true;
     input.after(error);
 
+    if (field === 'abvPercent') input.addEventListener('paste', pasteStrength);
     input.addEventListener('input', () => {
+      if (field === 'abvPercent') calculatorState.invalidStrengthPaste = false;
       updateDraft((draft) => {
         const value = input.valueAsNumber;
         draft[field] = Number.isFinite(value) ? value : null;
