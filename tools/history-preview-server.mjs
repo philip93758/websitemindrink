@@ -14,7 +14,19 @@ const types = {
 function previewHtml(html) {
   html = html.replace(/<meta name="robots"[^>]+>\s*/g, '')
     .replace(/<script[^>]+src="\/scripts\/analytics\.js[^"]*"[^>]*><\/script>/g, '');
-  return html.replace('<head>', '<head>\n    <meta name="robots" content="noindex, nofollow">');
+  // The mobile menu is fixed 61px below the top. Keep every locale reachable on short screens.
+  return html.replace('<head>', `<head>
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+      @media (max-width: 767px) {
+        .header .nav.active {
+          max-height: calc(100vh - 61px);
+          max-height: calc(100dvh - 61px);
+          overflow-y: auto;
+          overscroll-behavior: contain;
+        }
+      }
+    </style>`);
 }
 
 export function startHistoryPreview({ pages, assets = new Map(), port, entry, label }) {

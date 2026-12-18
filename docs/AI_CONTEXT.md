@@ -116,6 +116,14 @@ source files untouched and serves preview pages with noindex and no analytics.
 The image-free article uses the existing History layout without assigning a
 publication date.
 
+For Episode 1.7, run `node tools/history-japan-preview.mjs "<Japan handoff>" "<China handoff>" "<Rome handoff>" "<Japan images>" "<China images>" [port]`.
+Use the same China and Rome directories as the Episode 1.6 preview. Keep all
+handoffs and image directories outside the public checkout. Save the three
+original responses from the `image` URLs in `japanFigures` as `senju.jpg`,
+`white-sake.jpg` and `sake-feast.jpg` in the Japan image directory. The tool
+checks the article and image hashes and serves the Season 1 overlay at
+`http://127.0.0.1:38967/science/` by default. It writes no public routes or sitemap entries.
+
 Episode 1.1's approved Markdown is in Atrium's `docs/marketing/Content/History series/Ep 1.1/approved/` folder. From this website repository, import the six revised editions and verify all eight with:
 
 ```bash
