@@ -180,7 +180,10 @@ async function checkNativeHomepageZoom() {
         if (locale === 'it') assert.equal(await number('total-italian'), 1.6);
         await page.locator('.total-remove').click();
         assert.ok(await page.locator('#total-totals').isHidden());
-        assert.ok(await page.locator('#total-empty').isVisible());
+        assert.equal(await page.locator('#total-rows .total-row').count(), 0);
+        assert.equal(await page.locator('#saved-amount').textContent(), '');
+        assert.ok(await page.locator('#edit-drink').isHidden());
+        assert.ok(await page.locator('#total-add-row').isEnabled());
       });
       for (const slug of ['who-invented-alcohol.html','mesopotamia-beer-written-records.html','egypt-drinking-with-the-gods.html','greece-wine-and-the-human-mind.html']) {
         for (const width of [320,390,768,1280]) await check(`${locale}/${slug}/${width}: cold citation and image stability`, async () => {

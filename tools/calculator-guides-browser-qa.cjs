@@ -3,11 +3,12 @@
 const { chromium } = require(process.env.MINDRINK_PLAYWRIGHT_MODULE || 'playwright');
 const assert = require('node:assert/strict');
 const mobileChecks = require('./calculator-mobile-qa.cjs');
+const checkJourneys = require('./drink-journeys-browser-qa.cjs');
 const { readFileSync, mkdirSync } = require('node:fs');
 const { resolve, join, extname, sep } = require('node:path');
 const root = resolve(__dirname, '..');
 const origin = 'https://mindrink.me'; // Intercepted locally, never forwarded.
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.svg': 'image/svg+xml' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif', '.jpg': 'image/jpeg' };
 const editions = ['en', 'en-gb', 'de', 'fr', 'es', 'pt', 'id', 'it', 'ja'];
 const fieldWords = {
   en: [/volume/i, /alcohol strength/i, /drinks?/i],
@@ -37,6 +38,7 @@ export default { init(token, options) { config = options; }, capture(event, prop
   }
   async function setup(viewport, privacy, reducedMotion, options = {}) {
     const context = await browser.newContext({ viewport, serviceWorkers: 'block', reducedMotion, ...options });
+    await context.routeWebSocket('**/*', socket => socket.close());
     const captured = [], assets = [];
     await context.exposeBinding('__recordAnalytics', (_, event) => captured.push(event));
     await context.addInitScript(mode => {
@@ -47,7 +49,7 @@ export default { init(token, options) { config = options; }, capture(event, prop
     }, privacy);
     await context.route('**/*', async route => {
       const url = new URL(route.request().url());
-      if (url.origin !== origin) { external.push(url.origin); return route.abort(); }
+      if (url.origin !== origin || route.request().method() !== 'GET') { external.push(url.origin); return route.abort(); }
       if (url.pathname === '/scripts/analytics-config.js') {
         assets.push('config');
         return route.fulfill({ body: 'export const POSTHOG_CONFIG = { publicToken: "phc_test", apiHost: "https://eu.i.posthog.com" };', contentType: 'text/javascript' });
@@ -57,8 +59,8 @@ export default { init(token, options) { config = options; }, capture(event, prop
         return route.fulfill({ body: sdk, contentType: 'text/javascript' });
       }
       let path = resolve(root, '.' + decodeURIComponent(url.pathname));
-      if (!path.startsWith(root + sep)) return route.abort();
       if (url.pathname.endsWith('/')) path = join(path, 'index.html');
+      if (!path.startsWith(root + sep)) return route.abort();
       try { return await route.fulfill({ body: readFileSync(path), contentType: types[extname(path)] || 'application/octet-stream' }); }
       catch { missing.push(url.pathname); return route.fulfill({ status: 404, body: '' }); }
     });
@@ -68,6 +70,7 @@ export default { init(token, options) { config = options; }, capture(event, prop
     return { context, page, captured, assets };
   }
   try {
+    await checkJourneys({ check, setup, editions, origin, fieldWords });
     await mobileChecks({ check, setup, editions, origin });
     for (const edition of editions) for (const width of [390, 1280]) {
       await check(`${edition}/${width}: result links, exposure, click delivery and locale navigation`, async () => {
@@ -296,7 +299,7 @@ export default { init(token, options) { config = options; }, capture(event, prop
             assert.ok(await field('drink-type').evaluate(s => s === document.activeElement));
             if (path === uk) {
               assert.equal(await field('uk-units').textContent(), '2.6');
-              await page.getByRole('button', { name: 'Add this drink to total' }).click();
+              await page.getByRole('button', { name: 'Add to total', exact: true }).click();
               await checkNotice();
               await page.locator('#total-add-row').click();
               assert.equal(await page.locator('#total-uk-units').textContent(), '5.1');

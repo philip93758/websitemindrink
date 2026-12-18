@@ -6,16 +6,17 @@ import { createAnalyticsController, sanitizePosthogEvent } from '../scripts/anal
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const locales = ['en', 'de', 'fr', 'es', 'pt', 'id', 'it', 'ja'];
 
-for (const locale of locales) {
-  const prefix = locale === 'en' ? '/' : `/${locale}/`;
+for (const locale of [...locales, 'en-gb']) {
+  const prefix = locale.startsWith('en') ? '/' : `/${locale}/`;
   test(`${locale}: guides stay beside the matching results and link to local articles`, () => {
-    const html = read(prefix.slice(1) + 'alcohol-unit-calculator/index.html');
+    const calculator = locale === 'en-gb' ? 'en-gb/' : prefix.slice(1);
+    const html = read(calculator + 'alcohol-unit-calculator/index.html');
     const unit = html.indexOf('data-calculator-guide="drink_units"');
     const weekly = html.indexOf('data-calculator-guide="weekly_patterns"');
-    assert.ok(unit > html.indexOf('class="calculator-results selected-results"'));
-    assert.ok(unit < html.indexOf('class="total-actions"'));
-    assert.ok(weekly > html.indexOf('id="total-totals"'));
-    assert.ok(weekly < html.indexOf('</section>', html.indexOf('id="calculator"')));
+    const order = ['id="selected-calories"', 'id="total-add-row"', 'id="total-totals"', 'id="edit-drink"',
+      'id="total-rows"', 'id="total-grams"', 'id="total-equivalent-container"'].map(marker => html.indexOf(marker));
+    order.push(weekly, html.indexOf('id="equivalent-container"'), unit, html.indexOf('</section>', html.indexOf('id="calculator"')));
+    assert.ok(order.every((pos, i) => pos > (i ? order[i - 1] : 0)), 'Saved and single-drink guides must follow their results');
     for (const [guide, slug] of [['drink_units', 'what-counts-as-a-drink-alcohol-units'], ['weekly_patterns', 'why-weekly-drinking-patterns-matter']]) {
       assert.equal(html.split(`data-calculator-guide="${guide}"`).length - 1, 1);
       assert.ok(html.includes(`href="${prefix}blog/${slug}.html" data-calculator-guide="${guide}"`));

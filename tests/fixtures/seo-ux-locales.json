@@ -645,7 +645,7 @@
       "abv": "Alcohol strength (ABV %)",
       "unit": "10 g units",
       "empty": "No drinks added yet.",
-      "add": "Add this drink to total",
+      "add": "Add to total",
       "intro": "Enter volume and alcohol strength to calculate grams of alcohol, 10 g units, UK units and US standard drinks. This is not a blood alcohol calculator.",
       "bridge": "The calculator shows the alcohol in a drink. Mindrink helps you record drinks and see patterns over time.",
       "definition": "<li><strong>10 g units:</strong> each unit represents 10 g of pure alcohol. This is a comparison reference, not a universal definition of a standard drink.</li>"
@@ -654,7 +654,7 @@
       "abv": "Alkoholgehalt (Vol.-%)",
       "unit": "10-g-Einheiten",
       "empty": "Noch keine Getränke hinzugefügt.",
-      "add": "Dieses Getränk zur Summe hinzufügen",
+      "add": "Zur Summe hinzufügen",
       "intro": "Gib Volumen und Alkoholgehalt ein, um Gramm Alkohol, 10-g-Einheiten, UK-Einheiten und US-Standarddrinks zu berechnen. Dies ist kein Promillerechner.",
       "bridge": "Der Rechner zeigt den Alkohol in einem Getränk. Mit Mindrink kannst du Getränke festhalten und Trinkmuster im Laufe der Zeit erkennen.",
       "definition": "<li><strong>10-g-Einheiten:</strong> eine Einheit entspricht 10 g reinem Alkohol. Das ist eine Vergleichsgröße, keine weltweit einheitliche Definition eines Standardgetränks.</li>"
@@ -663,7 +663,7 @@
       "abv": "Degré d’alcool (% vol.)",
       "unit": "Unités de 10 g",
       "empty": "Aucune boisson ajoutée pour le moment.",
-      "add": "Ajouter cette boisson au total",
+      "add": "Ajouter au total",
       "intro": "Saisissez le volume et le degré d’alcool pour calculer les grammes d’alcool, les unités de 10 g, les unités UK et les verres standard US. Cet outil ne calcule pas l’alcoolémie.",
       "bridge": "Le calculateur indique la quantité d’alcool dans une boisson. Mindrink vous aide à enregistrer vos boissons et à observer vos habitudes au fil du temps.",
       "definition": "<li><strong>Unités de 10 g :</strong> chaque unité représente 10 g d’alcool pur. C’est une référence de comparaison, pas une définition universelle du verre standard.</li>"
@@ -672,7 +672,7 @@
       "abv": "Graduación alcohólica (% vol.)",
       "unit": "Unidades de 10 g",
       "empty": "Aún no has añadido bebidas.",
-      "add": "Añadir esta bebida al total",
+      "add": "Añadir al total",
       "intro": "Introduce el volumen y la graduación para calcular gramos de alcohol, unidades de 10 g, unidades UK y bebidas estándar de EE. UU. La UBE varía según el país; no calculamos la alcoholemia.",
       "bridge": "La calculadora muestra el alcohol de una bebida. Mindrink te ayuda a registrar bebidas y observar tus hábitos a lo largo del tiempo.",
       "definition": "<li><strong>Unidades de 10 g:</strong> cada unidad representa 10 g de alcohol puro. Es una referencia para comparar, no una definición universal de UBE.</li>"
@@ -681,7 +681,7 @@
       "abv": "Teor alcoólico (% vol.)",
       "unit": "Unidades de 10 g",
       "empty": "Nenhuma bebida adicionada ainda.",
-      "add": "Adicionar esta bebida ao total",
+      "add": "Somar ao total",
       "intro": "Indique o volume e o teor alcoólico para calcular gramas de álcool, unidades de 10 g, unidades do Reino Unido e bebidas padrão dos EUA. Esta ferramenta não calcula a alcoolemia.",
       "bridge": "A calculadora mostra o álcool de uma bebida. O Mindrink ajuda a registrar bebidas e observar padrões ao longo do tempo.",
       "definition": "<li><strong>Unidades de 10 g:</strong> cada unidade representa 10 g de álcool puro. É uma referência de comparação, não uma definição universal de bebida padrão.</li>"
@@ -690,7 +690,7 @@
       "abv": "Gradazione alcolica (% vol.)",
       "unit": "Unità Mindrink (10 g)",
       "empty": "Nessuna bevanda aggiunta.",
-      "add": "Aggiungi questa bevanda al totale",
+      "add": "Aggiungi al totale",
       "intro": "Inserisci volume e gradazione per calcolare grammi di alcol puro, unità Mindrink da 10 g, UA italiane da 12 g e drink standard USA. Questo strumento non calcola il tasso alcolemico.",
       "bridge": "Il calcolatore mostra l’alcol contenuto in una bevanda. Mindrink ti aiuta a registrare le bevande e a osservare le tue abitudini nel tempo.",
       "definition": "<li><strong>Unità Mindrink (10 g):</strong> 1 unità corrisponde a 10 g di alcol puro, il riferimento usato nell’app. Anche l’<a href=\"https://www.who.int/docs/librariesprovider2/default-document-library/sbi-2-pager-%28a4%29_final.pdf?download=true&amp;sfvrsn=6c5dfc5b_4\">AUDIT dell’OMS</a> usa 10 g per bevanda standard.</li>"
@@ -699,7 +699,7 @@
       "abv": "Kadar alkohol (% ABV)",
       "unit": "Unit 10 g",
       "empty": "Belum ada minuman yang ditambahkan.",
-      "add": "Tambahkan minuman ini ke total",
+      "add": "Tambahkan ke total",
       "intro": "Masukkan volume dan kadar alkohol untuk menghitung gram alkohol, unit 10 g, unit Inggris, dan minuman standar AS. Alat ini tidak menghitung kadar alkohol dalam darah.",
       "bridge": "Kalkulator menunjukkan jumlah alkohol dalam satu minuman. Mindrink membantu Anda mencatat minuman dan melihat pola dari waktu ke waktu.",
       "definition": "<li><strong>Unit 10 g:</strong> setiap unit mewakili 10 g alkohol murni. Ini adalah acuan perbandingan, bukan definisi universal minuman standar.</li>"
@@ -708,7 +708,7 @@
       "abv": "アルコール度数（%）",
       "unit": "ドリンク（10 g）",
       "empty": "まだ飲み物が追加されていません。",
-      "add": "この飲み物を合計に追加",
+      "add": "合計に追加",
       "intro": "お酒の容量・アルコール度数・数量を入力すると、純アルコール量（g）とドリンク（10 g）、英国単位、米国標準ドリンクへの換算結果を確認できます。血中アルコール濃度を計算するものではありません。",
       "bridge": "この計算機では、お酒に含まれる純アルコール量を確認できます。Mindrinkでは飲み物を記録し、日々の飲酒パターンを振り返ることができます。",
       "definition": "<li><strong>ドリンク（10 g）:</strong> 1ドリンクは純アルコール10 g。この計算機では、<a href=\"https://kennet.mhlw.go.jp/information/information/alcohol/a-02-001.html\">厚生労働省 e-ヘルスネット「飲酒量の単位」</a>で使われる10 g基準を表示します。</li>"

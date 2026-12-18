@@ -123,8 +123,8 @@ async function main() {
                         product: box(document.getElementById('how-it-works')),
                         supportsSubgrid: CSS.supports('grid-template-rows', 'subgrid'),
                         productCopyGaps: [
-                            box(document.querySelector('.home-analysis-row .home-phone')).top - box(document.querySelector('.home-analysis-copy p')).bottom,
-                            box(document.querySelector('.home-logging-row .home-phone')).top - box(document.querySelector('.home-logging-copy p')).bottom,
+                            box(document.querySelector('.home-analysis-row .home-phone')).top - box(document.querySelector('.home-analysis-copy .home-context-link')).bottom,
+                            box(document.querySelector('.home-logging-row .home-phone')).top - box(document.querySelector('.home-logging-copy .home-context-link')).bottom,
                         ],
                         productBackground: getComputedStyle(document.getElementById('how-it-works')).backgroundColor,
                         productOverlay: getComputedStyle(document.getElementById('how-it-works'), '::before').content,

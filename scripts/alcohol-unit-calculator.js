@@ -52,7 +52,8 @@ const LOCALES = {
     remove: 'Remove',
     byDrinkType: 'By drink type:',
     breakdown: '{count} drinks, {standard} standard units, {uk} UK units, {calories} calories',
-    addToTotal: "Add this drink to total",
+    addToTotal: "Add to total",
+    savedPrefix: "So far",
     equivalents: {
       heading: 'Equivalent to',
       beerTitle: 'Pint of beer',
@@ -76,7 +77,8 @@ const LOCALES = {
     remove: 'Entfernen',
     byDrinkType: 'Nach Getränk:',
     breakdown: '{count} Getränke, {standard} Standardeinheiten, {uk} UK-Einheiten, {calories} Kalorien',
-    addToTotal: "Dieses Getränk zur Summe hinzufügen",
+    addToTotal: "Zur Summe hinzufügen",
+    savedPrefix: "Bisher",
     equivalents: {
       heading: 'Entspricht',
       beerTitle: 'Bierglas',
@@ -100,7 +102,8 @@ const LOCALES = {
     remove: 'Supprimer',
     byDrinkType: 'Par type de boisson :',
     breakdown: '{count} boissons, {standard} unités standard, {uk} unités UK, {calories} calories',
-    addToTotal: "Ajouter cette boisson au total",
+    addToTotal: "Ajouter au total",
+    savedPrefix: "Total",
     equivalents: {
       heading: 'Équivaut à',
       beerTitle: 'Pinte de bière',
@@ -124,7 +127,8 @@ const LOCALES = {
     remove: 'Eliminar',
     byDrinkType: 'Por tipo de bebida:',
     breakdown: '{count} bebidas, {standard} unidades estándar, {uk} unidades UK, {calories} calorías',
-    addToTotal: "Añadir esta bebida al total",
+    addToTotal: "Añadir al total",
+    savedPrefix: "Total",
     equivalents: {
       heading: 'Equivalente a',
       beerTitle: 'Pinta de cerveza',
@@ -148,7 +152,8 @@ const LOCALES = {
     remove: 'Remover',
     byDrinkType: 'Por tipo de bebida:',
     breakdown: '{count} bebidas, {standard} unidades padrão, {uk} unidades UK, {calories} calorias',
-    addToTotal: "Adicionar esta bebida ao total",
+    addToTotal: "Somar ao total",
+    savedPrefix: "Total",
     equivalents: {
       heading: 'Equivalente a',
       beerTitle: 'Copo de cerveja',
@@ -172,7 +177,8 @@ const LOCALES = {
     remove: 'Hapus',
     byDrinkType: 'Menurut jenis minuman:',
     breakdown: '{count} minuman, {standard} unit standar, {uk} unit UK, {calories} kalori',
-    addToTotal: "Tambahkan minuman ini ke total",
+    addToTotal: "Tambahkan ke total",
+    savedPrefix: "Total",
     equivalents: {
       heading: 'Setara dengan',
       beerTitle: 'Gelas bir',
@@ -197,7 +203,8 @@ const LOCALES = {
     remove: 'Rimuovi',
     byDrinkType: 'Per tipo di bevanda:',
     breakdown: '{count} bevande, {standard} unità Mindrink (10 g), {calories} calorie dell’alcol',
-    addToTotal: "Aggiungi questa bevanda al totale",
+    addToTotal: "Aggiungi al totale",
+    savedPrefix: "Totale",
     equivalents: {
       heading: 'Equivalente a',
       beerTitle: 'Pinta di birra',
@@ -221,7 +228,8 @@ const LOCALES = {
     remove: '削除',
     byDrinkType: '飲み物別:',
     breakdown: '数量{count}、{standard}ドリンク（10 g）、{uk} UK単位、アルコール由来のカロリー{calories}',
-    addToTotal: "この飲み物を合計に追加",
+    addToTotal: "合計に追加",
+    savedPrefix: "合計",
     equivalents: {
       heading: '換算すると',
       beerTitle: 'ビール500 ml分',
@@ -387,7 +395,7 @@ function renderEquivalents(visible) {
   fillEquivalentCards(
     {
       container: 'equivalent-container',
-      label: 'equivalent-label',
+      label: 'equivalent-heading',
       beer: 'equivalent-beer',
       beerTitle: 'equivalent-beer-title',
       beerSubtitle: 'equivalent-beer-subtitle',
@@ -481,12 +489,12 @@ const TOTAL_EQUIVALENT_IDS = {
 
 function renderTotalTotals() {
   const hasRows = calculatorState.totalRows.length > 0;
-  const emptyState = document.getElementById('total-empty');
-  if (emptyState) {
-    emptyState.textContent = copy.totalEmpty;
-    emptyState.hidden = hasRows;
-  }
   const totals = calculateTotals(calculatorState.totalRows, referenceGrams);
+  const grams = formatNumber(totals.totalAlcoholGrams);
+  const summary = hasRows && totals.isValid ? `${copy.savedPrefix} ${grams} g` : '';
+  setText('saved-amount', summary);
+  setText('total-status', summary || copy.totalEmpty);
+  document.getElementById('equivalent-context').hidden = !hasRows;
 
   const totalsContainer = document.getElementById('total-totals');
   if (!totalsContainer) return;
@@ -502,7 +510,7 @@ function renderTotalTotals() {
     setText('total-italian', formatNumber(totals.totalReferenceUnits));
     setText('total-uk-units', formatNumber(totals.totalUkUnits));
     setText('total-us', formatNumber(totals.totalUsStandardDrinks));
-    setText('total-grams', formatNumber(totals.totalAlcoholGrams));
+    setText('total-grams', grams);
     setText('total-calories', formatCalories(totals.totalCalories));
   } else {
     ['total-global', 'total-italian', 'total-uk-units', 'total-us', 'total-grams', 'total-calories']
@@ -520,8 +528,7 @@ function renderTotalTotals() {
   totalsContainer.hidden = !totals.isValid;
 }
 
-function renderCalculator() {
-  renderDraftResults(true);
+function renderSavedDrinks() {
   renderTotalRows();
   renderTotalTotals();
 }
@@ -555,7 +562,7 @@ function addDraftToTotal() {
     id: generateRowId(),
     ...calculatorState.draftDrink,
   });
-  renderCalculator();
+  renderSavedDrinks();
   trackCompletedDraft();
   trackCalculatorTotalAdded();
 }
@@ -622,18 +629,31 @@ function setupListEvents() {
   const container = document.getElementById('total-rows');
 
   if (addRowBtn) {
-    addRowBtn.textContent = copy.addToTotal;
     addRowBtn.setAttribute('aria-label', copy.addToTotal);
     addRowBtn.addEventListener('click', addDraftToTotal);
   }
+
+  document.getElementById('edit-drink').addEventListener('click', () => {
+    const picker = document.getElementById('selected-drink-type');
+    picker.focus({ preventScroll: true });
+    picker.scrollIntoView({ block: 'center', behavior: 'instant' });
+  });
 
   if (container) {
     container.addEventListener('click', (event) => {
       const removeButton = event.target.closest('.total-remove');
       if (!removeButton) return;
 
-      calculatorState.totalRows = calculatorState.totalRows.filter((row) => row.id !== removeButton.dataset.rowId);
-      renderCalculator();
+      const index = calculatorState.totalRows.findIndex(row => row.id === removeButton.dataset.rowId);
+      if (index < 0) return;
+      calculatorState.totalRows.splice(index, 1);
+      renderSavedDrinks();
+
+      const remaining = container.querySelectorAll('.total-remove');
+      const next = remaining[index] || remaining[index - 1]
+        || (addRowBtn.disabled ? document.getElementById('selected-drink-type') : addRowBtn);
+      next.focus({ preventScroll: true });
+      next.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     });
   }
 }
@@ -651,7 +671,8 @@ function initCalculator() {
   setupEditorEvents();
   setupListEvents();
   setupCTAEvent();
-  renderCalculator();
+  renderDraftResults(true);
+  renderSavedDrinks();
 }
 
 if (document.readyState === 'loading') {

@@ -7,8 +7,8 @@
     <meta name="keywords" content="UK alcohol unit calculator, UK units, pints, wine, spirits">
     <meta name="robots" content="index, follow">
     <title>UK Alcohol Unit Calculator | Mindrink</title>
-    <link rel="preload" href="/styles.css?v=calculator-20261217" as="style">
-    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261217b" as="script">
+    <link rel="preload" href="/styles.css?v=calculator-20261217c" as="style">
+    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261217c" as="script">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicons/favicon-256x256.png">
     <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicons/favicon-512x512.png">
     <link rel="apple-touch-icon" sizes="1024x1024" href="/assets/favicons/apple-touch-icon.png">
@@ -38,7 +38,7 @@
     <meta name="twitter:description" content="Calculate UK alcohol units from drink size and ABV. Compare pints, glasses of wine and spirits, and add drinks to see your total.">
     <meta name="twitter:image" content="https://mindrink.me/assets/app-mindrink-way-social.jpg">
     <meta name="twitter:image:alt" content="Mindrink Alcohol Unit Calculator">
-    <link rel="stylesheet" href="/styles.css?v=calculator-20261217">
+    <link rel="stylesheet" href="/styles.css?v=calculator-20261217c">
     <script defer>
         if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
             location.replace('https:' + window.location.href.substring(window.location.protocol.length));
@@ -143,38 +143,15 @@
                                 <span class="result-label">Calories from alcohol</span>
                                 <span class="result-value" id="selected-calories"></span>
                             </div>
-                            <div id="equivalent-container" class="equivalent-container" hidden>
-                                <p class="equivalent-label" id="equivalent-label"></p>
-                                <div class="equivalent-cards">
-                                    <div class="equivalent-card equivalent-card--beer" id="equivalent-beer-card">
-                                        <span class="equivalent-card-icon" aria-hidden="true"></span>
-                                        <span class="equivalent-card-copy">
-                                            <span class="equivalent-card-value" id="equivalent-beer"></span>
-                                            <span class="equivalent-card-title" id="equivalent-beer-title"></span>
-                                            <span class="equivalent-card-subtitle" id="equivalent-beer-subtitle"></span>
-                                        </span>
-                                    </div>
-                                    <div class="equivalent-card equivalent-card--wine" id="equivalent-wine-card">
-                                        <span class="equivalent-card-icon" aria-hidden="true"></span>
-                                        <span class="equivalent-card-copy">
-                                            <span class="equivalent-card-value" id="equivalent-wine"></span>
-                                            <span class="equivalent-card-title" id="equivalent-wine-title"></span>
-                                            <span class="equivalent-card-subtitle" id="equivalent-wine-subtitle"></span>
-                                        </span>
-                                    </div>
-                                </div>
+                            <div class="total-actions">
+                                <button type="button" id="total-add-row" class="total-btn total-btn-add" aria-describedby="total-status">Add to total<span id="saved-amount" aria-hidden="true"></span></button>
+                                <p id="total-status" class="calculator-status" role="status" aria-atomic="true">No drinks added yet.</p>
                             </div>
-
-                            <p class="calculator-guide">What do these numbers mean? <a href="/blog/what-counts-as-a-drink-alcohol-units.html" data-calculator-guide="drink_units">Compare serving sizes and alcohol units</a>.</p>
                         </div>
                     </div>
 
-                    <div class="total-actions">
-                        <button type="button" id="total-add-row" class="total-btn total-btn-add">Add this drink to total</button>
-                        <p id="total-empty" class="calculator-status" role="status">No drinks added yet.</p>
-                    </div>
-
                     <div id="total-totals" class="total-totals" hidden>
+                        <p class="next-drink">For a different drink, <button type="button" id="edit-drink">change the details above</button>.</p>
                         <div class="calculator-results total-results">
                             <h3 class="results-panel-title" id="totals-heading">Your total</h3>
                             <div id="total-rows" class="total-rows"></div>
@@ -221,6 +198,32 @@
                             </div>
                         </div>
                         <p class="calculator-guide">How drinks are spread across the week matters too. <a href="/blog/why-weekly-drinking-patterns-matter.html" data-calculator-guide="weekly_patterns">Understand weekly drinking patterns</a>.</p>
+                    </div>
+
+                    <div class="drink-context">
+                        <div id="equivalent-container" class="equivalent-container" hidden>
+                            <p class="equivalent-label" id="equivalent-label"><span id="equivalent-context" hidden>This drink · </span><span id="equivalent-heading"></span></p>
+                            <div class="equivalent-cards">
+                                <div class="equivalent-card equivalent-card--beer" id="equivalent-beer-card">
+                                    <span class="equivalent-card-icon" aria-hidden="true"></span>
+                                    <span class="equivalent-card-copy">
+                                        <span class="equivalent-card-value" id="equivalent-beer"></span>
+                                        <span class="equivalent-card-title" id="equivalent-beer-title"></span>
+                                        <span class="equivalent-card-subtitle" id="equivalent-beer-subtitle"></span>
+                                    </span>
+                                </div>
+                                <div class="equivalent-card equivalent-card--wine" id="equivalent-wine-card">
+                                    <span class="equivalent-card-icon" aria-hidden="true"></span>
+                                    <span class="equivalent-card-copy">
+                                        <span class="equivalent-card-value" id="equivalent-wine"></span>
+                                        <span class="equivalent-card-title" id="equivalent-wine-title"></span>
+                                        <span class="equivalent-card-subtitle" id="equivalent-wine-subtitle"></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="calculator-guide">What do these numbers mean? <a href="/blog/what-counts-as-a-drink-alcohol-units.html" data-calculator-guide="drink_units">Compare serving sizes and alcohol units</a>.</p>
                     </div>
                 </section>
 
@@ -416,7 +419,7 @@
     </footer>
 
     <!-- Calculator Script (ES Module) -->
-    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261217b"></script>
+    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261217c"></script>
 
     <script defer>document.getElementById('current-year').textContent=new Date().getFullYear();</script><script>(function(){const t=document.querySelector('.menu-toggle'),n=document.querySelector('.nav');if(t&&n){function o(){const e=n.classList.toggle('active');t.classList.toggle('active');t.setAttribute('aria-expanded',e?'true':'false')}t.addEventListener('click',o);t.addEventListener('touchstart',function(e){e.preventDefault();o()},{passive:false});n.querySelectorAll('.nav-link').forEach(e=>e.addEventListener('click',function(){n.classList.remove('active');t.classList.remove('active');t.setAttribute('aria-expanded','false')}));document.addEventListener('click',function(e){if(n.classList.contains('active')&&!e.target.closest('.header-container')){n.classList.remove('active');t.classList.remove('active');t.setAttribute('aria-expanded','false')}})}})();</script>
 

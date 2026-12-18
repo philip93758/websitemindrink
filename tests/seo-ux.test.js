@@ -29,8 +29,8 @@ for (const [locale, families] of Object.entries(fixture.baseline)) {
     const copy = fixture.calculator[locale];
     assert.ok(html.includes(`<label for="selected-abv">${copy.abv}</label>`));
     assert.equal(html.split(`<span class="result-label">${copy.unit}</span>`).length - 1, 2);
-    assert.ok(html.includes(`>${copy.add}</button>`));
-    assert.ok(html.includes(`role="status">${copy.empty}</p>`));
+    assert.ok(html.includes(`aria-describedby="total-status">${copy.add}<span id="saved-amount" aria-hidden="true"></span></button>`));
+    assert.ok(html.includes(`id="total-status" class="calculator-status" role="status" aria-atomic="true">${copy.empty}</p>`));
     assert.ok(html.includes(`<p class="hero-intro">${copy.intro}</p>`));
     assert.ok(html.includes(copy.definition));
     const cta = html.match(/<section class="answer-cta">[\s\S]*?<\/section>/)[0];
