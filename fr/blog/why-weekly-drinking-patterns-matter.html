@@ -100,6 +100,8 @@
       }]
     }
     </script>
+    <link rel="stylesheet" href="/assets/blog/guide-navigation.css?v=20261218">
+    <script defer src="/scripts/guide-navigation.js?v=20261218"></script>
 </head>
 <body class="article-page">
     <header class="header">
@@ -132,29 +134,40 @@
         </div>
     </header>
     <main>
-    <section class="philosophy" style="padding: 40px 20px 20px;">
+    <section class="philosophy guide-head">
         <div class="container narrow">
             <nav class="breadcrumbs">
                 <a href="/fr/discover/" class="footer-link">Découvrir</a>
-                <span> › </span>
+                <span aria-hidden="true">›</span>
                 <a href="/fr/blog/" class="footer-link">Blog</a>
-                <span> › </span>
-                <span style="color: var(--text-light);">Pourquoi observer sa consommation sur une semaine</span>
+                <details class="guide-menu">
+                    <summary>Guide 6 / 9</summary>
+                    <ol>
+                        <li><a href="/fr/blog/how-much-alcohol-is-too-much-weekly-consumption.html">Combien, c’est trop ?</a></li>
+                        <li><a href="/fr/blog/how-alcohol-guidelines-are-created.html">Pourquoi ce n’est pas pareil partout ?</a></li>
+                        <li><a href="/fr/blog/what-counts-as-a-drink-alcohol-units.html">Qu’est-ce qu’un verre, au juste ?</a></li>
+                        <li><a href="/fr/blog/am-i-drinking-too-much-without-judgment.html">Est-ce que je bois trop ?</a></li>
+                        <li><a href="/fr/blog/should-i-worry-about-my-drinking-if-i-feel-fine.html">Je me sens bien, je dois m’inquiéter ?</a></li>
+                        <li><a href="/fr/blog/why-weekly-drinking-patterns-matter.html" aria-current="page">Pourquoi regarder la semaine ?</a></li>
+                        <li><a href="/fr/blog/occasional-vs-regular-drinking.html">De temps en temps, ou souvent ?</a></li>
+                        <li><a href="/fr/blog/how-to-track-alcohol-consumption-without-rules.html">Comment noter sans se fixer des règles ?</a></li>
+                        <li><a href="/fr/blog/best-alcohol-tracking-apps.html">Comparer les applis pour suivre sa consommation d’alcool</a></li>
+                    </ol>
+                </details>
             </nav>
         </div>
     </section>
-    <section class="philosophy">
+    <section class="philosophy guide-hero">
         <div class="container narrow">
             <h1 class="page-title">Pourquoi observer sa consommation sur une semaine change tout ?</h1>
-            <p style="font-size: 18px; color: var(--text-light); line-height: 1.7; text-align: center; margin-top: 16px;">
-                Vos tendances hebdomadaires révèlent bien plus qu'une soirée isolée. Cet article explique pourquoi la vue sur une semaine est la façon la plus honnête de comprendre vos habitudes.
-            </p>
+            <p>Sur une semaine, on voit comment les verres se répartissent entre les jours. Une soirée marquante ne raconte qu’une partie de l’histoire.</p>
+            <a class="guide-jump" href="#example-week">Voir un exemple de semaine</a>
         </div>
     </section>
     <section class="how-it-works">
         <div class="container narrow">
             <div class="feature">
-                <h2 class="feature-title">Pourquoi observer sa consommation sur une semaine change tout</h2>
+                <h2 class="feature-title">Pourquoi une soirée marque les esprits</h2>
                 <p class="feature-text">
                     Ce n’est pas une semaine « normale » qui pousse à s’interroger.
                 </p>
@@ -231,9 +244,10 @@
                     Aucune de ces vues n’est suffisante à elle seule. Mais observer une semaine entière permet de relativiser les excès ponctuels et de mieux comprendre ses habitudes.
                 </p>
                 <section class="diary-example" aria-labelledby="example-week">
-                    <h3 class="feature-title" id="example-week">Un exemple de semaine dans Mindrink</h3>
+                    <h3 class="feature-title" id="example-week" tabindex="-1">Un exemple de semaine dans Mindrink</h3>
                     <p class="feature-text">Ce journal fictif couvre la période du lundi 23 au dimanche 29 novembre 2026. Dans Mindrink, une unité d’alcool correspond à 10 grammes d’alcool pur.</p>
                     <figure>
+                        <figcaption>Sur les 6 unités enregistrées, 4 l’ont été vendredi. Trois jours sont marqués sans alcool. Pour les deux jours sans saisie, on ignore si la personne a bu.</figcaption>
                         <div class="diary-example-layout">
                             <img src="/assets/blog/mindrink-example-week.png" width="824" height="1426" loading="lazy" decoding="async" alt="Graphique Mindrink du 23 au 29 novembre 2026. Les barres bleues indiquent 2 unités le mardi et 4 le vendredi. Les repères verts signalent des jours sans alcool le lundi, le jeudi et le dimanche. Le mercredi et le samedi sont vides.">
                             <div>
@@ -249,7 +263,6 @@
                                 </dl>
                             </div>
                         </div>
-                        <figcaption>Le vendredi représente 4 des 6 unités enregistrées cette semaine. Trois jours ont été marqués comme étant sans alcool. Le mercredi et le samedi ne comportent aucune saisie : le journal ne permet donc pas de savoir si cette personne a bu de l’alcool l’un ou l’autre de ces jours.</figcaption>
                     </figure>
                 </section>
             </div>

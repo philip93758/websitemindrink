@@ -77,6 +77,8 @@
             location.replace('https:' + window.location.href.substring(window.location.protocol.length));
         }
     </script>
+    <link rel="stylesheet" href="/assets/blog/guide-navigation.css?v=20261218">
+    <script defer src="/scripts/guide-navigation.js?v=20261218"></script>
 </head>
 <body class="article-page">
     <header class="header">
@@ -110,85 +112,107 @@
     </header>
 
     <main>
-    <section class="philosophy" style="padding: 40px 20px 20px;">
+    <section class="philosophy guide-head">
         <div class="container narrow">
             <nav class="breadcrumbs">
                 <a href="/it/discover/" class="footer-link">Scopri</a>
-                <span> › </span>
+                <span aria-hidden="true">›</span>
                 <a href="/it/blog/" class="footer-link">Blog</a>
-                <span> › </span>
-                <span style="color: var(--text-light);">Cosa conta come un drink?</span>
+                <details class="guide-menu">
+                    <summary>Guida 3 / 9</summary>
+                    <ol>
+                        <li><a href="/it/blog/how-much-alcohol-is-too-much-weekly-consumption.html">Quanto è troppo?</a></li>
+                        <li><a href="/it/blog/how-alcohol-guidelines-are-created.html">Perché non è uguale ovunque?</a></li>
+                        <li><a href="/it/blog/what-counts-as-a-drink-alcohol-units.html" aria-current="page">Cos’è un bicchiere, in fondo?</a></li>
+                        <li><a href="/it/blog/am-i-drinking-too-much-without-judgment.html">Bevo troppo?</a></li>
+                        <li><a href="/it/blog/should-i-worry-about-my-drinking-if-i-feel-fine.html">Sto bene, devo preoccuparmi?</a></li>
+                        <li><a href="/it/blog/why-weekly-drinking-patterns-matter.html">Perché guardare la settimana?</a></li>
+                        <li><a href="/it/blog/occasional-vs-regular-drinking.html">Ogni tanto, o spesso?</a></li>
+                        <li><a href="/it/blog/how-to-track-alcohol-consumption-without-rules.html">Come annotare senza darsi delle regole?</a></li>
+                        <li><a href="/it/blog/best-alcohol-tracking-apps.html">Confronta le app per registrare il consumo di alcol</a></li>
+                    </ol>
+                </details>
             </nav>
         </div>
     </section>
 
-    <section class="philosophy">
+    <section class="philosophy guide-hero">
         <div class="container narrow">
             <h1 class="page-title">Cosa conta come un drink? Capire le unità alcoliche e le bevande standard</h1>
-            <p style="font-size: 18px; color: var(--text-light); line-height: 1.7; text-align: center; margin-top: 16px;">
-                Volume e gradazione cambiano la quantità di alcol di una bevanda. Segui gli esempi per confrontare grammi, UA italiane da 12 g e unità Mindrink da 10 g; per una consultazione rapida, usa la <a href="/it/alcohol-units.html">tabella delle bevande comuni</a>.
-            </p>
+            <p>La quantità di alcol dipende dal volume e dalla gradazione. Qui usiamo l’unità alcolica italiana (UA) da 12 g di alcol puro. Mindrink usa anche un riferimento da 10 g.</p>
         </div>
     </section>
 
     <section class="how-it-works">
         <div class="container narrow">
-            <div class="feature">
-                <h2 class="feature-title">Cos'è un'unità alcolica?</h2>
-                <p class="feature-text">In Italia, 1 unità alcolica (UA) corrisponde a 12 g di alcol puro, secondo l’<a href="https://www.epicentro.iss.it/passi/indicatori/alcol">Istituto Superiore di Sanità (ISS), sorveglianza PASSI</a>. L’app Mindrink usa invece un riferimento da 10 g per confrontare le bevande e applicare le proprie soglie.</p>
-                <p style="font-size: 20px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small); text-align: center;">
-                    1 UA italiana = 12 grammi di alcol puro
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">Questa misura permette di confrontare birra, vino e superalcolici. Per più bevande uguali, moltiplica i grammi di alcol per la quantità prima di dividerli per 12.</p>
-                <p class="feature-text" style="margin-top: 16px;">Per calcolare le UA italiane da 12 g, inserisci la gradazione come numero (per esempio, 5 per il 5%):</p>
-                <p style="font-size: 18px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small);">
-                    UA italiane = (Volume in ml × (gradazione alcolica (%) ÷ 100) × 0,789) ÷ 12
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    <strong>Perché 0,789?</strong><br>
-                    Perché l'etanolo pesa 0,789 g/ml, quindi questo converte il volume liquido in grammi di alcol.
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    <strong>Il calcolatore fa la conversione in UA italiane automaticamente.</strong><br>
-                    Per una bevanda specifica, usa il <a href="/it/alcohol-unit-calculator/">calcolatore di unità alcoliche</a> inserendo volume e gradazione alcolica.<br>
-                    Ma ecco degli esempi chiari per capire come si confrontano le bevande.
+            <div class="feature guide-examples">
+                <h2 class="feature-title">Quattro esempi di bevande</h2>
+                <dl class="guide-servings">
+                    <div><dt>Birra <small>568 mL · 5%</small></dt><dd>≈ 1,9 UA</dd></div>
+                    <div><dt>Vino <small>175 mL · 12%</small></dt><dd>≈ 1,4 UA</dd></div>
+                    <div><dt>Superalcolici <small>25 mL · 40%</small></dt><dd>≈ 0,7 UA</dd></div>
+                    <div><dt>Cocktail <small>150 mL · 15%</small></dt><dd>≈ 1,5 UA</dd></div>
+                </dl>
+                <p class="guide-links">
+                    <a href="/it/alcohol-unit-calculator/">Calcola la tua bevanda</a>
+                    <a href="/it/alcohol-units.html">Altre porzioni</a>
                 </p>
             </div>
+            <details class="guide-method">
+                <summary>Come si calcolano le unità</summary>
+                <div class="feature">
+                    <h2 class="feature-title">Cos'è un'unità alcolica?</h2>
+                    <p class="feature-text">In Italia, 1 unità alcolica (UA) corrisponde a 12 g di alcol puro, secondo l’<a href="https://www.epicentro.iss.it/passi/indicatori/alcol">Istituto Superiore di Sanità (ISS), sorveglianza PASSI</a>. L’app Mindrink usa invece un riferimento da 10 g per confrontare le bevande e applicare le proprie soglie.</p>
+                    <p style="font-size: 20px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small); text-align: center;">
+                        1 UA italiana = 12 grammi di alcol puro
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px;">Questa misura permette di confrontare birra, vino e superalcolici. Per più bevande uguali, moltiplica i grammi di alcol per la quantità prima di dividerli per 12.</p>
+                    <p class="feature-text" style="margin-top: 16px;">Per calcolare le UA italiane da 12 g, inserisci la gradazione come numero (per esempio, 5 per il 5%):</p>
+                    <p style="font-size: 18px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small);">
+                        UA italiane = (Volume in ml × (gradazione alcolica (%) ÷ 100) × 0,789) ÷ 12
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px;">
+                        <strong>Perché 0,789?</strong><br>
+                        Perché l'etanolo pesa 0,789 g/ml, quindi questo converte il volume liquido in grammi di alcol.
+                    </p>
 
-            <div class="feature" style="margin-top: 32px;">
-                <h2 class="feature-title">🍺 Esempi (usando 1 UA italiana = 12 g di etanolo)</h2>
-                
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">Birra</h3>
-                <p class="feature-text">
-                    Una pinta britannica (568 ml) al 5% vol.<br>
-                    = 568 × 0,05 × 0,789 ÷ 12<br>
-                    ≈ <strong>1,9 UA italiane</strong>
-                </p>
+                </div>
 
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍷 Vino</h3>
-                <p class="feature-text">
-                    Un bicchiere di vino (175 ml) al 12% vol.<br>
-                    = 175 × 0,12 × 0,789 ÷ 12<br>
-                    ≈ <strong>1,4 UA italiane</strong>
-                </p>
+                <div class="feature" style="margin-top: 32px;">
+                    <h2 class="feature-title">🍺 Esempi (usando 1 UA italiana = 12 g di etanolo)</h2>
 
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🥃 Superalcolici</h3>
-                <p class="feature-text">
-                    Una dose di superalcolico (25 ml) al 40% vol.<br>
-                    = 25 × 0,40 × 0,789 ÷ 12<br>
-                    ≈ <strong>0,7 UA italiane</strong>
-                </p>
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">Birra</h3>
+                    <p class="feature-text">
+                        Una pinta britannica (568 ml) al 5% vol.<br>
+                        = 568 × 0,05 × 0,789 ÷ 12<br>
+                        ≈ <strong>1,9 UA italiane</strong>
+                    </p>
 
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍸 Cocktail</h3>
-                <p class="feature-text">
-                    Un margarita (150 ml) al 15% vol. (la gradazione varia molto)<br>
-                    = 150 × 0,15 × 0,789 ÷ 12<br>
-                    ≈ <strong>1,5 UA italiane</strong>
-                </p>
-                <p class="feature-text" style="margin-top: 16px; font-style: italic;">
-                    I cocktail reali spesso contengono 2–3 shot di superalcolici, il che significa che le UA italiane effettive possono essere molto più alte di quanto suggerisca il menu.
-                </p>
-            </div>
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍷 Vino</h3>
+                    <p class="feature-text">
+                        Un bicchiere di vino (175 ml) al 12% vol.<br>
+                        = 175 × 0,12 × 0,789 ÷ 12<br>
+                        ≈ <strong>1,4 UA italiane</strong>
+                    </p>
+
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🥃 Superalcolici</h3>
+                    <p class="feature-text">
+                        Una dose di superalcolico (25 ml) al 40% vol.<br>
+                        = 25 × 0,40 × 0,789 ÷ 12<br>
+                        ≈ <strong>0,7 UA italiane</strong>
+                    </p>
+
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍸 Cocktail</h3>
+                    <p class="feature-text">
+                        Un margarita (150 ml) al 15% vol. (la gradazione varia molto)<br>
+                        = 150 × 0,15 × 0,789 ÷ 12<br>
+                        ≈ <strong>1,5 UA italiane</strong>
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px; font-style: italic;">
+                        I cocktail reali spesso contengono 2–3 shot di superalcolici, il che significa che le UA italiane effettive possono essere molto più alte di quanto suggerisca il menu.
+                    </p>
+                </div>
+            </details>
 
             <div class="feature" style="margin-top: 32px;">
                 <h2 class="feature-title">🎯 Perché Mindrink usa le unità invece dei "drink"</h2>

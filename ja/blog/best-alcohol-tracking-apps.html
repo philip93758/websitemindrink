@@ -73,6 +73,8 @@
       }]
     }
     </script>
+    <link rel="stylesheet" href="/assets/blog/guide-navigation.css?v=20261218">
+    <script defer src="/scripts/guide-navigation.js?v=20261218"></script>
 </head>
 <body class="article-page best-apps-page">
     <header class="header">
@@ -105,23 +107,34 @@
         </div>
     </header>
     <main>
-    <section class="philosophy" style="padding: 40px 20px 20px;">
+    <section class="philosophy guide-head">
         <div class="container narrow">
             <nav class="breadcrumbs">
                 <a href="/ja/discover/" class="footer-link">ガイド</a>
-                <span> › </span>
+                <span aria-hidden="true">›</span>
                 <a href="/ja/blog/" class="footer-link">ブログ</a>
-                <span> › </span>
-                <span style="color: var(--text-light);">おすすめのアルコール記録アプリ</span>
+                <details class="guide-menu">
+                    <summary>ガイド 9 / 9</summary>
+                    <ol>
+                        <li><a href="/ja/blog/how-much-alcohol-is-too-much-weekly-consumption.html">どのくらいが飲みすぎ？</a></li>
+                        <li><a href="/ja/blog/how-alcohol-guidelines-are-created.html">なぜ国によって目安が違う？</a></li>
+                        <li><a href="/ja/blog/what-counts-as-a-drink-alcohol-units.html">1杯って、どれくらい？</a></li>
+                        <li><a href="/ja/blog/am-i-drinking-too-much-without-judgment.html">飲みすぎている？</a></li>
+                        <li><a href="/ja/blog/should-i-worry-about-my-drinking-if-i-feel-fine.html">体調はいい。それでも気になる？</a></li>
+                        <li><a href="/ja/blog/why-weekly-drinking-patterns-matter.html">なぜ週で見る？</a></li>
+                        <li><a href="/ja/blog/occasional-vs-regular-drinking.html">たまに飲むのと、よく飲むのと</a></li>
+                        <li><a href="/ja/blog/how-to-track-alcohol-consumption-without-rules.html">ルールなしで、どう残す？</a></li>
+                        <li><a href="/ja/blog/best-alcohol-tracking-apps.html" aria-current="page">飲酒記録アプリを比較する</a></li>
+                    </ol>
+                </details>
             </nav>
         </div>
     </section>
-    <section class="philosophy">
+    <section class="philosophy guide-hero">
         <div class="container narrow">
             <h1 class="page-title">おすすめのアルコール記録アプリ：選び方とシンプルさの重要性</h1>
-            <p style="font-size: 18px; color: var(--text-light); line-height: 1.7; text-align: center; margin-top: 16px;">
-                おすすめのアルコール記録アプリをお探しですか？このガイドでは、主なアプローチ — それぞれのトレードオフと、どのような場合に適しているかを比較します。
-            </p>
+            <p>おすすめのアルコール記録アプリをお探しですか？このガイドでは、主なアプローチ — それぞれのトレードオフと、どのような場合に適しているかを比較します。</p>
+            <a class="guide-jump" href="#app-options">4つのアプリを比較する</a>
         </div>
     </section>
     <section class="how-it-works">
@@ -133,7 +146,7 @@
                 <p class="feature-text" style="margin-top: 16px;">アプリをランキングする代わりに、アプローチ、それぞれのトレードオフ、そしてどのような場合に適しているかを比較する方がより有益です。</p>
             </div>
             <div class="feature">
-                <h2 class="feature-title">飲酒管理に役立つ4つのアプリをひと目で比較</h2>
+                <h2 class="feature-title" id="app-options" tabindex="-1">飲酒管理に役立つ4つのアプリをひと目で比較</h2>
                 <p class="feature-text">この記事は、紹介するアプリの一つであるMindrinkが公開しています。独立したランキングではありません。</p>
                 <dl class="tracker-comparison">
                     <div>

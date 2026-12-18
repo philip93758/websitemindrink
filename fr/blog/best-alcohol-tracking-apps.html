@@ -100,6 +100,8 @@
       }]
     }
     </script>
+    <link rel="stylesheet" href="/assets/blog/guide-navigation.css?v=20261218">
+    <script defer src="/scripts/guide-navigation.js?v=20261218"></script>
 </head>
 <body class="article-page best-apps-page">
     <header class="header">
@@ -132,23 +134,34 @@
         </div>
     </header>
     <main>
-    <section class="philosophy" style="padding: 40px 20px 20px;">
+    <section class="philosophy guide-head">
         <div class="container narrow">
             <nav class="breadcrumbs">
                 <a href="/fr/discover/" class="footer-link">Découvrir</a>
-                <span> › </span>
+                <span aria-hidden="true">›</span>
                 <a href="/fr/blog/" class="footer-link">Blog</a>
-                <span> › </span>
-                <span style="color: var(--text-light);">Quelle appli choisir ?</span>
+                <details class="guide-menu">
+                    <summary>Guide 9 / 9</summary>
+                    <ol>
+                        <li><a href="/fr/blog/how-much-alcohol-is-too-much-weekly-consumption.html">Combien, c’est trop ?</a></li>
+                        <li><a href="/fr/blog/how-alcohol-guidelines-are-created.html">Pourquoi ce n’est pas pareil partout ?</a></li>
+                        <li><a href="/fr/blog/what-counts-as-a-drink-alcohol-units.html">Qu’est-ce qu’un verre, au juste ?</a></li>
+                        <li><a href="/fr/blog/am-i-drinking-too-much-without-judgment.html">Est-ce que je bois trop ?</a></li>
+                        <li><a href="/fr/blog/should-i-worry-about-my-drinking-if-i-feel-fine.html">Je me sens bien, je dois m’inquiéter ?</a></li>
+                        <li><a href="/fr/blog/why-weekly-drinking-patterns-matter.html">Pourquoi regarder la semaine ?</a></li>
+                        <li><a href="/fr/blog/occasional-vs-regular-drinking.html">De temps en temps, ou souvent ?</a></li>
+                        <li><a href="/fr/blog/how-to-track-alcohol-consumption-without-rules.html">Comment noter sans se fixer des règles ?</a></li>
+                        <li><a href="/fr/blog/best-alcohol-tracking-apps.html" aria-current="page">Comparer les applis pour suivre sa consommation d’alcool</a></li>
+                    </ol>
+                </details>
             </nav>
         </div>
     </section>
-    <section class="philosophy">
+    <section class="philosophy guide-hero">
         <div class="container narrow">
             <h1 class="page-title">Quelle application choisir pour suivre sa consommation d’alcool ?</h1>
-            <p style="font-size: 18px; color: var(--text-light); line-height: 1.7; text-align: center; margin-top: 16px;">
-                Vous cherchez une application pour suivre votre consommation d’alcool ? Selon votre objectif, vous pouvez avoir besoin d’un suivi simple, d’un soutien pour réduire ou mieux contrôler votre consommation, d’un défi sans alcool ou d’un programme plus structuré.
-            </p>
+            <p>Vous cherchez une application pour suivre votre consommation d’alcool ? Selon votre objectif, vous pouvez avoir besoin d’un suivi simple, d’un soutien pour réduire ou mieux contrôler votre consommation, d’un défi sans alcool ou d’un programme plus structuré.</p>
+            <a class="guide-jump" href="#app-options">Comparer les quatre applications</a>
         </div>
     </section>
     <section class="how-it-works">
@@ -172,7 +185,7 @@
                 </p>
             </div>
             <div class="feature">
-                <h2 class="feature-title">Quatre applications de suivi de la consommation d’alcool en un coup d’œil</h2>
+                <h2 class="feature-title" id="app-options" tabindex="-1">Quatre applications de suivi de la consommation d’alcool en un coup d’œil</h2>
                 <p class="feature-text">Cet article est publié par Mindrink, l’une des applications présentées. Il ne s’agit pas d’un classement indépendant.</p>
                 <dl class="tracker-comparison">
                     <div>

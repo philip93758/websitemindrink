@@ -100,6 +100,8 @@
       }]
     }
     </script>
+    <link rel="stylesheet" href="/assets/blog/guide-navigation.css?v=20261218">
+    <script defer src="/scripts/guide-navigation.js?v=20261218"></script>
 </head>
 <body class="article-page best-apps-page">
     <header class="header">
@@ -132,23 +134,34 @@
         </div>
     </header>
     <main>
-    <section class="philosophy" style="padding: 40px 20px 20px;">
+    <section class="philosophy guide-head">
         <div class="container narrow">
             <nav class="breadcrumbs">
                 <a href="/discover/" class="footer-link">Discover</a>
-                <span> › </span>
+                <span aria-hidden="true">›</span>
                 <a href="/blog/" class="footer-link">Blog</a>
-                <span> › </span>
-                <span style="color: var(--text-light);">Best alcohol tracking apps</span>
+                <details class="guide-menu">
+                    <summary>Guide 9 / 9</summary>
+                    <ol>
+                        <li><a href="/blog/how-much-alcohol-is-too-much-weekly-consumption.html">How much is too much?</a></li>
+                        <li><a href="/blog/how-alcohol-guidelines-are-created.html">Why do guidelines differ?</a></li>
+                        <li><a href="/blog/what-counts-as-a-drink-alcohol-units.html">What counts as a drink?</a></li>
+                        <li><a href="/blog/am-i-drinking-too-much-without-judgment.html">Am I drinking too much?</a></li>
+                        <li><a href="/blog/should-i-worry-about-my-drinking-if-i-feel-fine.html">Should I worry if I feel fine?</a></li>
+                        <li><a href="/blog/why-weekly-drinking-patterns-matter.html">Why does the week matter?</a></li>
+                        <li><a href="/blog/occasional-vs-regular-drinking.html">Occasional or regular?</a></li>
+                        <li><a href="/blog/how-to-track-alcohol-consumption-without-rules.html">How do I track without a rulebook?</a></li>
+                        <li><a href="/blog/best-alcohol-tracking-apps.html" aria-current="page">Compare alcohol tracking apps</a></li>
+                    </ol>
+                </details>
             </nav>
         </div>
     </section>
-    <section class="philosophy">
+    <section class="philosophy guide-hero">
         <div class="container narrow">
             <h1 class="page-title">Best alcohol tracking apps: what to look for (and why simplicity matters)</h1>
-            <p style="font-size: 18px; color: var(--text-light); line-height: 1.7; text-align: center; margin-top: 16px;">
-                Looking for the best app to track your alcohol? This guide compares the main approaches — their trade-offs and what they're each best suited for.
-            </p>
+            <p>Looking for the best app to track your alcohol? This guide compares the main approaches — their trade-offs and what they're each best suited for.</p>
+            <a class="guide-jump" href="#app-options">Compare the four apps</a>
         </div>
     </section>
     <section class="how-it-works">
@@ -166,7 +179,7 @@
                 </p>
             </div>
             <div class="feature">
-                <h2 class="feature-title">Four alcohol tracking apps at a glance</h2>
+                <h2 class="feature-title" id="app-options" tabindex="-1">Four alcohol tracking apps at a glance</h2>
                 <p class="feature-text">This article is published by Mindrink, one of the apps discussed. It is not an independent ranking.</p>
                 <dl class="tracker-comparison">
                     <div>

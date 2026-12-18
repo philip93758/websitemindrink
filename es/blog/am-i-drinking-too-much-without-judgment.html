@@ -107,6 +107,8 @@
             location.replace('https:' + window.location.href.substring(window.location.protocol.length));
         }
     </script>
+    <link rel="stylesheet" href="/assets/blog/guide-navigation.css?v=20261218">
+    <script defer src="/scripts/guide-navigation.js?v=20261218"></script>
 </head>
 <body class="article-page">
     <!-- Sticky Header -->
@@ -146,32 +148,42 @@
 
     <main>
     <!-- Breadcrumb -->
-    <section class="philosophy" style="padding: 40px 20px 20px;">
+    <section class="philosophy guide-head">
         <div class="container narrow">
             <nav class="breadcrumbs">
                 <a href="/es/discover/" class="footer-link">Descubrir</a>
-                <span> › </span>
+                <span aria-hidden="true">›</span>
                 <a href="/es/blog/" class="footer-link">Blog</a>
-                <span> › </span>
-                <span style="color: var(--text-light);">¿Estoy bebiendo demasiado?</span>
+                <details class="guide-menu">
+                    <summary>Guía 4 / 9</summary>
+                    <ol>
+                        <li><a href="/es/blog/how-much-alcohol-is-too-much-weekly-consumption.html">¿Cuánto es demasiado?</a></li>
+                        <li><a href="/es/blog/how-alcohol-guidelines-are-created.html">¿Por qué no es igual en todos sitios?</a></li>
+                        <li><a href="/es/blog/what-counts-as-a-drink-alcohol-units.html">¿Qué es una copa, en realidad?</a></li>
+                        <li><a href="/es/blog/am-i-drinking-too-much-without-judgment.html" aria-current="page">¿Estoy bebiendo demasiado?</a></li>
+                        <li><a href="/es/blog/should-i-worry-about-my-drinking-if-i-feel-fine.html">Me encuentro bien, ¿tengo que preocuparme?</a></li>
+                        <li><a href="/es/blog/why-weekly-drinking-patterns-matter.html">¿Por qué mirar la semana?</a></li>
+                        <li><a href="/es/blog/occasional-vs-regular-drinking.html">¿De vez en cuando, o a menudo?</a></li>
+                        <li><a href="/es/blog/how-to-track-alcohol-consumption-without-rules.html">¿Cómo anotar sin ponerse normas?</a></li>
+                        <li><a href="/es/blog/best-alcohol-tracking-apps.html">Compara apps para registrar tu consumo de alcohol</a></li>
+                    </ol>
+                </details>
             </nav>
         </div>
     </section>
 
     <!-- Article Content -->
-    <section class="philosophy">
+    <section class="philosophy guide-hero">
         <div class="container narrow">
             <h1 class="page-title">¿Estoy bebiendo demasiado? Reflexionar sin juicio sobre tus hábitos</h1>
-            <p style="font-size: 18px; color: var(--text-light); line-height: 1.7; text-align: center; margin-top: 16px;">
-                ¿Crees que bebes demasiado? Este artículo te ayuda a reflexionar sobre tus hábitos con honestidad — sin juicio ni presión.
-            </p>
+            <p>¿Crees que bebes demasiado? Este artículo te ayuda a reflexionar sobre tus hábitos con honestidad — sin juicio ni presión.</p>
         </div>
     </section>
 
     <section class="how-it-works">
         <div class="container narrow">
             <div class="feature">
-                <h2 class="feature-title">¿Estoy bebiendo demasiado?</h2>
+                <h2 class="feature-title">¿Por qué surge la duda?</h2>
                 <p class="feature-text">
                     Es una pregunta que muchas personas se hacen en silencio — a menudo sin un desencadenante claro. Nada parece ir mal. La vida funciona, la salud parece estable y el alcohol no se percibe como problema. Y, aun así, la pregunta aparece.
                 </p>

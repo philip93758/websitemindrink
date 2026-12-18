@@ -73,6 +73,8 @@
       }]
     }
     </script>
+    <link rel="stylesheet" href="/assets/blog/guide-navigation.css?v=20261218">
+    <script defer src="/scripts/guide-navigation.js?v=20261218"></script>
 </head>
 <body class="article-page">
     <header class="header">
@@ -105,29 +107,40 @@
         </div>
     </header>
     <main>
-    <section class="philosophy" style="padding: 40px 20px 20px;">
+    <section class="philosophy guide-head">
         <div class="container narrow">
             <nav class="breadcrumbs">
                 <a href="/ja/discover/" class="footer-link">ガイド</a>
-                <span> › </span>
+                <span aria-hidden="true">›</span>
                 <a href="/ja/blog/" class="footer-link">ブログ</a>
-                <span> › </span>
-                <span style="color: var(--text-light);">週単位の飲酒パターンが大切な理由</span>
+                <details class="guide-menu">
+                    <summary>ガイド 6 / 9</summary>
+                    <ol>
+                        <li><a href="/ja/blog/how-much-alcohol-is-too-much-weekly-consumption.html">どのくらいが飲みすぎ？</a></li>
+                        <li><a href="/ja/blog/how-alcohol-guidelines-are-created.html">なぜ国によって目安が違う？</a></li>
+                        <li><a href="/ja/blog/what-counts-as-a-drink-alcohol-units.html">1杯って、どれくらい？</a></li>
+                        <li><a href="/ja/blog/am-i-drinking-too-much-without-judgment.html">飲みすぎている？</a></li>
+                        <li><a href="/ja/blog/should-i-worry-about-my-drinking-if-i-feel-fine.html">体調はいい。それでも気になる？</a></li>
+                        <li><a href="/ja/blog/why-weekly-drinking-patterns-matter.html" aria-current="page">なぜ週で見る？</a></li>
+                        <li><a href="/ja/blog/occasional-vs-regular-drinking.html">たまに飲むのと、よく飲むのと</a></li>
+                        <li><a href="/ja/blog/how-to-track-alcohol-consumption-without-rules.html">ルールなしで、どう残す？</a></li>
+                        <li><a href="/ja/blog/best-alcohol-tracking-apps.html">飲酒記録アプリを比較する</a></li>
+                    </ol>
+                </details>
             </nav>
         </div>
     </section>
-    <section class="philosophy">
+    <section class="philosophy guide-hero">
         <div class="container narrow">
             <h1 class="page-title">週単位の飲酒パターンが1日ごとの記録より大切な理由</h1>
-            <p style="font-size: 18px; color: var(--text-light); line-height: 1.7; text-align: center; margin-top: 16px;">
-                週単位の飲酒パターンは、1回1回の飲酒よりも多くのことを教えてくれます。この記事では、1週間全体を見ることで、より明確でありのままの全体像が得られる理由を説明します。
-            </p>
+            <p>1週間を並べてみると、どの日にどれだけ飲んだのかが分かります。印象に残った一晩だけでは見えない変化もあります。</p>
+            <a class="guide-jump" href="#example-week">1週間の記録例を見る</a>
         </div>
     </section>
     <section class="how-it-works">
         <div class="container narrow">
             <div class="feature">
-                <h2 class="feature-title">週単位の飲酒パターンが1日ごとの記録より大切な理由</h2>
+                <h2 class="feature-title">ある一晩が印象に残る理由</h2>
                 <p class="feature-text">いつもどおりの1週間を過ごしているだけでは、自分の飲酒量を疑問に思うことはあまりありません。</p>
                 <p class="feature-text" style="margin-top: 16px;">ある瞬間がきっかけで疑問を持ちます：</p>
                 <ul style="margin: 16px 0; padding-left: 24px;">
@@ -169,9 +182,10 @@
                 <p class="feature-text" style="margin-top: 16px;">日単位で見ると、飲酒は日常の一部として気にならなくなりがちです。週単位の視点では、感情的な負荷なしにパターンを解釈しやすくなります。</p>
                 <p class="feature-text" style="margin-top: 16px;">どちらの視点も単独では「正しい」わけではありません。しかし週単位の捉え方は、全体の傾向を把握しつつ、1日1日に一喜一憂することを減らしてくれる傾向があります。</p>
                 <section class="diary-example" aria-labelledby="example-week">
-                    <h3 class="feature-title" id="example-week">Mindrinkの1週間の記録例</h3>
+                    <h3 class="feature-title" id="example-week" tabindex="-1">Mindrinkの1週間の記録例</h3>
                     <p class="feature-text">この架空の日記は、2026年11月23日（月）から29日（日）までを記録したものです。Mindrinkでは、純アルコール10グラムを1アルコール単位として数えます。</p>
                     <figure>
+                        <figcaption>記録された6単位のうち4単位は金曜日です。「飲酒なし」と記録したのは3日間です。未記録の2日間は、飲んだかどうか分かりません。</figcaption>
                         <div class="diary-example-layout">
                             <img src="/assets/blog/mindrink-example-week.png" width="824" height="1426" loading="lazy" decoding="async" alt="2026年11月23日～29日のMindrinkのグラフ。青い棒は火曜日の2単位と金曜日の4単位を示しています。緑の印は、月曜日、木曜日、日曜日に「飲酒なし」と記録されたことを示しています。水曜日と土曜日は空欄です。">
                             <div>
@@ -187,7 +201,6 @@
                                 </dl>
                             </div>
                         </div>
-                        <figcaption>今週記録された合計6単位のうち、4単位は金曜日の分です。3日が「飲酒なし」と記録されています。水曜日と土曜日は記録がないため、それぞれの日に飲酒したかどうかは、この日記からは分かりません。</figcaption>
                     </figure>
                 </section>
             </div>

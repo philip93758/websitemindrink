@@ -22,8 +22,9 @@ for (const locale of [...locales, 'en-gb']) {
       assert.ok(html.includes(`href="${prefix}blog/${slug}.html" data-calculator-guide="${guide}"`));
     }
     const guide = read(prefix.slice(1) + 'blog/what-counts-as-a-drink-alcohol-units.html');
-    const hero = guide.match(/<h1 class="page-title">[\s\S]*?<\/p>/)[0];
-    assert.ok(hero.includes(`href="${prefix}alcohol-units.html"`));
+    const links = guide.match(/<\/dl>\s*<p class="guide-links">([\s\S]*?)<\/p>/)[1];
+    assert.deepEqual([...links.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
+      [`${prefix}alcohol-unit-calculator/`, `${prefix}alcohol-units.html`]);
     const answer = read(prefix.slice(1) + 'alcohol-units.html').match(/<main>[\s\S]*?<\/main>/)[0];
     assert.ok(answer.includes(`href="${prefix}blog/what-counts-as-a-drink-alcohol-units.html"`));
   });

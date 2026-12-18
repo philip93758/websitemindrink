@@ -100,6 +100,8 @@
       }]
     }
     </script>
+    <link rel="stylesheet" href="/assets/blog/guide-navigation.css?v=20261218">
+    <script defer src="/scripts/guide-navigation.js?v=20261218"></script>
 </head>
 <body class="article-page">
     <header class="header">
@@ -132,29 +134,40 @@
         </div>
     </header>
     <main>
-    <section class="philosophy" style="padding: 40px 20px 20px;">
+    <section class="philosophy guide-head">
         <div class="container narrow">
             <nav class="breadcrumbs">
                 <a href="/id/discover/" class="footer-link">Jelajahi</a>
-                <span> › </span>
+                <span aria-hidden="true">›</span>
                 <a href="/id/blog/" class="footer-link">Blog</a>
-                <span> › </span>
-                <span style="color: var(--text-light);">Mengapa pola mingguan penting</span>
+                <details class="guide-menu">
+                    <summary>Panduan 6 / 9</summary>
+                    <ol>
+                        <li><a href="/id/blog/how-much-alcohol-is-too-much-weekly-consumption.html">Berapa yang terlalu banyak?</a></li>
+                        <li><a href="/id/blog/how-alcohol-guidelines-are-created.html">Kenapa di tiap negara beda?</a></li>
+                        <li><a href="/id/blog/what-counts-as-a-drink-alcohol-units.html">Satu gelas itu, seberapa?</a></li>
+                        <li><a href="/id/blog/am-i-drinking-too-much-without-judgment.html">Kamu minum terlalu banyak?</a></li>
+                        <li><a href="/id/blog/should-i-worry-about-my-drinking-if-i-feel-fine.html">Badan rasanya oke. Perlu khawatir?</a></li>
+                        <li><a href="/id/blog/why-weekly-drinking-patterns-matter.html" aria-current="page">Kenapa lihat seminggu?</a></li>
+                        <li><a href="/id/blog/occasional-vs-regular-drinking.html">Sesekali, atau sering?</a></li>
+                        <li><a href="/id/blog/how-to-track-alcohol-consumption-without-rules.html">Bagaimana mencatat tanpa bikin aturan?</a></li>
+                        <li><a href="/id/blog/best-alcohol-tracking-apps.html">Bandingkan aplikasi pencatat konsumsi alkohol</a></li>
+                    </ol>
+                </details>
             </nav>
         </div>
     </section>
-    <section class="philosophy">
+    <section class="philosophy guide-hero">
         <div class="container narrow">
             <h1 class="page-title">Mengapa pola mingguan lebih penting daripada hari tunggal</h1>
-            <p style="font-size: 18px; color: var(--text-light); line-height: 1.7; text-align: center; margin-top: 16px;">
-                Satu malam besar tidak menentukan kebiasaan minummu — pola mingguan lebih informatif. Artikel ini jelaskan kenapa gambaran satu minggu lebih jujur dan berguna.
-            </p>
+            <p>Catatan seminggu memperlihatkan sebaran minuman dari hari ke hari. Satu malam yang paling diingat hanya memberi sebagian gambaran.</p>
+            <a class="guide-jump" href="#example-week">Lihat contoh catatan seminggu</a>
         </div>
     </section>
     <section class="how-it-works">
         <div class="container narrow">
             <div class="feature">
-                <h2 class="feature-title">Mengapa pola mingguan lebih penting daripada hari tunggal</h2>
+                <h2 class="feature-title">Mengapa satu malam lebih membekas</h2>
                 <p class="feature-text">
                     Kebanyakan orang tidak mempertanyakan minumnya karena minggu yang biasa-biasa saja.
                 </p>
@@ -231,9 +244,10 @@
                     Tidak ada yang “paling benar” sendiri. Namun sudut pandang mingguan cenderung mengurangi reaksi berlebihan pada hari tunggal sambil tetap menunjukkan struktur.
                 </p>
                 <section class="diary-example" aria-labelledby="example-week">
-                    <h3 class="feature-title" id="example-week">Contoh satu minggu di Mindrink</h3>
+                    <h3 class="feature-title" id="example-week" tabindex="-1">Contoh satu minggu di Mindrink</h3>
                     <p class="feature-text">Diari fiktif ini mencakup Senin 23 hingga Minggu 29 November 2026. Mindrink menghitung satu unit alkohol sebagai 10 gram alkohol murni.</p>
                     <figure>
+                        <figcaption>Dari 6 unit yang dicatat, 4 tercatat pada hari Jumat. Tiga hari ditandai tanpa alkohol. Dua hari tidak diisi, jadi kita tidak tahu apakah orang itu minum pada kedua hari tersebut.</figcaption>
                         <div class="diary-example-layout">
                             <img src="/assets/blog/mindrink-example-week.png" width="824" height="1426" loading="lazy" decoding="async" alt="Grafik Mindrink untuk 23–29 November 2026. Batang biru menunjukkan 2 unit pada Selasa dan 4 unit pada Jumat. Tanda hijau menunjukkan hari bebas alkohol pada Senin, Kamis, dan Minggu. Rabu dan Sabtu kosong.">
                             <div>
@@ -249,7 +263,6 @@
                                 </dl>
                             </div>
                         </div>
-                        <figcaption>Dari total 6 unit yang tercatat minggu itu, 4 unit berasal dari Jumat. Tiga hari ditandai bebas alkohol. Rabu dan Sabtu tidak memiliki catatan, sehingga diari ini tidak dapat menunjukkan apakah orang tersebut minum pada salah satu hari itu.</figcaption>
                     </figure>
                 </section>
             </div>

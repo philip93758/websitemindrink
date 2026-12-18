@@ -370,6 +370,9 @@ async function checkNativeHomepageZoom() {
         await check(`it/${path}/${width}: source links and page reflow`, async () => {
           await page.setViewportSize({width,height:844});
           await page.goto(origin+'/it/'+path);
+          if (path === 'blog/what-counts-as-a-drink-alcohol-units.html') {
+            await page.locator('.guide-method summary').click();
+          }
           assert.ok(await page.locator('main a[href="https://www.epicentro.iss.it/passi/indicatori/alcol"]').first().isVisible());
           assert.ok(await page.evaluate(() => document.documentElement.scrollWidth<=innerWidth));
           if (process.env.MINDRINK_QA_SCREENSHOT_DIR) {
@@ -449,6 +452,9 @@ async function checkNativeHomepageZoom() {
         await check(`ja/${path}/${width}: official references, localized calculator link and text reflow`, async () => {
           await page.setViewportSize({width,height:844});
           await page.goto(origin+'/ja/'+path);
+          if (path === 'blog/what-counts-as-a-drink-alcohol-units.html') {
+            await page.locator('.guide-method summary').click();
+          }
           for (const source of ['https://kennet.mhlw.go.jp/information/information/alcohol/a-02-001.html','https://www.mhlw.go.jp/stf/newpage_38541.html','https://kenko-station.metro.tokyo.lg.jp/category3/kenkozukuri/inshu/']) {
             assert.ok(await page.locator(`main a[href="${source}"]`).first().isVisible());
           }

@@ -73,6 +73,8 @@
       }]
     }
     </script>
+    <link rel="stylesheet" href="/assets/blog/guide-navigation.css?v=20261218">
+    <script defer src="/scripts/guide-navigation.js?v=20261218"></script>
 </head>
 <body class="article-page">
     <header class="header">
@@ -105,29 +107,40 @@
         </div>
     </header>
     <main>
-    <section class="philosophy" style="padding: 40px 20px 20px;">
+    <section class="philosophy guide-head">
         <div class="container narrow">
             <nav class="breadcrumbs">
                 <a href="/it/discover/" class="footer-link">Scopri</a>
-                <span> › </span>
+                <span aria-hidden="true">›</span>
                 <a href="/it/blog/" class="footer-link">Blog</a>
-                <span> › </span>
-                <span style="color: var(--text-light);">Perché le abitudini settimanali contano</span>
+                <details class="guide-menu">
+                    <summary>Guida 6 / 9</summary>
+                    <ol>
+                        <li><a href="/it/blog/how-much-alcohol-is-too-much-weekly-consumption.html">Quanto è troppo?</a></li>
+                        <li><a href="/it/blog/how-alcohol-guidelines-are-created.html">Perché non è uguale ovunque?</a></li>
+                        <li><a href="/it/blog/what-counts-as-a-drink-alcohol-units.html">Cos’è un bicchiere, in fondo?</a></li>
+                        <li><a href="/it/blog/am-i-drinking-too-much-without-judgment.html">Bevo troppo?</a></li>
+                        <li><a href="/it/blog/should-i-worry-about-my-drinking-if-i-feel-fine.html">Sto bene, devo preoccuparmi?</a></li>
+                        <li><a href="/it/blog/why-weekly-drinking-patterns-matter.html" aria-current="page">Perché guardare la settimana?</a></li>
+                        <li><a href="/it/blog/occasional-vs-regular-drinking.html">Ogni tanto, o spesso?</a></li>
+                        <li><a href="/it/blog/how-to-track-alcohol-consumption-without-rules.html">Come annotare senza darsi delle regole?</a></li>
+                        <li><a href="/it/blog/best-alcohol-tracking-apps.html">Confronta le app per registrare il consumo di alcol</a></li>
+                    </ol>
+                </details>
             </nav>
         </div>
     </section>
-    <section class="philosophy">
+    <section class="philosophy guide-hero">
         <div class="container narrow">
             <h1 class="page-title">Perché le abitudini settimanali contano più dei singoli giorni</h1>
-            <p style="font-size: 18px; color: var(--text-light); line-height: 1.7; text-align: center; margin-top: 16px;">
-                Le tue abitudini settimanali nel bere ti dicono più di qualsiasi singola occasione. Questo articolo spiega perché guardare l'intera settimana offre un'immagine più chiara e onesta.
-            </p>
+            <p>Una settimana mostra come si distribuiscono le bevande nei vari giorni. Una serata che ricordi bene racconta solo una parte della storia.</p>
+            <a class="guide-jump" href="#example-week">Vedi una settimana di esempio</a>
         </div>
     </section>
     <section class="how-it-works">
         <div class="container narrow">
             <div class="feature">
-                <h2 class="feature-title">Perché le abitudini settimanali contano più dei singoli giorni</h2>
+                <h2 class="feature-title">Perché una serata resta impressa</h2>
                 <p class="feature-text">La maggior parte delle persone non si interroga sul proprio bere a causa di una settimana media.</p>
                 <p class="feature-text" style="margin-top: 16px;">Si interroga dopo un momento:</p>
                 <ul style="margin: 16px 0; padding-left: 24px;">
@@ -169,9 +182,10 @@
                 <p class="feature-text" style="margin-top: 16px;">Una lente giornaliera può far sembrare il bere normale e invisibile. Una lente settimanale può rendere le abitudini più facili da interpretare senza carico emotivo.</p>
                 <p class="feature-text" style="margin-top: 16px;">Nessuna delle due visioni è "giusta" da sola. Ma l'inquadramento settimanale tende a ridurre le reazioni eccessive alle singole giornate pur rivelando la struttura.</p>
                 <section class="diary-example" aria-labelledby="example-week">
-                    <h3 class="feature-title" id="example-week">Una settimana di esempio in Mindrink</h3>
+                    <h3 class="feature-title" id="example-week" tabindex="-1">Una settimana di esempio in Mindrink</h3>
                     <p class="feature-text">Questo diario fittizio va da lunedì 23 a domenica 29 novembre 2026. Mindrink considera un’unità alcolica pari a 10 grammi di alcol puro.</p>
                     <figure>
+                        <figcaption>Venerdì sono state registrate 4 unità su 6. Tre giorni sono segnati come senza alcol. Per i due giorni senza dati non sappiamo se la persona abbia bevuto.</figcaption>
                         <div class="diary-example-layout">
                             <img src="/assets/blog/mindrink-example-week.png" width="824" height="1426" loading="lazy" decoding="async" alt="Grafico di Mindrink per il 23–29 novembre 2026. Le barre blu indicano 2 unità martedì e 4 venerdì. I segni verdi indicano i giorni senza alcol di lunedì, giovedì e domenica. Mercoledì e sabato sono vuoti.">
                             <div>
@@ -187,7 +201,6 @@
                                 </dl>
                             </div>
                         </div>
-                        <figcaption>Venerdì rappresenta 4 delle 6 unità registrate durante la settimana. Tre giorni sono stati segnati come giorni senza alcol. Per mercoledì e sabato non ci sono registrazioni, quindi dal diario non è possibile sapere se la persona abbia bevuto in uno di questi giorni.</figcaption>
                     </figure>
                 </section>
             </div>

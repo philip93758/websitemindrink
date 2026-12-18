@@ -107,6 +107,8 @@
             location.replace('https:' + window.location.href.substring(window.location.protocol.length));
         }
     </script>
+    <link rel="stylesheet" href="/assets/blog/guide-navigation.css?v=20261218">
+    <script defer src="/scripts/guide-navigation.js?v=20261218"></script>
 </head>
 <body class="article-page">
     <!-- Sticky Header -->
@@ -146,93 +148,115 @@
 
     <main>
     <!-- Breadcrumb -->
-    <section class="philosophy" style="padding: 40px 20px 20px;">
+    <section class="philosophy guide-head">
         <div class="container narrow">
             <nav class="breadcrumbs">
                 <a href="/discover/" class="footer-link">Discover</a>
-                <span> › </span>
+                <span aria-hidden="true">›</span>
                 <a href="/blog/" class="footer-link">Blog</a>
-                <span> › </span>
-                <span style="color: var(--text-light);">What counts as a drink?</span>
+                <details class="guide-menu">
+                    <summary>Guide 3 / 9</summary>
+                    <ol>
+                        <li><a href="/blog/how-much-alcohol-is-too-much-weekly-consumption.html">How much is too much?</a></li>
+                        <li><a href="/blog/how-alcohol-guidelines-are-created.html">Why do guidelines differ?</a></li>
+                        <li><a href="/blog/what-counts-as-a-drink-alcohol-units.html" aria-current="page">What counts as a drink?</a></li>
+                        <li><a href="/blog/am-i-drinking-too-much-without-judgment.html">Am I drinking too much?</a></li>
+                        <li><a href="/blog/should-i-worry-about-my-drinking-if-i-feel-fine.html">Should I worry if I feel fine?</a></li>
+                        <li><a href="/blog/why-weekly-drinking-patterns-matter.html">Why does the week matter?</a></li>
+                        <li><a href="/blog/occasional-vs-regular-drinking.html">Occasional or regular?</a></li>
+                        <li><a href="/blog/how-to-track-alcohol-consumption-without-rules.html">How do I track without a rulebook?</a></li>
+                        <li><a href="/blog/best-alcohol-tracking-apps.html">Compare alcohol tracking apps</a></li>
+                    </ol>
+                </details>
             </nav>
         </div>
     </section>
 
     <!-- Article Content -->
-    <section class="philosophy">
+    <section class="philosophy guide-hero">
         <div class="container narrow">
             <h1 class="page-title">What counts as a drink? Understanding alcohol units and standard drinks</h1>
-            <p style="font-size: 18px; color: var(--text-light); line-height: 1.7; text-align: center; margin-top: 16px;">
-                Serving size and alcohol strength both change how much alcohol a drink contains. Follow the worked examples to calculate grams and compare units; use the <a href="/alcohol-units.html">common-drink table</a> for a quick lookup.
-            </p>
+            <p>Serving size and strength both matter. These examples use 10 g of pure alcohol per unit. National definitions vary.</p>
         
         </div>
     </section>
 
     <section class="how-it-works">
         <div class="container narrow">
-            <div class="feature">
-                <h2 class="feature-title">What is an alcohol unit?</h2>
-                <p class="feature-text">
-                    Mindrink uses a comparison reference of 10 g of pure alcohol per unit; national standard-drink definitions can differ.
-                </p>
-                <p style="font-size: 20px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small); text-align: center;">
-                    1 unit = 10 grams of pure alcohol
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    This makes it easy to compare any drink—beer, wine, or spirits—on the same scale.
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    To calculate 10 g units, enter the alcohol percentage as a number (for example, 5 for 5%):
-                </p>
-                <p style="font-size: 18px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small);">
-                    Units of 10 g = (Volume in ml × (ABV (%) ÷ 100) × 0.789) ÷ 10
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    <strong>Why 0.789?</strong><br>
-                    Because ethanol weighs 0.789 g/ml, so this converts liquid volume into grams of alcohol.
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    <strong>Don't worry — Mindrink does this automatically.</strong><br>
-                    For a specific drink, use the <a href="/alcohol-unit-calculator/">alcohol unit and standard drink calculator</a> with its volume and ABV.<br>
-                    But here are clear examples so you understand how drinks compare.
+            <div class="feature guide-examples">
+                <h2 class="feature-title">Four serving examples</h2>
+                <dl class="guide-servings">
+                    <div><dt>Beer <small>568 mL · 5%</small></dt><dd>≈ 2.2 units</dd></div>
+                    <div><dt>Wine <small>175 mL · 12%</small></dt><dd>≈ 1.7 units</dd></div>
+                    <div><dt>Spirits <small>25 mL · 40%</small></dt><dd>≈ 0.8 units</dd></div>
+                    <div><dt>Cocktail <small>150 mL · 15%</small></dt><dd>≈ 1.8 units</dd></div>
+                </dl>
+                <p class="guide-links">
+                    <a href="/alcohol-unit-calculator/">Calculate your own drink</a>
+                    <a href="/alcohol-units.html">More serving sizes</a>
                 </p>
             </div>
+            <details class="guide-method">
+                <summary>How the numbers are calculated</summary>
+                <div class="feature">
+                    <h2 class="feature-title">What is an alcohol unit?</h2>
+                    <p class="feature-text">
+                        Mindrink uses a comparison reference of 10 g of pure alcohol per unit; national standard-drink definitions can differ.
+                    </p>
+                    <p style="font-size: 20px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small); text-align: center;">
+                        1 unit = 10 grams of pure alcohol
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px;">
+                        This makes it easy to compare any drink—beer, wine, or spirits—on the same scale.
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px;">
+                        To calculate 10 g units, enter the alcohol percentage as a number (for example, 5 for 5%):
+                    </p>
+                    <p style="font-size: 18px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small);">
+                        Units of 10 g = (Volume in ml × (ABV (%) ÷ 100) × 0.789) ÷ 10
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px;">
+                        <strong>Why 0.789?</strong><br>
+                        Because ethanol weighs 0.789 g/ml, so this converts liquid volume into grams of alcohol.
+                    </p>
 
-            <div class="feature" style="margin-top: 32px;">
-                <h2 class="feature-title">🍺 Examples (using 1 unit = 10 g ethanol)</h2>
-                
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">Beer</h3>
-                <p class="feature-text">
-                    A pint (568 ml) at 5% ABV<br>
-                    = 568 × 0.05 × 0.789 ÷ 10<br>
-                    ≈ <strong>2.2 units</strong>
-                </p>
+                </div>
 
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍷 Wine</h3>
-                <p class="feature-text">
-                    A medium glass (175 ml) at 12% ABV<br>
-                    = 175 × 0.12 × 0.789 ÷ 10<br>
-                    ≈ <strong>1.7 units</strong>
-                </p>
+                <div class="feature" style="margin-top: 32px;">
+                    <h2 class="feature-title">🍺 Examples (using 1 unit = 10 g ethanol)</h2>
 
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🥃 Spirits</h3>
-                <p class="feature-text">
-                    A standard shot (25 ml) at 40% ABV<br>
-                    = 25 × 0.40 × 0.789 ÷ 10<br>
-                    ≈ <strong>0.8 units</strong>
-                </p>
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">Beer</h3>
+                    <p class="feature-text">
+                        A pint (568 ml) at 5% ABV<br>
+                        = 568 × 0.05 × 0.789 ÷ 10<br>
+                        ≈ <strong>2.2 units</strong>
+                    </p>
 
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍸 Cocktail</h3>
-                <p class="feature-text">
-                    A margarita (150 ml) at 15% ABV (varies a lot)<br>
-                    = 150 × 0.15 × 0.789 ÷ 10<br>
-                    ≈ <strong>1.8 units</strong>
-                </p>
-                <p class="feature-text" style="margin-top: 16px; font-style: italic;">
-                    Real cocktails often contain 2–3 shots of spirits, which means actual units can be much higher than the menu suggests.
-                </p>
-            </div>
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍷 Wine</h3>
+                    <p class="feature-text">
+                        A medium glass (175 ml) at 12% ABV<br>
+                        = 175 × 0.12 × 0.789 ÷ 10<br>
+                        ≈ <strong>1.7 units</strong>
+                    </p>
+
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🥃 Spirits</h3>
+                    <p class="feature-text">
+                        A standard shot (25 ml) at 40% ABV<br>
+                        = 25 × 0.40 × 0.789 ÷ 10<br>
+                        ≈ <strong>0.8 units</strong>
+                    </p>
+
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍸 Cocktail</h3>
+                    <p class="feature-text">
+                        A margarita (150 ml) at 15% ABV (varies a lot)<br>
+                        = 150 × 0.15 × 0.789 ÷ 10<br>
+                        ≈ <strong>1.8 units</strong>
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px; font-style: italic;">
+                        Real cocktails often contain 2–3 shots of spirits, which means actual units can be much higher than the menu suggests.
+                    </p>
+                </div>
+            </details>
 
             <div class="feature" style="margin-top: 32px;">
                 <h2 class="feature-title">🎯 Why Mindrink uses units instead of "drinks"</h2>

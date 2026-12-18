@@ -107,6 +107,8 @@
             location.replace('https:' + window.location.href.substring(window.location.protocol.length));
         }
     </script>
+    <link rel="stylesheet" href="/assets/blog/guide-navigation.css?v=20261218">
+    <script defer src="/scripts/guide-navigation.js?v=20261218"></script>
 </head>
 <body class="article-page">
     <!-- Sticky Header -->
@@ -146,93 +148,115 @@
 
     <main>
     <!-- Breadcrumb -->
-    <section class="philosophy" style="padding: 40px 20px 20px;">
+    <section class="philosophy guide-head">
         <div class="container narrow">
             <nav class="breadcrumbs">
                 <a href="/es/discover/" class="footer-link">Descubrir</a>
-                <span> › </span>
+                <span aria-hidden="true">›</span>
                 <a href="/es/blog/" class="footer-link">Blog</a>
-                <span> › </span>
-                <span style="color: var(--text-light);">¿Qué cuenta como una bebida?</span>
+                <details class="guide-menu">
+                    <summary>Guía 3 / 9</summary>
+                    <ol>
+                        <li><a href="/es/blog/how-much-alcohol-is-too-much-weekly-consumption.html">¿Cuánto es demasiado?</a></li>
+                        <li><a href="/es/blog/how-alcohol-guidelines-are-created.html">¿Por qué no es igual en todos sitios?</a></li>
+                        <li><a href="/es/blog/what-counts-as-a-drink-alcohol-units.html" aria-current="page">¿Qué es una copa, en realidad?</a></li>
+                        <li><a href="/es/blog/am-i-drinking-too-much-without-judgment.html">¿Estoy bebiendo demasiado?</a></li>
+                        <li><a href="/es/blog/should-i-worry-about-my-drinking-if-i-feel-fine.html">Me encuentro bien, ¿tengo que preocuparme?</a></li>
+                        <li><a href="/es/blog/why-weekly-drinking-patterns-matter.html">¿Por qué mirar la semana?</a></li>
+                        <li><a href="/es/blog/occasional-vs-regular-drinking.html">¿De vez en cuando, o a menudo?</a></li>
+                        <li><a href="/es/blog/how-to-track-alcohol-consumption-without-rules.html">¿Cómo anotar sin ponerse normas?</a></li>
+                        <li><a href="/es/blog/best-alcohol-tracking-apps.html">Compara apps para registrar tu consumo de alcohol</a></li>
+                    </ol>
+                </details>
             </nav>
         </div>
     </section>
 
     <!-- Article Content -->
-    <section class="philosophy">
+    <section class="philosophy guide-hero">
         <div class="container narrow">
             <h1 class="page-title">¿Qué cuenta como una bebida? Entender unidades de alcohol y bebidas estándar</h1>
-            <p style="font-size: 18px; color: var(--text-light); line-height: 1.7; text-align: center; margin-top: 16px;">
-                La cantidad de alcohol depende del tamaño de la porción y de su graduación. Sigue los ejemplos de cálculo para comparar gramos y unidades; para una consulta rápida, usa la <a href="/es/alcohol-units.html">tabla de bebidas comunes</a>.
-            </p>
+            <p>La cantidad de alcohol depende del volumen y la graduación. Aquí una unidad equivale a 10 g de alcohol puro. La medida varía según el país.</p>
         
         </div>
     </section>
 
     <section class="how-it-works">
         <div class="container narrow">
-            <div class="feature">
-                <h2 class="feature-title">¿Qué es una unidad de alcohol?</h2>
-                <p class="feature-text">
-                    Mindrink utiliza una unidad de referencia de 10 g de alcohol puro para comparar bebidas. La definición de bebida estándar puede variar según el país.
-                </p>
-                <p style="font-size: 20px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small); text-align: center;">
-                    1 unidad = 10 gramos de alcohol puro
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    Esto facilita comparar cualquier bebida — cerveza, vino o licores — en la misma escala.
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    Para calcular unidades de 10 g, introduce la graduación como un número (por ejemplo, 5 para 5 %):
-                </p>
-                <p style="font-size: 18px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small);">
-                    Unidades de 10 g = (Volumen en ml × (graduación alcohólica (%) ÷ 100) × 0,789) ÷ 10
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    <strong>¿Por qué 0,789?</strong><br>
-                    Porque el etanol pesa 0,789 g/ml, así se convierte el volumen en gramos de alcohol.
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    <strong>No te preocupes — Mindrink lo calcula automáticamente.</strong><br>
-                    También puedes usar la <a href="/es/alcohol-unit-calculator/">calculadora de gramos de alcohol y UBE</a> con el volumen y la graduación de tu bebida.<br>
-                    Aquí tienes ejemplos claros para comparar bebidas.
+            <div class="feature guide-examples">
+                <h2 class="feature-title">Cuatro ejemplos de bebidas</h2>
+                <dl class="guide-servings">
+                    <div><dt>Cerveza <small>568 mL · 5%</small></dt><dd>≈ 2,2 unidades</dd></div>
+                    <div><dt>Vino <small>175 mL · 12%</small></dt><dd>≈ 1,7 unidades</dd></div>
+                    <div><dt>Licores <small>25 mL · 40%</small></dt><dd>≈ 0,8 unidades</dd></div>
+                    <div><dt>Cóctel <small>150 mL · 15%</small></dt><dd>≈ 1,8 unidades</dd></div>
+                </dl>
+                <p class="guide-links">
+                    <a href="/es/alcohol-unit-calculator/">Calcular el alcohol de mi bebida</a>
+                    <a href="/es/alcohol-units.html">Otras cantidades</a>
                 </p>
             </div>
+            <details class="guide-method">
+                <summary>Cómo se calculan las unidades</summary>
+                <div class="feature">
+                    <h2 class="feature-title">¿Qué es una unidad de alcohol?</h2>
+                    <p class="feature-text">
+                        Mindrink utiliza una unidad de referencia de 10 g de alcohol puro para comparar bebidas. La definición de bebida estándar puede variar según el país.
+                    </p>
+                    <p style="font-size: 20px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small); text-align: center;">
+                        1 unidad = 10 gramos de alcohol puro
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px;">
+                        Esto facilita comparar cualquier bebida — cerveza, vino o licores — en la misma escala.
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px;">
+                        Para calcular unidades de 10 g, introduce la graduación como un número (por ejemplo, 5 para 5 %):
+                    </p>
+                    <p style="font-size: 18px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small);">
+                        Unidades de 10 g = (Volumen en ml × (graduación alcohólica (%) ÷ 100) × 0,789) ÷ 10
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px;">
+                        <strong>¿Por qué 0,789?</strong><br>
+                        Porque el etanol pesa 0,789 g/ml, así se convierte el volumen en gramos de alcohol.
+                    </p>
 
-            <div class="feature" style="margin-top: 32px;">
-                <h2 class="feature-title">🍺 Ejemplos (con 1 unidad = 10 g de etanol)</h2>
-                
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">Cerveza</h3>
-                <p class="feature-text">
-                    Una pinta (568 ml) al 5 % de alcohol<br>
-                    = 568 × 0,05 × 0,789 ÷ 10<br>
-                    ≈ <strong>2,2 unidades</strong>
-                </p>
+                </div>
 
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍷 Vino</h3>
-                <p class="feature-text">
-                    Una copa mediana (175 ml) al 12 % de alcohol<br>
-                    = 175 × 0,12 × 0,789 ÷ 10<br>
-                    ≈ <strong>1,7 unidades</strong>
-                </p>
+                <div class="feature" style="margin-top: 32px;">
+                    <h2 class="feature-title">🍺 Ejemplos (con 1 unidad = 10 g de etanol)</h2>
 
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🥃 Licores</h3>
-                <p class="feature-text">
-                    Un chupito estándar (25 ml) al 40 % de alcohol<br>
-                    = 25 × 0,40 × 0,789 ÷ 10<br>
-                    ≈ <strong>0,8 unidades</strong>
-                </p>
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">Cerveza</h3>
+                    <p class="feature-text">
+                        Una pinta (568 ml) al 5 % de alcohol<br>
+                        = 568 × 0,05 × 0,789 ÷ 10<br>
+                        ≈ <strong>2,2 unidades</strong>
+                    </p>
 
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍸 Cóctel</h3>
-                <p class="feature-text">
-                    Una margarita (150 ml) al 15 % de alcohol (varía mucho)<br>
-                    = 150 × 0,15 × 0,789 ÷ 10<br>
-                    ≈ <strong>1,8 unidades</strong>
-                </p>
-                <p class="feature-text" style="margin-top: 16px; font-style: italic;">
-                    En la práctica, los cócteles suelen contener 2–3 chupitos, por lo que las unidades reales pueden ser mucho más altas de lo que sugiere la carta.
-                </p>
-            </div>
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍷 Vino</h3>
+                    <p class="feature-text">
+                        Una copa mediana (175 ml) al 12 % de alcohol<br>
+                        = 175 × 0,12 × 0,789 ÷ 10<br>
+                        ≈ <strong>1,7 unidades</strong>
+                    </p>
+
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🥃 Licores</h3>
+                    <p class="feature-text">
+                        Un chupito estándar (25 ml) al 40 % de alcohol<br>
+                        = 25 × 0,40 × 0,789 ÷ 10<br>
+                        ≈ <strong>0,8 unidades</strong>
+                    </p>
+
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍸 Cóctel</h3>
+                    <p class="feature-text">
+                        Una margarita (150 ml) al 15 % de alcohol (varía mucho)<br>
+                        = 150 × 0,15 × 0,789 ÷ 10<br>
+                        ≈ <strong>1,8 unidades</strong>
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px; font-style: italic;">
+                        En la práctica, los cócteles suelen contener 2–3 chupitos, por lo que las unidades reales pueden ser mucho más altas de lo que sugiere la carta.
+                    </p>
+                </div>
+            </details>
 
             <div class="feature" style="margin-top: 32px;">
                 <h2 class="feature-title">🎯 Por qué Mindrink usa unidades en lugar de “bebidas”</h2>

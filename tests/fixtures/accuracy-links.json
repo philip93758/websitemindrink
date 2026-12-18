@@ -303,10 +303,12 @@
         "<meta name=\"twitter:description\" content=\"What counts as a drink? A simple guide to understanding alcohol units and standard drinks, with examples for beer, wine, and spirits.\">",
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"Mindrink app helping you understand alcohol units\">",
-        "<link rel=\"stylesheet\" href=\"/styles.css\">"
+        "<link rel=\"stylesheet\" href=\"/styles.css\">",
+        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">What counts as a drink? Understanding alcohol units and standard drinks</h1>",
+        "<h2 class=\"feature-title\">Four serving examples</h2>",
         "<h2 class=\"feature-title\">What is an alcohol unit?</h2>",
         "<h2 class=\"feature-title\">🍺 Examples (using 1 unit = 10 g ethanol)</h2>",
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Beer</h3>",
@@ -324,7 +326,7 @@
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">What this means for users</h3>",
         "<h2 class=\"feature-title\">A natural next step: reflecting on your habits without judgment</h2>"
       ],
-      "structureHash": "35b98bf4d1528942a3f5f080a867eb089be0a42c446e5aba5a400108fbccec57",
+      "structureHash": "878f82b1619f0d61638c895048442783db2cc819d1ba212fa1880434697ea3e4",
       "links": [
         "/",
         "/discover/",
@@ -557,10 +559,12 @@
         "<meta name=\"twitter:description\" content=\"Was zählt als ein Drink? Dieser Guide erklärt Alkoholeinheiten verständlich – mit Beispielen für Bier, Wein und Spirituosen.\">",
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"Mindrink App – bewusst trinken und genießen\">",
-        "<link rel=\"stylesheet\" href=\"/styles.css\">"
+        "<link rel=\"stylesheet\" href=\"/styles.css\">",
+        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">Was ist eigentlich ein „Drink“? Alkoholeinheiten einfach erklärt</h1>",
+        "<h2 class=\"feature-title\">Vier Beispiele für Getränke</h2>",
         "<h2 class=\"feature-title\">Wie misst man Alkohol eigentlich? Die einfache Erklärung</h2>",
         "<h2 class=\"feature-title\">🍺 Beispiele (mit 1 Einheit = 10 g Ethanol)</h2>",
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Bier</h3>",
@@ -578,7 +582,7 @@
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Was das für Nutzer bedeutet</h3>",
         "<h2 class=\"feature-title\">Der nächste Schritt: Wie kann ich über mein Trinkverhalten nachdenken – ganz ohne Schuldgefühle?</h2>"
       ],
-      "structureHash": "baa6ab660723b2fd024f1cc4639b3baaea04188e5a4844121a5034b9134e6b16",
+      "structureHash": "12e1612f191c2463281ca4fcc5486be137cd11fdb9bcf12c6f6bd7105b46331b",
       "links": [
         "/de/",
         "/de/discover/",
@@ -808,10 +812,12 @@
         "<meta name=\"twitter:description\" content=\"Qu'est-ce qui compte comme un verre ? Un guide clair sur les unités d'alcool, avec des exemples pratiques pour la bière, le vin et les spiritueux.\">",
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"Mindrink app helping you understand alcohol units\">",
-        "<link rel=\"stylesheet\" href=\"/styles.css\">"
+        "<link rel=\"stylesheet\" href=\"/styles.css\">",
+        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">Un verre, une unité : comment s’y retrouver dans les mesures d’alcool ?</h1>",
+        "<h2 class=\"feature-title\">Quatre exemples de verres</h2>",
         "<h2 class=\"feature-title\">Qu’est-ce qu’une unité d’alcool ?</h2>",
         "<h2 class=\"feature-title\">🍺 Exemples (avec 1 unité = 10 g d’éthanol)</h2>",
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Bière</h3>",
@@ -829,7 +835,7 @@
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Ce que cela change pour vous</h3>",
         "<h2 class=\"feature-title\">Et après ? Réfléchir à ses habitudes sans jugement</h2>"
       ],
-      "structureHash": "b12bf699ffdc8f6abce2da3cb70884f93f9c20d7910d2c36e78133d6be16d5c3",
+      "structureHash": "9c1304e81fd8fe965e336c873ce64c5ed32311dae0bc205be43b0070b8c170f6",
       "links": [
         "/fr/",
         "/fr/discover/",
@@ -1060,10 +1066,12 @@
         "<meta name=\"twitter:description\" content=\"¿Qué cuenta como una bebida? Una guía clara sobre unidades de alcohol, con ejemplos prácticos para cerveza, vino y licores.\">",
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"Mindrink app helping you understand alcohol units\">",
-        "<link rel=\"stylesheet\" href=\"/styles.css\">"
+        "<link rel=\"stylesheet\" href=\"/styles.css\">",
+        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">¿Qué cuenta como una bebida? Entender unidades de alcohol y bebidas estándar</h1>",
+        "<h2 class=\"feature-title\">Cuatro ejemplos de bebidas</h2>",
         "<h2 class=\"feature-title\">¿Qué es una unidad de alcohol?</h2>",
         "<h2 class=\"feature-title\">🍺 Ejemplos (con 1 unidad = 10 g de etanol)</h2>",
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Cerveza</h3>",
@@ -1081,7 +1089,7 @@
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Lo que significa para los usuarios</h3>",
         "<h2 class=\"feature-title\">Un siguiente paso natural: reflexionar sobre tus hábitos sin juicio</h2>"
       ],
-      "structureHash": "4517a825548dcd5d49a277be120ae5f5517af18c03e31dbb00570e64bc539405",
+      "structureHash": "5eb203ad8334b5174d53e7bafc2af03678f92b3fa7e77a0a9951846cf468b378",
       "links": [
         "/es/",
         "/es/discover/",
@@ -1312,10 +1320,12 @@
         "<meta name=\"twitter:description\" content=\"O que conta como uma bebida? Um guia claro sobre unidades de álcool, com exemplos práticos para cerveja, vinho e destilados.\">",
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"O Mindrink ajuda você a curtir uma relação mais consciente com o álcool\">",
-        "<link rel=\"stylesheet\" href=\"/styles.css\">"
+        "<link rel=\"stylesheet\" href=\"/styles.css\">",
+        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">O que conta como uma bebida? Entender unidades de álcool e bebidas padrão</h1>",
+        "<h2 class=\"feature-title\">Quatro exemplos de bebidas</h2>",
         "<h2 class=\"feature-title\">O que é uma unidade de álcool?</h2>",
         "<h2 class=\"feature-title\">🍺 Exemplos (com 1 unidade = 10 g de etanol)</h2>",
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Cerveja</h3>",
@@ -1333,7 +1343,7 @@
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">O que isso significa para os usuários</h3>",
         "<h2 class=\"feature-title\">Um próximo passo natural: refletir sobre seus hábitos sem julgamento</h2>"
       ],
-      "structureHash": "d2501cce70b74991b5055872575ef52fcc5bdf876a86659845cb4fb1a9d4e26a",
+      "structureHash": "54725eba458d9a21f239069c772e3c4d0b953d3ccd3f5f42eb6612a55dbe9cf5",
       "links": [
         "/pt/",
         "/pt/discover/",
@@ -1577,10 +1587,12 @@
         "<meta name=\"twitter:description\" content=\"Cosa conta come un drink? Scopri le unità alcoliche italiane da 12 g, il riferimento Mindrink da 10 g e gli esempi per birra, vino e superalcolici.\">",
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"L'app Mindrink ti aiuta a capire le unità alcoliche\">",
-        "<link rel=\"stylesheet\" href=\"/styles.css?v=qa-20260913a\">"
+        "<link rel=\"stylesheet\" href=\"/styles.css?v=qa-20260913a\">",
+        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">Cosa conta come un drink? Capire le unità alcoliche e le bevande standard</h1>",
+        "<h2 class=\"feature-title\">Quattro esempi di bevande</h2>",
         "<h2 class=\"feature-title\">Cos'è un'unità alcolica?</h2>",
         "<h2 class=\"feature-title\">🍺 Esempi (usando 1 UA italiana = 12 g di etanolo)</h2>",
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Birra</h3>",
@@ -1598,7 +1610,7 @@
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Cosa significa per gli utenti</h3>",
         "<h2 class=\"feature-title\">Un passo successivo naturale: riflettere sulle tue abitudini senza giudizio</h2>"
       ],
-      "structureHash": "5c332f9b79c0ca943f533f13aafa875609440a82358204202c513ad05d2f2d13",
+      "structureHash": "a74492a4a713b941d984038e6b53efa85907f091a84ff2ff879a0053901c431e",
       "links": [
         "/it/",
         "/it/discover/",
@@ -1837,10 +1849,12 @@
         "<meta name=\"twitter:description\" content=\"「1杯」の飲酒量を純アルコール量（g）で比較。ドリンク（10 g）、従来の単位（約20 g）、容量を表す合の違いを、ビール・日本酒・焼酎・缶チューハイの例で解説します。\">",
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"Mindrinkアプリでアルコール単位を理解する\">",
-        "<link rel=\"stylesheet\" href=\"/styles.css?v=qa-20260913a\">"
+        "<link rel=\"stylesheet\" href=\"/styles.css?v=qa-20260913a\">",
+        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">1杯はどのくらい？純アルコール量とドリンクを理解する</h1>",
+        "<h2 class=\"feature-title\">4種類のお酒で比べる</h2>",
         "<h2 class=\"feature-title\">純アルコール量とドリンクとは？</h2>",
         "<h2 class=\"feature-title\">🍺 具体例（1ドリンク = 純アルコール10 g）</h2>",
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">ビール</h3>",
@@ -1858,7 +1872,7 @@
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">利用時の注意点</h3>",
         "<h2 class=\"feature-title\">あわせて読みたい：自分を責めずに自分の習慣を振り返る</h2>"
       ],
-      "structureHash": "e25c3f132afe4be02856adb951695c44e5356d5c38e222fb04790f405c821e1a",
+      "structureHash": "fe4e9d83a34a961b1c2e4b5ca85d20aeaec0b7fad40713410be8d61e34f94cf3",
       "links": [
         "/ja/",
         "/ja/discover/",
@@ -2087,10 +2101,12 @@
         "<meta name=\"twitter:description\" content=\"Apa yang dianggap satu minuman? Panduan sederhana untuk memahami unit alkohol, dengan contoh untuk bir, anggur, dan spirit.\">",
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"Mindrink membantu kamu menikmati minuman dengan lebih sadar\">",
-        "<link rel=\"stylesheet\" href=\"/styles.css\">"
+        "<link rel=\"stylesheet\" href=\"/styles.css\">",
+        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">Apa yang dianggap sebagai satu minuman? Memahami unit alkohol dan minuman standar</h1>",
+        "<h2 class=\"feature-title\">Empat contoh takaran</h2>",
         "<h2 class=\"feature-title\">Apa itu unit alkohol?</h2>",
         "<h2 class=\"feature-title\">🍺 Contoh (dengan 1 unit = 10 g etanol)</h2>",
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Bir</h3>",
@@ -2108,7 +2124,7 @@
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Apa artinya bagi pengguna</h3>",
         "<h2 class=\"feature-title\">Langkah berikutnya yang alami: merefleksikan kebiasaan tanpa menghakimi</h2>"
       ],
-      "structureHash": "9a25152da3d9eb86355f15d5e8ef28f3a56184f2dcb8f8962c51d38c11e40e87",
+      "structureHash": "7bfb1982b7074a70f04aa6de8142af0c806e9cd5c842840e9e64c7c8aa51937f",
       "links": [
         "/id/",
         "/id/discover/",

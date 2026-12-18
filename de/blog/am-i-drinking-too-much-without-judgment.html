@@ -107,6 +107,8 @@
             location.replace('https:' + window.location.href.substring(window.location.protocol.length));
         }
     </script>
+    <link rel="stylesheet" href="/assets/blog/guide-navigation.css?v=20261218">
+    <script defer src="/scripts/guide-navigation.js?v=20261218"></script>
 </head>
 <body class="article-page">
     <!-- Sticky Header -->
@@ -146,32 +148,42 @@
 
     <main>
     <!-- Breadcrumb -->
-    <section class="philosophy" style="padding: 40px 20px 20px;">
+    <section class="philosophy guide-head">
         <div class="container narrow">
             <nav class="breadcrumbs">
                 <a href="/de/discover/" class="footer-link">Entdecken</a>
-                <span> › </span>
+                <span aria-hidden="true">›</span>
                 <a href="/de/blog/" class="footer-link">Blog</a>
-                <span> › </span>
-                <span style="color: var(--text-light);">Trinke ich zu viel?</span>
+                <details class="guide-menu">
+                    <summary>Ratgeber 4 / 9</summary>
+                    <ol>
+                        <li><a href="/de/blog/how-much-alcohol-is-too-much-weekly-consumption.html">Wie viel ist zu viel?</a></li>
+                        <li><a href="/de/blog/how-alcohol-guidelines-are-created.html">Warum überall andere Grenzwerte?</a></li>
+                        <li><a href="/de/blog/what-counts-as-a-drink-alcohol-units.html">Was ist eigentlich ein Glas?</a></li>
+                        <li><a href="/de/blog/am-i-drinking-too-much-without-judgment.html" aria-current="page">Trinke ich zu viel?</a></li>
+                        <li><a href="/de/blog/should-i-worry-about-my-drinking-if-i-feel-fine.html">Mir geht’s gut. Muss ich mir Sorgen machen?</a></li>
+                        <li><a href="/de/blog/why-weekly-drinking-patterns-matter.html">Warum auf die Woche schauen?</a></li>
+                        <li><a href="/de/blog/occasional-vs-regular-drinking.html">Ab und zu, oder oft?</a></li>
+                        <li><a href="/de/blog/how-to-track-alcohol-consumption-without-rules.html">Wie notieren, ohne sich Regeln zu setzen?</a></li>
+                        <li><a href="/de/blog/best-alcohol-tracking-apps.html">Apps zum Erfassen des Alkoholkonsums vergleichen</a></li>
+                    </ol>
+                </details>
             </nav>
         </div>
     </section>
 
     <!-- Article Content -->
-    <section class="philosophy">
+    <section class="philosophy guide-hero">
         <div class="container narrow">
             <h1 class="page-title">Trinke ich zu viel? Wie du deine Gewohnheiten ohne Schuldgefühle hinterfragen kannst</h1>
-            <p style="font-size: 18px; color: var(--text-light); line-height: 1.7; text-align: center; margin-top: 16px;">
-                Du fragst dich, ob du zu viel trinkst? Dieser Artikel zeigt dir, wie du deine Gewohnheiten ehrlich einschätzt – ohne Schuldgefühle.
-            </p>
+            <p>Du fragst dich, ob du zu viel trinkst? Dieser Artikel zeigt dir, wie du deine Gewohnheiten ehrlich einschätzt – ohne Schuldgefühle.</p>
         </div>
     </section>
 
     <section class="how-it-works">
         <div class="container narrow">
             <div class="feature">
-                <h2 class="feature-title">Trinke ich zu viel?</h2>
+                <h2 class="feature-title">Was hat dich auf die Frage gebracht?</h2>
                 <p class="feature-text">
                     Viele von uns machen sich diese Gedanken – oft ohne konkreten Anlass. Eigentlich ist alles in Ordnung: Das Leben läuft, die Gesundheit ist stabil, Alkohol ist kein akutes Problem. Und trotzdem kommt die Frage.
                 </p>

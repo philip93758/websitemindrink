@@ -107,6 +107,8 @@
             location.replace('https:' + window.location.href.substring(window.location.protocol.length));
         }
     </script>
+    <link rel="stylesheet" href="/assets/blog/guide-navigation.css?v=20261218">
+    <script defer src="/scripts/guide-navigation.js?v=20261218"></script>
 </head>
 <body class="article-page">
     <!-- Sticky Header -->
@@ -146,93 +148,115 @@
 
     <main>
     <!-- Breadcrumb -->
-    <section class="philosophy" style="padding: 40px 20px 20px;">
+    <section class="philosophy guide-head">
         <div class="container narrow">
             <nav class="breadcrumbs">
                 <a href="/id/discover/" class="footer-link">Jelajahi</a>
-                <span> › </span>
+                <span aria-hidden="true">›</span>
                 <a href="/id/blog/" class="footer-link">Blog</a>
-                <span> › </span>
-                <span style="color: var(--text-light);">Apa yang dianggap sebagai satu minuman?</span>
+                <details class="guide-menu">
+                    <summary>Panduan 3 / 9</summary>
+                    <ol>
+                        <li><a href="/id/blog/how-much-alcohol-is-too-much-weekly-consumption.html">Berapa yang terlalu banyak?</a></li>
+                        <li><a href="/id/blog/how-alcohol-guidelines-are-created.html">Kenapa di tiap negara beda?</a></li>
+                        <li><a href="/id/blog/what-counts-as-a-drink-alcohol-units.html" aria-current="page">Satu gelas itu, seberapa?</a></li>
+                        <li><a href="/id/blog/am-i-drinking-too-much-without-judgment.html">Kamu minum terlalu banyak?</a></li>
+                        <li><a href="/id/blog/should-i-worry-about-my-drinking-if-i-feel-fine.html">Badan rasanya oke. Perlu khawatir?</a></li>
+                        <li><a href="/id/blog/why-weekly-drinking-patterns-matter.html">Kenapa lihat seminggu?</a></li>
+                        <li><a href="/id/blog/occasional-vs-regular-drinking.html">Sesekali, atau sering?</a></li>
+                        <li><a href="/id/blog/how-to-track-alcohol-consumption-without-rules.html">Bagaimana mencatat tanpa bikin aturan?</a></li>
+                        <li><a href="/id/blog/best-alcohol-tracking-apps.html">Bandingkan aplikasi pencatat konsumsi alkohol</a></li>
+                    </ol>
+                </details>
             </nav>
         </div>
     </section>
 
     <!-- Article Content -->
-    <section class="philosophy">
+    <section class="philosophy guide-hero">
         <div class="container narrow">
             <h1 class="page-title">Apa yang dianggap sebagai satu minuman? Memahami unit alkohol dan minuman standar</h1>
-            <p style="font-size: 18px; color: var(--text-light); line-height: 1.7; text-align: center; margin-top: 16px;">
-                Jumlah alkohol bergantung pada ukuran sajian dan kadar alkoholnya. Ikuti contoh perhitungan untuk membandingkan gram dan unit; untuk melihat perkiraan dengan cepat, gunakan <a href="/id/alcohol-units.html">tabel minuman umum</a>.
-            </p>
+            <p>Jumlah alkohol bergantung pada volume dan kadar alkohol minuman. Di sini satu unit setara dengan 10 g alkohol murni. Acuannya bisa berbeda di tiap negara.</p>
         
         </div>
     </section>
 
     <section class="how-it-works">
         <div class="container narrow">
-            <div class="feature">
-                <h2 class="feature-title">Apa itu unit alkohol?</h2>
-                <p class="feature-text">
-                    Mindrink memakai acuan 10 g alkohol murni per unit untuk membandingkan minuman. Definisi minuman standar dapat berbeda menurut negara.
-                </p>
-                <p style="font-size: 20px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small); text-align: center;">
-                    1 unit = 10 gram alkohol murni
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    Ini memudahkan membandingkan minuman apa pun — bir, anggur, atau spirit — pada skala yang sama.
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    Untuk menghitung unit 10 g, masukkan kadar alkohol sebagai angka (misalnya, 5 untuk 5%):
-                </p>
-                <p style="font-size: 18px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small);">
-                    Unit 10 g = (Volume dalam ml × (kadar alkohol (%) ÷ 100) × 0,789) ÷ 10
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    <strong>Kenapa 0,789?</strong><br>
-                    Karena etanol memiliki berat 0,789 g/ml, sehingga volume cairan diubah menjadi gram alkohol.
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    <strong>Jangan khawatir — Mindrink menghitungnya secara otomatis.</strong><br>
-                    Untuk minuman tertentu, gunakan <a href="/id/alcohol-unit-calculator/">kalkulator unit alkohol</a> dengan memasukkan volume dan kadar alkoholnya.<br>
-                    Berikut contoh yang jelas agar kamu bisa membandingkan minuman.
+            <div class="feature guide-examples">
+                <h2 class="feature-title">Empat contoh takaran</h2>
+                <dl class="guide-servings">
+                    <div><dt>Bir <small>568 mL · 5%</small></dt><dd>≈ 2,2 unit</dd></div>
+                    <div><dt>Anggur <small>175 mL · 12%</small></dt><dd>≈ 1,7 unit</dd></div>
+                    <div><dt>Spirit <small>25 mL · 40%</small></dt><dd>≈ 0,8 unit</dd></div>
+                    <div><dt>Koktail <small>150 mL · 15%</small></dt><dd>≈ 1,8 unit</dd></div>
+                </dl>
+                <p class="guide-links">
+                    <a href="/id/alcohol-unit-calculator/">Hitung alkohol dalam minumanmu</a>
+                    <a href="/id/alcohol-units.html">Takaran lainnya</a>
                 </p>
             </div>
+            <details class="guide-method">
+                <summary>Cara menghitung unit</summary>
+                <div class="feature">
+                    <h2 class="feature-title">Apa itu unit alkohol?</h2>
+                    <p class="feature-text">
+                        Mindrink memakai acuan 10 g alkohol murni per unit untuk membandingkan minuman. Definisi minuman standar dapat berbeda menurut negara.
+                    </p>
+                    <p style="font-size: 20px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small); text-align: center;">
+                        1 unit = 10 gram alkohol murni
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px;">
+                        Ini memudahkan membandingkan minuman apa pun — bir, anggur, atau spirit — pada skala yang sama.
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px;">
+                        Untuk menghitung unit 10 g, masukkan kadar alkohol sebagai angka (misalnya, 5 untuk 5%):
+                    </p>
+                    <p style="font-size: 18px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small);">
+                        Unit 10 g = (Volume dalam ml × (kadar alkohol (%) ÷ 100) × 0,789) ÷ 10
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px;">
+                        <strong>Kenapa 0,789?</strong><br>
+                        Karena etanol memiliki berat 0,789 g/ml, sehingga volume cairan diubah menjadi gram alkohol.
+                    </p>
 
-            <div class="feature" style="margin-top: 32px;">
-                <h2 class="feature-title">🍺 Contoh (dengan 1 unit = 10 g etanol)</h2>
-                
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">Bir</h3>
-                <p class="feature-text">
-                    Satu pint (568 ml) dengan 5% alkohol<br>
-                    = 568 × 0,05 × 0,789 ÷ 10<br>
-                    ≈ <strong>2,2 unit</strong>
-                </p>
+                </div>
 
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍷 Anggur</h3>
-                <p class="feature-text">
-                    Segelas sedang (175 ml) dengan 12% alkohol<br>
-                    = 175 × 0,12 × 0,789 ÷ 10<br>
-                    ≈ <strong>1,7 unit</strong>
-                </p>
+                <div class="feature" style="margin-top: 32px;">
+                    <h2 class="feature-title">🍺 Contoh (dengan 1 unit = 10 g etanol)</h2>
 
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🥃 Spirit</h3>
-                <p class="feature-text">
-                    Satu takaran standar (25 ml) dengan 40% alkohol<br>
-                    = 25 × 0,40 × 0,789 ÷ 10<br>
-                    ≈ <strong>0,8 unit</strong>
-                </p>
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">Bir</h3>
+                    <p class="feature-text">
+                        Satu pint (568 ml) dengan 5% alkohol<br>
+                        = 568 × 0,05 × 0,789 ÷ 10<br>
+                        ≈ <strong>2,2 unit</strong>
+                    </p>
 
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍸 Koktail</h3>
-                <p class="feature-text">
-                    Satu margarita (150 ml) dengan 15% alkohol (bisa sangat bervariasi)<br>
-                    = 150 × 0,15 × 0,789 ÷ 10<br>
-                    ≈ <strong>1,8 unit</strong>
-                </p>
-                <p class="feature-text" style="margin-top: 16px; font-style: italic;">
-                    Dalam praktiknya, koktail sering berisi 2–3 takaran spirit, sehingga unit sebenarnya bisa jauh lebih tinggi daripada yang terlihat di menu.
-                </p>
-            </div>
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍷 Anggur</h3>
+                    <p class="feature-text">
+                        Segelas sedang (175 ml) dengan 12% alkohol<br>
+                        = 175 × 0,12 × 0,789 ÷ 10<br>
+                        ≈ <strong>1,7 unit</strong>
+                    </p>
+
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🥃 Spirit</h3>
+                    <p class="feature-text">
+                        Satu takaran standar (25 ml) dengan 40% alkohol<br>
+                        = 25 × 0,40 × 0,789 ÷ 10<br>
+                        ≈ <strong>0,8 unit</strong>
+                    </p>
+
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍸 Koktail</h3>
+                    <p class="feature-text">
+                        Satu margarita (150 ml) dengan 15% alkohol (bisa sangat bervariasi)<br>
+                        = 150 × 0,15 × 0,789 ÷ 10<br>
+                        ≈ <strong>1,8 unit</strong>
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px; font-style: italic;">
+                        Dalam praktiknya, koktail sering berisi 2–3 takaran spirit, sehingga unit sebenarnya bisa jauh lebih tinggi daripada yang terlihat di menu.
+                    </p>
+                </div>
+            </details>
 
             <div class="feature" style="margin-top: 32px;">
                 <h2 class="feature-title">🎯 Mengapa Mindrink menggunakan unit, bukan “minuman”</h2>

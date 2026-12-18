@@ -107,6 +107,8 @@
             location.replace('https:' + window.location.href.substring(window.location.protocol.length));
         }
     </script>
+    <link rel="stylesheet" href="/assets/blog/guide-navigation.css?v=20261218">
+    <script defer src="/scripts/guide-navigation.js?v=20261218"></script>
 </head>
 <body class="article-page">
     <!-- Sticky Header -->
@@ -146,93 +148,115 @@
 
     <main>
     <!-- Breadcrumb -->
-    <section class="philosophy" style="padding: 40px 20px 20px;">
+    <section class="philosophy guide-head">
         <div class="container narrow">
             <nav class="breadcrumbs">
                 <a href="/de/discover/" class="footer-link">Entdecken</a>
-                <span> › </span>
+                <span aria-hidden="true">›</span>
                 <a href="/de/blog/" class="footer-link">Blog</a>
-                <span> › </span>
-                <span style="color: var(--text-light);">Was ist eigentlich ein „Drink“?</span>
+                <details class="guide-menu">
+                    <summary>Ratgeber 3 / 9</summary>
+                    <ol>
+                        <li><a href="/de/blog/how-much-alcohol-is-too-much-weekly-consumption.html">Wie viel ist zu viel?</a></li>
+                        <li><a href="/de/blog/how-alcohol-guidelines-are-created.html">Warum überall andere Grenzwerte?</a></li>
+                        <li><a href="/de/blog/what-counts-as-a-drink-alcohol-units.html" aria-current="page">Was ist eigentlich ein Glas?</a></li>
+                        <li><a href="/de/blog/am-i-drinking-too-much-without-judgment.html">Trinke ich zu viel?</a></li>
+                        <li><a href="/de/blog/should-i-worry-about-my-drinking-if-i-feel-fine.html">Mir geht’s gut. Muss ich mir Sorgen machen?</a></li>
+                        <li><a href="/de/blog/why-weekly-drinking-patterns-matter.html">Warum auf die Woche schauen?</a></li>
+                        <li><a href="/de/blog/occasional-vs-regular-drinking.html">Ab und zu, oder oft?</a></li>
+                        <li><a href="/de/blog/how-to-track-alcohol-consumption-without-rules.html">Wie notieren, ohne sich Regeln zu setzen?</a></li>
+                        <li><a href="/de/blog/best-alcohol-tracking-apps.html">Apps zum Erfassen des Alkoholkonsums vergleichen</a></li>
+                    </ol>
+                </details>
             </nav>
         </div>
     </section>
 
     <!-- Article Content -->
-    <section class="philosophy">
+    <section class="philosophy guide-hero">
         <div class="container narrow">
             <h1 class="page-title">Was ist eigentlich ein „Drink“? Alkoholeinheiten einfach erklärt</h1>
-            <p style="font-size: 18px; color: var(--text-light); line-height: 1.7; text-align: center; margin-top: 16px;">
-                Die Alkoholmenge hängt von Portionsgröße und Alkoholgehalt ab. Rechne die Beispiele Schritt für Schritt nach und vergleiche Gramm und Einheiten; für einen schnellen Überblick gibt es die <a href="/de/alcohol-units.html">Getränketabelle</a>.
-            </p>
+            <p>Die Alkoholmenge hängt von Größe und Stärke des Getränks ab. Hier entspricht eine Einheit 10 g reinem Alkohol. Je nach Land gelten andere Maße.</p>
         
         </div>
     </section>
 
     <section class="how-it-works">
         <div class="container narrow">
-            <div class="feature">
-                <h2 class="feature-title">Wie misst man Alkohol eigentlich? Die einfache Erklärung</h2>
-                <p class="feature-text">
-                    Mindrink verwendet 10 g reinen Alkohol pro Einheit als Vergleichsmaß. Nationale Definitionen eines Standardgetränks können davon abweichen.
-                </p>
-                <p style="font-size: 20px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small); text-align: center;">
-                    1 Einheit = 10 Gramm reiner Alkohol
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    Dadurch lassen sich alle Getränke — Bier, Wein oder Spirituosen — auf derselben Skala vergleichen.
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    Für 10-g-Einheiten gibst du den Alkoholgehalt als Prozentzahl ein (zum Beispiel 5 für 5 %):
-                </p>
-                <p style="font-size: 18px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small);">
-                    10-g-Einheiten = (Volumen in ml × (Alkoholgehalt (%) ÷ 100) × 0,789) ÷ 10
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    <strong>Warum 0,789?</strong><br>
-                    Ganz einfach: Alkohol (Ethanol) ist leichter als Wasser. Diese Zahl hilft, die Menge in Millilitern in Gramm reinen Alkohol umzurechnen – damit alles fair verglichen werden kann.
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    <strong>Keine Angst vor Mathe: Mindrink rechnet das alles automatisch für dich aus – du musst nur dein Getränk eingeben!</strong><br>
-                    Für eine konkrete Menge nutze den <a href="/de/alcohol-unit-calculator/">Rechner für Alkoholeinheiten</a>. Die kurze Definition steht in <a href="/de/alcohol-units.html">Was ist eine Alkoholeinheit?</a>.<br>
-                    Hier ein paar konkrete Beispiele, damit du siehst, wie viel Alkohol in typischen Getränken steckt:
+            <div class="feature guide-examples">
+                <h2 class="feature-title">Vier Beispiele für Getränke</h2>
+                <dl class="guide-servings">
+                    <div><dt>Bier <small>568 mL · 5%</small></dt><dd>≈ 2,2 Einheiten</dd></div>
+                    <div><dt>Wein <small>175 mL · 12%</small></dt><dd>≈ 1,7 Einheiten</dd></div>
+                    <div><dt>Spirituosen <small>25 mL · 40%</small></dt><dd>≈ 0,8 Einheiten</dd></div>
+                    <div><dt>Cocktail <small>150 mL · 15%</small></dt><dd>≈ 1,8 Einheiten</dd></div>
+                </dl>
+                <p class="guide-links">
+                    <a href="/de/alcohol-unit-calculator/">Eigenes Getränk berechnen</a>
+                    <a href="/de/alcohol-units.html">Weitere Portionsgrößen</a>
                 </p>
             </div>
+            <details class="guide-method">
+                <summary>So werden die Werte berechnet</summary>
+                <div class="feature">
+                    <h2 class="feature-title">Wie misst man Alkohol eigentlich? Die einfache Erklärung</h2>
+                    <p class="feature-text">
+                        Mindrink verwendet 10 g reinen Alkohol pro Einheit als Vergleichsmaß. Nationale Definitionen eines Standardgetränks können davon abweichen.
+                    </p>
+                    <p style="font-size: 20px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small); text-align: center;">
+                        1 Einheit = 10 Gramm reiner Alkohol
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px;">
+                        Dadurch lassen sich alle Getränke — Bier, Wein oder Spirituosen — auf derselben Skala vergleichen.
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px;">
+                        Für 10-g-Einheiten gibst du den Alkoholgehalt als Prozentzahl ein (zum Beispiel 5 für 5 %):
+                    </p>
+                    <p style="font-size: 18px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small);">
+                        10-g-Einheiten = (Volumen in ml × (Alkoholgehalt (%) ÷ 100) × 0,789) ÷ 10
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px;">
+                        <strong>Warum 0,789?</strong><br>
+                        Ganz einfach: Alkohol (Ethanol) ist leichter als Wasser. Diese Zahl hilft, die Menge in Millilitern in Gramm reinen Alkohol umzurechnen – damit alles fair verglichen werden kann.
+                    </p>
 
-            <div class="feature" style="margin-top: 32px;">
-                <h2 class="feature-title">🍺 Beispiele (mit 1 Einheit = 10 g Ethanol)</h2>
-                
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">Bier</h3>
-                <p class="feature-text">
-                    Ein Pint (568 ml) mit 5 % Vol.<br>
-                    = 568 × 0,05 × 0,789 ÷ 10<br>
-                    ≈ <strong>2,2 Einheiten</strong> (so viel Alkohol steckt wirklich drin!)
-                </p>
+                </div>
 
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍷 Wein</h3>
-                <p class="feature-text">
-                    Ein mittleres Glas (175 ml) mit 12 % Vol.<br>
-                    = 175 × 0,12 × 0,789 ÷ 10<br>
-                    ≈ <strong>1,7 Einheiten</strong>
-                </p>
+                <div class="feature" style="margin-top: 32px;">
+                    <h2 class="feature-title">🍺 Beispiele (mit 1 Einheit = 10 g Ethanol)</h2>
 
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🥃 Spirituosen</h3>
-                <p class="feature-text">
-                    Ein Standard‑Shot (25 ml) mit 40 % Vol.<br>
-                    = 25 × 0,40 × 0,789 ÷ 10<br>
-                    ≈ <strong>0,8 Einheiten</strong>
-                </p>
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">Bier</h3>
+                    <p class="feature-text">
+                        Ein Pint (568 ml) mit 5 % Vol.<br>
+                        = 568 × 0,05 × 0,789 ÷ 10<br>
+                        ≈ <strong>2,2 Einheiten</strong> (so viel Alkohol steckt wirklich drin!)
+                    </p>
 
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍸 Cocktail</h3>
-                <p class="feature-text">
-                    Eine Margarita (150 ml) mit 15 % Vol. (variiert stark)<br>
-                    = 150 × 0,15 × 0,789 ÷ 10<br>
-                    ≈ <strong>1,8 Einheiten</strong>
-                </p>
-                <p class="feature-text" style="margin-top: 16px; font-style: italic;">
-                    Achtung: In der Praxis haben Cocktails oft 2–3 Shots – die tatsächliche Alkoholmenge ist dann viel höher, als man denkt!
-                </p>
-            </div>
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍷 Wein</h3>
+                    <p class="feature-text">
+                        Ein mittleres Glas (175 ml) mit 12 % Vol.<br>
+                        = 175 × 0,12 × 0,789 ÷ 10<br>
+                        ≈ <strong>1,7 Einheiten</strong>
+                    </p>
+
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🥃 Spirituosen</h3>
+                    <p class="feature-text">
+                        Ein Standard‑Shot (25 ml) mit 40 % Vol.<br>
+                        = 25 × 0,40 × 0,789 ÷ 10<br>
+                        ≈ <strong>0,8 Einheiten</strong>
+                    </p>
+
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍸 Cocktail</h3>
+                    <p class="feature-text">
+                        Eine Margarita (150 ml) mit 15 % Vol. (variiert stark)<br>
+                        = 150 × 0,15 × 0,789 ÷ 10<br>
+                        ≈ <strong>1,8 Einheiten</strong>
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px; font-style: italic;">
+                        Achtung: In der Praxis haben Cocktails oft 2–3 Shots – die tatsächliche Alkoholmenge ist dann viel höher, als man denkt!
+                    </p>
+                </div>
+            </details>
 
             <div class="feature" style="margin-top: 32px;">
                 <h2 class="feature-title">🎯 Warum Mindrink Einheiten statt „Drinks“ verwendet</h2>

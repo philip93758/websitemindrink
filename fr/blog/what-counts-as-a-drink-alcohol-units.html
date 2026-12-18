@@ -107,6 +107,8 @@
             location.replace('https:' + window.location.href.substring(window.location.protocol.length));
         }
     </script>
+    <link rel="stylesheet" href="/assets/blog/guide-navigation.css?v=20261218">
+    <script defer src="/scripts/guide-navigation.js?v=20261218"></script>
 </head>
 <body class="article-page">
     <!-- Sticky Header -->
@@ -146,96 +148,118 @@
 
     <main>
     <!-- Breadcrumb -->
-    <section class="philosophy" style="padding: 40px 20px 20px;">
+    <section class="philosophy guide-head">
         <div class="container narrow">
             <nav class="breadcrumbs">
                 <a href="/fr/discover/" class="footer-link">Découvrir</a>
-                <span> › </span>
+                <span aria-hidden="true">›</span>
                 <a href="/fr/blog/" class="footer-link">Blog</a>
-                <span> › </span>
-                <span style="color: var(--text-light);">Qu’est-ce qui compte comme un verre ?</span>
+                <details class="guide-menu">
+                    <summary>Guide 3 / 9</summary>
+                    <ol>
+                        <li><a href="/fr/blog/how-much-alcohol-is-too-much-weekly-consumption.html">Combien, c’est trop ?</a></li>
+                        <li><a href="/fr/blog/how-alcohol-guidelines-are-created.html">Pourquoi ce n’est pas pareil partout ?</a></li>
+                        <li><a href="/fr/blog/what-counts-as-a-drink-alcohol-units.html" aria-current="page">Qu’est-ce qu’un verre, au juste ?</a></li>
+                        <li><a href="/fr/blog/am-i-drinking-too-much-without-judgment.html">Est-ce que je bois trop ?</a></li>
+                        <li><a href="/fr/blog/should-i-worry-about-my-drinking-if-i-feel-fine.html">Je me sens bien, je dois m’inquiéter ?</a></li>
+                        <li><a href="/fr/blog/why-weekly-drinking-patterns-matter.html">Pourquoi regarder la semaine ?</a></li>
+                        <li><a href="/fr/blog/occasional-vs-regular-drinking.html">De temps en temps, ou souvent ?</a></li>
+                        <li><a href="/fr/blog/how-to-track-alcohol-consumption-without-rules.html">Comment noter sans se fixer des règles ?</a></li>
+                        <li><a href="/fr/blog/best-alcohol-tracking-apps.html">Comparer les applis pour suivre sa consommation d’alcool</a></li>
+                    </ol>
+                </details>
             </nav>
         </div>
     </section>
 
     <!-- Article Content -->
-    <section class="philosophy">
+    <section class="philosophy guide-hero">
         <div class="container narrow">
             <h1 class="page-title">Un verre, une unité : comment s’y retrouver dans les mesures d’alcool ?</h1>
-            <p style="font-size: 18px; color: var(--text-light); line-height: 1.7; text-align: center; margin-top: 16px;">
-                La quantité d’alcool dépend du volume servi et du degré d’alcool. Suivez les exemples de calcul pour comparer grammes et unités ; pour un aperçu rapide, consultez le <a href="/fr/alcohol-units.html">tableau des boissons courantes</a>.
-            </p>
+            <p>La quantité d’alcool dépend du volume servi et du degré d’alcool. Ici, une unité correspond à 10 g d’alcool pur. La référence varie selon les pays.</p>
         
         </div>
     </section>
 
     <section class="how-it-works">
         <div class="container narrow">
-            <div class="feature">
-                <h2 class="feature-title">Qu’est-ce qu’une unité d’alcool ?</h2>
-                <p class="feature-text">
-                    Pour une même boisson, le nombre d’unités peut changer selon la définition utilisée dans chaque pays. Comprendre ces différences permet de comparer les quantités d’alcool.
-                </p>
-                <p class="feature-text">
-                    Mindrink utilise une unité de référence de 10 g d’alcool pur pour comparer les boissons. La définition d’un verre standard peut varier selon le pays.
-                </p>
-                <p style="font-size: 20px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small); text-align: center;">
-                    1 unité = 10 grammes d’alcool pur
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    Cela permet de comparer toutes les boissons (bière, vin, spiritueux) sur une même échelle.
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    Pour calculer les unités de 10 g, saisissez le degré d’alcool sous forme de nombre (par exemple, 5 pour 5 %) :
-                </p>
-                <p style="font-size: 18px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small);">
-                    Unités de 10 g = (Volume en ml × (degré d’alcool (%) ÷ 100) × 0,789) ÷ 10
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    <strong>Pourquoi 0,789 ?</strong><br>
-                    Parce que l’alcool (éthanol) est moins dense que l’eau : cette valeur permet de convertir le volume de la boisson en grammes d’alcool pur.
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    <strong>Pas d’inquiétude — Mindrink le calcule automatiquement.</strong><br>
-                    Pour une boisson précise, utilisez le <a href="/fr/alcohol-unit-calculator/">calculateur d’unités d’alcool</a> avec son volume et son degré d’alcool.<br>
-                    Voici des exemples clairs pour comparer les boissons.
+            <div class="feature guide-examples">
+                <h2 class="feature-title">Quatre exemples de verres</h2>
+                <dl class="guide-servings">
+                    <div><dt>Bière <small>568 mL · 5%</small></dt><dd>≈ 2,2 unités</dd></div>
+                    <div><dt>Vin <small>175 mL · 12%</small></dt><dd>≈ 1,7 unités</dd></div>
+                    <div><dt>Spiritueux <small>25 mL · 40%</small></dt><dd>≈ 0,8 unités</dd></div>
+                    <div><dt>Cocktail <small>150 mL · 15%</small></dt><dd>≈ 1,8 unités</dd></div>
+                </dl>
+                <p class="guide-links">
+                    <a href="/fr/alcohol-unit-calculator/">Calculer pour mon verre</a>
+                    <a href="/fr/alcohol-units.html">Autres formats de verre</a>
                 </p>
             </div>
+            <details class="guide-method">
+                <summary>Comment faire le calcul</summary>
+                <div class="feature">
+                    <h2 class="feature-title">Qu’est-ce qu’une unité d’alcool ?</h2>
+                    <p class="feature-text">
+                        Pour une même boisson, le nombre d’unités peut changer selon la définition utilisée dans chaque pays. Comprendre ces différences permet de comparer les quantités d’alcool.
+                    </p>
+                    <p class="feature-text">
+                        Mindrink utilise une unité de référence de 10 g d’alcool pur pour comparer les boissons. La définition d’un verre standard peut varier selon le pays.
+                    </p>
+                    <p style="font-size: 20px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small); text-align: center;">
+                        1 unité = 10 grammes d’alcool pur
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px;">
+                        Cela permet de comparer toutes les boissons (bière, vin, spiritueux) sur une même échelle.
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px;">
+                        Pour calculer les unités de 10 g, saisissez le degré d’alcool sous forme de nombre (par exemple, 5 pour 5 %) :
+                    </p>
+                    <p style="font-size: 18px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small);">
+                        Unités de 10 g = (Volume en ml × (degré d’alcool (%) ÷ 100) × 0,789) ÷ 10
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px;">
+                        <strong>Pourquoi 0,789 ?</strong><br>
+                        Parce que l’alcool (éthanol) est moins dense que l’eau : cette valeur permet de convertir le volume de la boisson en grammes d’alcool pur.
+                    </p>
 
-            <div class="feature" style="margin-top: 32px;">
-                <h2 class="feature-title">🍺 Exemples (avec 1 unité = 10 g d’éthanol)</h2>
-                
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">Bière</h3>
-                <p class="feature-text">
-                    Une pinte (568 ml) à 5 % d’alcool<br>
-                    = 568 × 0,05 × 0,789 ÷ 10<br>
-                    ≈ <strong>2,2 unités</strong>
-                </p>
+                </div>
 
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍷 Vin</h3>
-                <p class="feature-text">
-                    Un verre moyen (175 ml) à 12 % d’alcool<br>
-                    = 175 × 0,12 × 0,789 ÷ 10<br>
-                    ≈ <strong>1,7 unités</strong>
-                </p>
+                <div class="feature" style="margin-top: 32px;">
+                    <h2 class="feature-title">🍺 Exemples (avec 1 unité = 10 g d’éthanol)</h2>
 
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🥃 Spiritueux</h3>
-                <p class="feature-text">
-                    Un dose standard (25 ml) à 40 % d’alcool<br>
-                    = 25 × 0,40 × 0,789 ÷ 10<br>
-                    ≈ <strong>0,8 unités</strong>
-                </p>
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">Bière</h3>
+                    <p class="feature-text">
+                        Une pinte (568 ml) à 5 % d’alcool<br>
+                        = 568 × 0,05 × 0,789 ÷ 10<br>
+                        ≈ <strong>2,2 unités</strong>
+                    </p>
 
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍸 Cocktail</h3>
-                <p class="feature-text">
-                    Une margarita (150 ml) à 15 % d’alcool (variable)<br>
-                    = 150 × 0,15 × 0,789 ÷ 10<br>
-                    ≈ <strong>1,8 unités</strong>
-                </p>
-                <p class="feature-text" style="margin-top: 16px; font-style: italic;">
-                    En réalité, les cocktails contiennent souvent 2 à 3 doses d’alcool, donc leur teneur en unités peut être beaucoup plus élevée que ce que suggère notre exemple.
-                </p>
-            </div>
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍷 Vin</h3>
+                    <p class="feature-text">
+                        Un verre moyen (175 ml) à 12 % d’alcool<br>
+                        = 175 × 0,12 × 0,789 ÷ 10<br>
+                        ≈ <strong>1,7 unités</strong>
+                    </p>
+
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🥃 Spiritueux</h3>
+                    <p class="feature-text">
+                        Un dose standard (25 ml) à 40 % d’alcool<br>
+                        = 25 × 0,40 × 0,789 ÷ 10<br>
+                        ≈ <strong>0,8 unités</strong>
+                    </p>
+
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">🍸 Cocktail</h3>
+                    <p class="feature-text">
+                        Une margarita (150 ml) à 15 % d’alcool (variable)<br>
+                        = 150 × 0,15 × 0,789 ÷ 10<br>
+                        ≈ <strong>1,8 unités</strong>
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px; font-style: italic;">
+                        En réalité, les cocktails contiennent souvent 2 à 3 doses d’alcool, donc leur teneur en unités peut être beaucoup plus élevée que ce que suggère notre exemple.
+                    </p>
+                </div>
+            </details>
 
             <div class="feature" style="margin-top: 32px;">
                 <h2 class="feature-title">🎯 Pourquoi Mindrink utilise des unités plutôt que des « verres »</h2>

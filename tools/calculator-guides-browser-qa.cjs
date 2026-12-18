@@ -114,6 +114,14 @@ export default { init(token, options) { config = options; }, capture(event, prop
           await page.waitForFunction(() => window.__events.some(e => e.event === 'site_page_viewed'));
           const articleId = await page.evaluate(() => window.__events.find(e => e.event === 'site_page_viewed').properties.distinct_id);
           assert.notEqual(articleId, calculatorId, 'identifiers must reset between pages');
+          const actions = () => captured.filter(e =>
+            ['internal_navigation_clicked', 'app_store_clicked'].includes(e.event)).length;
+          const beforeToggle = actions();
+          for (const selector of ['.guide-menu summary', '.guide-method summary']) {
+            await page.locator(selector).click();
+            await page.locator(selector).click();
+          }
+          assert.equal(actions(), beforeToggle);
           assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
           await page.locator(`main a[href="${prefix}alcohol-units.html"]`).first().click();
           assert.equal(new URL(page.url()).pathname, prefix + 'alcohol-units.html');
@@ -123,6 +131,17 @@ export default { init(token, options) { config = options; }, capture(event, prop
           await page.locator('#total-add-row').click();
           await page.locator('[data-calculator-guide="weekly_patterns"]').click();
           assert.equal(new URL(page.url()).pathname, prefix + 'blog/why-weekly-drinking-patterns-matter.html');
+          const beforeJump = actions();
+          await page.locator('.guide-jump').click();
+          assert.equal(new URL(page.url()).hash, '#example-week');
+          assert.equal(actions(), beforeJump);
+          await page.locator('.guide-menu summary').click();
+          await page.locator('.guide-menu a').last().click();
+          assert.equal(new URL(page.url()).pathname, prefix + 'blog/best-alcohol-tracking-apps.html');
+          assert.equal(actions(), beforeJump + 1);
+          await page.locator('.guide-jump').click();
+          assert.equal(new URL(page.url()).hash, '#app-options');
+          assert.equal(actions(), beforeJump + 1);
         } finally { await context.close(); }
       });
     }

@@ -77,6 +77,8 @@
             location.replace('https:' + window.location.href.substring(window.location.protocol.length));
         }
     </script>
+    <link rel="stylesheet" href="/assets/blog/guide-navigation.css?v=20261218">
+    <script defer src="/scripts/guide-navigation.js?v=20261218"></script>
 </head>
 <body class="article-page">
     <header class="header">
@@ -114,91 +116,113 @@
     </header>
 
     <main>
-    <section class="philosophy" style="padding: 40px 20px 20px;">
+    <section class="philosophy guide-head">
         <div class="container narrow">
             <nav class="breadcrumbs">
                 <a href="/ja/discover/" class="footer-link">ガイド</a>
-                <span> › </span>
+                <span aria-hidden="true">›</span>
                 <a href="/ja/blog/" class="footer-link">ブログ</a>
-                <span> › </span>
-                <span style="color: var(--text-light);">1杯はどのくらい？</span>
+                <details class="guide-menu">
+                    <summary>ガイド 3 / 9</summary>
+                    <ol>
+                        <li><a href="/ja/blog/how-much-alcohol-is-too-much-weekly-consumption.html">どのくらいが飲みすぎ？</a></li>
+                        <li><a href="/ja/blog/how-alcohol-guidelines-are-created.html">なぜ国によって目安が違う？</a></li>
+                        <li><a href="/ja/blog/what-counts-as-a-drink-alcohol-units.html" aria-current="page">1杯って、どれくらい？</a></li>
+                        <li><a href="/ja/blog/am-i-drinking-too-much-without-judgment.html">飲みすぎている？</a></li>
+                        <li><a href="/ja/blog/should-i-worry-about-my-drinking-if-i-feel-fine.html">体調はいい。それでも気になる？</a></li>
+                        <li><a href="/ja/blog/why-weekly-drinking-patterns-matter.html">なぜ週で見る？</a></li>
+                        <li><a href="/ja/blog/occasional-vs-regular-drinking.html">たまに飲むのと、よく飲むのと</a></li>
+                        <li><a href="/ja/blog/how-to-track-alcohol-consumption-without-rules.html">ルールなしで、どう残す？</a></li>
+                        <li><a href="/ja/blog/best-alcohol-tracking-apps.html">飲酒記録アプリを比較する</a></li>
+                    </ol>
+                </details>
             </nav>
         </div>
     </section>
 
-    <section class="philosophy">
+    <section class="philosophy guide-hero">
         <div class="container narrow">
             <h1 class="page-title">1杯はどのくらい？純アルコール量とドリンクを理解する</h1>
-            <p style="font-size: 18px; color: var(--text-light); line-height: 1.7; text-align: center; margin-top: 16px;">
-                お酒に含まれる純アルコール量は、容量とアルコール度数で変わります。計算例でグラムとドリンク（10 g）への換算を確認し、すぐに目安を知りたい場合は<a href="/ja/alcohol-units.html">主なお酒の早見表</a>をご覧ください。
-            </p>
+            <p>純アルコール量は、お酒の量と度数で決まります。ここでは純アルコール10 gを1ドリンクとして比べます。国によって基準は異なります。</p>
         </div>
     </section>
 
     <section class="how-it-works">
         <div class="container narrow">
-            <div class="feature">
-                <h2 class="feature-title">純アルコール量とドリンクとは？</h2>
-                <p class="feature-text">
-                    Mindrinkは、純アルコール10 gを1ドリンクとしてお酒を比較します。<a href="https://kennet.mhlw.go.jp/information/information/alcohol/a-02-001.html">厚生労働省 e-ヘルスネット「飲酒量の単位」</a>では、10 gのドリンクと、従来の「1単位」（約20 g）を区別しています。日本の飲酒量が一律に20 gの標準ドリンクで表されるわけではありません。
-                </p>
-                <p style="font-size: 20px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small); text-align: center;">
-                    1ドリンク = 純アルコール10 g
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    ビール、日本酒、焼酎、缶チューハイも同じ基準で比べられます。「1合」は容量180 mlを表し、純アルコール量は度数で変わります。1杯・1本・1合が、いつも1ドリンクや1単位になるわけではありません。
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    ドリンク（10 g）を計算するには、アルコール度数を数値で入力します（5%なら5）：
-                </p>
-                <p style="font-size: 18px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small);">
-                    ドリンク（10 g） = (容量（ml） × (アルコール度数（%） ÷ 100) × 0.789) ÷ 10
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    <strong>なぜ0.789なのか？</strong><br>
-                    Mindrinkはエタノールの密度0.789 g/mlを使い、アルコールの体積を重さに換算します。<a href="https://www.mhlw.go.jp/stf/newpage_38541.html">厚生労働省「健康に配慮した飲酒に関するガイドライン」</a>では概算に0.8を使うため、ビール500 ml・5%は20 gと示されます。0.789では19.725 gとなります。以下の例は0.789で計算し、ドリンク数を小数第1位に丸めています。
-                </p>
-                <p class="feature-text" style="margin-top: 16px;">
-                    <strong>容量と度数を入力すれば、計算機で確認できます。</strong><br>
-                    具体的な飲み物については、容量とアルコール度数を<a href="/ja/alcohol-unit-calculator/">純アルコール量計算機</a>に入力して比較できます。<br>
-                    ただし、お酒ごとの違いがイメージできるように、具体的な例をご紹介します。
+            <div class="feature guide-examples">
+                <h2 class="feature-title">4種類のお酒で比べる</h2>
+                <dl class="guide-servings">
+                    <div><dt>ビール <small>500 mL · 5%</small></dt><dd>≈ 2.0ドリンク</dd></div>
+                    <div><dt>日本酒 <small>180 mL · 15%</small></dt><dd>≈ 2.1ドリンク</dd></div>
+                    <div><dt>焼酎 <small>100 mL · 25%</small></dt><dd>≈ 2.0ドリンク</dd></div>
+                    <div><dt>缶チューハイ <small>350 mL · 7%</small></dt><dd>≈ 1.9ドリンク</dd></div>
+                </dl>
+                <p class="guide-links">
+                    <a href="/ja/alcohol-unit-calculator/">自分のお酒で計算する</a>
+                    <a href="/ja/alcohol-units.html">ほかの量で比べる</a>
                 </p>
             </div>
+            <details class="guide-method">
+                <summary>計算方法を見る</summary>
+                <div class="feature">
+                    <h2 class="feature-title">純アルコール量とドリンクとは？</h2>
+                    <p class="feature-text">
+                        Mindrinkは、純アルコール10 gを1ドリンクとしてお酒を比較します。<a href="https://kennet.mhlw.go.jp/information/information/alcohol/a-02-001.html">厚生労働省 e-ヘルスネット「飲酒量の単位」</a>では、10 gのドリンクと、従来の「1単位」（約20 g）を区別しています。日本の飲酒量が一律に20 gの標準ドリンクで表されるわけではありません。
+                    </p>
+                    <p style="font-size: 20px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small); text-align: center;">
+                        1ドリンク = 純アルコール10 g
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px;">
+                        ビール、日本酒、焼酎、缶チューハイも同じ基準で比べられます。「1合」は容量180 mlを表し、純アルコール量は度数で変わります。1杯・1本・1合が、いつも1ドリンクや1単位になるわけではありません。
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px;">
+                        ドリンク（10 g）を計算するには、アルコール度数を数値で入力します（5%なら5）：
+                    </p>
+                    <p style="font-size: 18px; font-weight: 600; color: var(--text-dark); margin: 24px 0; padding: 16px; background: var(--soft-amber-bg); border-radius: var(--border-radius-small);">
+                        ドリンク（10 g） = (容量（ml） × (アルコール度数（%） ÷ 100) × 0.789) ÷ 10
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px;">
+                        <strong>なぜ0.789なのか？</strong><br>
+                        Mindrinkはエタノールの密度0.789 g/mlを使い、アルコールの体積を重さに換算します。<a href="https://www.mhlw.go.jp/stf/newpage_38541.html">厚生労働省「健康に配慮した飲酒に関するガイドライン」</a>では概算に0.8を使うため、ビール500 ml・5%は20 gと示されます。0.789では19.725 gとなります。以下の例は0.789で計算し、ドリンク数を小数第1位に丸めています。
+                    </p>
 
-            <div class="feature" style="margin-top: 32px;">
-                <h2 class="feature-title">🍺 具体例（1ドリンク = 純アルコール10 g）</h2>
-                
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">ビール</h3>
-                <p class="feature-text">
-                    500 ml、アルコール度数5%の場合（純アルコール19.725 g）<br>
-                    = 500 × 0.05 × 0.789 ÷ 10<br>
-                    ≈ <strong>2.0ドリンク</strong>
-                </p>
+                </div>
 
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">日本酒</h3>
-                <p class="feature-text">
-                    1合（180 ml）、アルコール度数15%の場合（純アルコール21.303 g）<br>
-                    = 180 × 0.15 × 0.789 ÷ 10<br>
-                    ≈ <strong>2.1ドリンク</strong>
-                </p>
+                <div class="feature" style="margin-top: 32px;">
+                    <h2 class="feature-title">🍺 具体例（1ドリンク = 純アルコール10 g）</h2>
 
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">焼酎</h3>
-                <p class="feature-text">
-                    100 ml、アルコール度数25%の場合（水などで割る前）（純アルコール19.725 g）<br>
-                    = 100 × 0.25 × 0.789 ÷ 10<br>
-                    ≈ <strong>2.0ドリンク</strong>
-                </p>
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">ビール</h3>
+                    <p class="feature-text">
+                        500 ml、アルコール度数5%の場合（純アルコール19.725 g）<br>
+                        = 500 × 0.05 × 0.789 ÷ 10<br>
+                        ≈ <strong>2.0ドリンク</strong>
+                    </p>
 
-                <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">缶チューハイ</h3>
-                <p class="feature-text">
-                    350 ml、アルコール度数7%の場合（純アルコール19.3305 g）<br>
-                    = 350 × 0.07 × 0.789 ÷ 10<br>
-                    ≈ <strong>1.9ドリンク</strong>
-                </p>
-                <p class="feature-text" style="margin-top: 16px; font-style: italic;">
-                    同じ缶チューハイでも、500 ml・9%なら純アルコール35.505 g、約3.6ドリンクです。商品のラベルで容量と度数を確認しましょう。<a href="https://kenko-station.metro.tokyo.lg.jp/category3/kenkozukuri/inshu/">東京都「とうきょう健康ステーション」の飲酒情報</a>でも日本酒・焼酎・缶チューハイの容量と度数を使って計算できます。
-                </p>
-            </div>
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">日本酒</h3>
+                    <p class="feature-text">
+                        1合（180 ml）、アルコール度数15%の場合（純アルコール21.303 g）<br>
+                        = 180 × 0.15 × 0.789 ÷ 10<br>
+                        ≈ <strong>2.1ドリンク</strong>
+                    </p>
+
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">焼酎</h3>
+                    <p class="feature-text">
+                        100 ml、アルコール度数25%の場合（水などで割る前）（純アルコール19.725 g）<br>
+                        = 100 × 0.25 × 0.789 ÷ 10<br>
+                        ≈ <strong>2.0ドリンク</strong>
+                    </p>
+
+                    <h3 class="feature-title" style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">缶チューハイ</h3>
+                    <p class="feature-text">
+                        350 ml、アルコール度数7%の場合（純アルコール19.3305 g）<br>
+                        = 350 × 0.07 × 0.789 ÷ 10<br>
+                        ≈ <strong>1.9ドリンク</strong>
+                    </p>
+                    <p class="feature-text" style="margin-top: 16px; font-style: italic;">
+                        同じ缶チューハイでも、500 ml・9%なら純アルコール35.505 g、約3.6ドリンクです。商品のラベルで容量と度数を確認しましょう。<a href="https://kenko-station.metro.tokyo.lg.jp/category3/kenkozukuri/inshu/">東京都「とうきょう健康ステーション」の飲酒情報</a>でも日本酒・焼酎・缶チューハイの容量と度数を使って計算できます。
+                    </p>
+                </div>
+            </details>
 
             <div class="feature" style="margin-top: 32px;">
                 <h2 class="feature-title">🎯 Mindrinkが「杯」だけで飲酒量を比べない理由</h2>
