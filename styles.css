@@ -287,6 +287,14 @@ body {
         visibility: visible;
     }
 
+    /* Let readers reach every language when the expanded menu exceeds the viewport. */
+    :is(.science-page, .history-japan-page) .nav.active {
+        max-height: calc(100vh - 61px);
+        max-height: calc(100dvh - 61px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
     .nav-link {
         font-size: 16px;
         padding: 12px 0;
@@ -2666,6 +2674,42 @@ body.history-article-page {
     line-height: 0;
     text-decoration: none;
     vertical-align: super;
+}
+
+.history-japan-page .citation-group {
+    white-space: nowrap;
+}
+
+.history-japan-page .history-copy blockquote {
+    margin: 1.8em 0;
+    padding-inline-start: clamp(1rem, 3vw, 1.6rem);
+    border-inline-start: 2px solid #aa7348;
+}
+
+.history-japan-page .history-copy blockquote p {
+    margin: 0;
+    font: italic 1.16em/1.65 Georgia, 'Times New Roman', serif;
+}
+
+.history-japan-page .history-copy blockquote:lang(ja) p {
+    font-family: 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+    font-style: normal;
+    line-height: 1.9;
+}
+
+.history-japan-page .history-figure img {
+    /* A border inside the aspect-ratio box squeezes the wide scroll on small screens. */
+    border: 0;
+    outline: 1px solid #dedad3;
+    outline-offset: -1px;
+}
+
+.history-japan-page .history-image-credit {
+    overflow-wrap: anywhere;
+}
+
+.history-japan-page .history-references li::marker {
+    content: '[' counter(list-item) '] ';
 }
 
 .history-evidence-note,

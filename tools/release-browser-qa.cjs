@@ -11,6 +11,11 @@ const root = resolve(__dirname, '..');
 const origin = 'http://127.0.0.1:4175';
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'};
 const locales = ['en','de','es','fr','id','it','ja','pt'];
+const historyArticles = [
+  'who-invented-alcohol.html', 'mesopotamia-beer-written-records.html',
+  'egypt-drinking-with-the-gods.html', 'greece-wine-and-the-human-mind.html',
+  'japan-and-the-shared-cup.html',
+];
 const calculatorMenuLabels = {
   en:'Toggle menu', de:'Menü öffnen', es:'Abrir menú', fr:'Afficher le menu',
   id:'Buka menu', it:'Apri menu', ja:'メニューを開く', pt:'Abrir menu',
@@ -185,7 +190,7 @@ async function checkNativeHomepageZoom() {
         assert.ok(await page.locator('#edit-drink').isHidden());
         assert.ok(await page.locator('#total-add-row').isEnabled());
       });
-      for (const slug of ['who-invented-alcohol.html','mesopotamia-beer-written-records.html','egypt-drinking-with-the-gods.html','greece-wine-and-the-human-mind.html']) {
+      for (const slug of historyArticles) {
         for (const width of [320,390,768,1280]) await check(`${locale}/${slug}/${width}: cold citation and image stability`, async () => {
           await page.setViewportSize({width,height:844});
           await page.goto(origin + prefix + 'science/' + slug);
@@ -228,9 +233,9 @@ async function checkNativeHomepageZoom() {
         assert.equal(await paragraphs.count(), 2);
         assert.equal(await intro.locator('.science-history-question').count(), 1);
         assert.equal(await page.locator('.science-episode-card').count(), 11);
-        assert.equal(await page.locator('.science-episode-card[data-status="forthcoming"]').count(), 7);
+        assert.equal(await page.locator('.science-episode-card[data-status="forthcoming"]').count(), 11 - historyArticles.length);
         assert.equal(await page.locator('.science-episode-card[data-status="forthcoming"] a').count(), 0);
-        assert.equal(await page.locator('.science-episode-card .science-card-link').count(), 4);
+        assert.equal(await page.locator('.science-episode-card .science-card-link').count(), historyArticles.length);
         assert.equal(await page.locator('h1').count(), 1);
         const layout = await page.evaluate(() => {
           const intro = document.querySelector('.science-history-intro');
@@ -260,7 +265,7 @@ async function checkNativeHomepageZoom() {
           await page.locator('.science-primary-link').click();
           assert.equal(new URL(page.url()).pathname, prefix+'methodology.html');
           await page.goto(origin+prefix+'science/');
-          for (const [index, slug] of ['who-invented-alcohol.html','mesopotamia-beer-written-records.html','egypt-drinking-with-the-gods.html','greece-wine-and-the-human-mind.html'].entries()) {
+          for (const [index, slug] of historyArticles.entries()) {
             await page.locator('.science-card-link').nth(index).click();
             assert.equal(new URL(page.url()).pathname, prefix+'science/'+slug);
             await page.goto(origin+prefix+'science/');

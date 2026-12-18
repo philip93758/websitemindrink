@@ -116,7 +116,7 @@ source files untouched and serves preview pages with noindex and no analytics.
 The image-free article uses the existing History layout without assigning a
 publication date.
 
-For Episode 1.7, run `node tools/history-japan-preview.mjs "<Japan handoff>" "<China handoff>" "<Rome handoff>" "<Japan images>" "<China images>" [port]`.
+For a separate in-memory comparison of Episode 1.7 with its sources, run `node tools/history-japan-preview.mjs "<Japan handoff>" "<China handoff>" "<Rome handoff>" "<Japan images>" "<China images>" [port]`.
 Use the same China and Rome directories as the Episode 1.6 preview. Keep all
 handoffs and image directories outside the public checkout. Save the three
 original responses from the `image` URLs in `japanFigures` as `senju.jpg`,
@@ -180,10 +180,16 @@ npm test
 - The new article has no source illustrations and no publication date has been assigned. Do not copy Egypt imagery or invent a date. At release, align publication metadata with the authorized release date. Update sitemap `lastmod` for meaningful page changes.
 - The Episode 1.3 importer preserves an existing forward link; the season overview importer preserves the Episode 1.4 link and the selected overview wording. Run their `--check` commands and browser QA after navigation changes.
 
+### Episode 1.7 — Japan
+
+- The eight static routes use `science/japan-and-the-shared-cup.html` and share the three credited images in `assets/science/history/episode-1-7/`. Run `python tools/preview-site.py` to review the actual site without private source files. The separate in-memory overlay above still links to the China draft.
+- The static pages link back to the latest available article, Episode 1.4, and the localized hub. Revisit the series links when 1.5 and 1.6 have static routes. Preserve the localized article H1 as the Episode 1.7 card title. The original season headings are provisional.
+- `tests/history-episode17.test.js` checks the selected text, captions, sources, images, navigation and metadata without access to the private handoff. The handoff still requires editorial approval before publication. Use the authorized release date for publication metadata, never a draft date.
+
 ### History-series overview on the science hubs
 
 - The selected eight-language season overview is in Atrium's `docs/marketing/Content/History series/season-1/`: `season-1.en.md` and the explicitly named dated V2 files for the other seven languages. Read the actual workspace files, not Git snapshots. Do not rewrite them or edit Atrium as part of the website import.
-- Run `npm run science:overview:sync -- "../mindrink-atrium/docs/marketing/Content/History series/season-1"` and add `--check` for read-only comparison. The importer validates all eight editions before writing and preserves same-language links to the four prepared article routes. Episodes 1.5–1.11 use the source's localized forthcoming labels and have no links. A route in the checkout does not establish publication or editorial approval. Review each locale's status and deliberately update the importer when another episode is published.
+- Run `npm run science:overview:sync -- "../mindrink-atrium/docs/marketing/Content/History series/season-1"` and add `--check` for read-only comparison. The importer validates all eight editions before writing and preserves same-language links to Episodes 1.1–1.4 and 1.7. Episodes 1.5, 1.6 and 1.8–1.11 use the source's localized forthcoming labels and have no links. A route in the checkout does not establish publication or editorial approval. Review each locale's status and deliberately update the importer when another episode is published.
 - `tests/science-hub.test.js` reconstructs all eleven episodes from each hub and compares source hashes, including the selected German and Italian working-copy edits. Update hashes only after independently checking the intended source. Episode 1.2 and 1.3 importers retain existing overview cards so article updates cannot silently replace their editorial text.
 - Keep methodology prominent above the overview and preserve hub metadata, canonicals, hreflang and localized destinations. Run `sitemap:update`, episode source checks and browser QA after changes. Refresh both hub stylesheet URLs together when changing overview styling; browser QA covers 320/390/768/1280 px and same-language article journeys.
 

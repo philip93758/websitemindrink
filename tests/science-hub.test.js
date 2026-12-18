@@ -64,17 +64,18 @@ test('turns the English Science route into a real hub', () => {
   assert.ok(hub.indexOf('science-methodology') < hub.indexOf('science-history-series'));
 });
 
-// SHA-256 of each selected season overview after CRLF normalization and trim.
+// SHA-256 of each selected season overview with the final Japan H1 replacing
+// its provisional title, after CRLF normalization and trim.
 // Reconstruct the whole source from the rendered hub without requiring Atrium in CI.
 for (const [locale, approvedHash] of Object.entries({
-  en: 'a3749bf653aa475933ef316cde2c5eca873fe05591970b171c38c17c5b539f2a',
-  de: '02c88b3df21f3531dc204ee856f8d05076440f6294d47e351c2b53db532f756f',
-  es: '6b13ef5e053306b950e2dda4bc00d28674cbb280fac279db6f6c6969778738f7',
-  fr: 'dd011aa459dda4e01c5963987d5c4efe68654a4bdbad64011e34dcc73a12019d',
-  id: 'ca3e8d6398f6638c83f36edd99b0e93395e2bd465334e746978ebe000d2184ea',
-  it: 'b9d7caddc1704037b93d1b8f957c71a678a24eb1cde0768ddf5b93b799e69fd9',
-  ja: 'f53ee27349d04153f962c9b3e6e095dd490de0780d311340d01de77da53f05a0',
-  pt: 'd6c2fa23953ba8288f615a4120d3d6a2e993e005baf22a6423725af5d44750f6',
+  en: '700e6ffd2bd0055bef367364f673374f6bd0a13eb2e0d54c718d17a48e57395e',
+  de: 'a8108da741ab5cd3f738c37030173108d89fa86553583de9d9b503063f5c04c5',
+  es: '51ea2eed6d910b2aff33cad8060614e1fc175c9942f0321ffb15132774933b9d',
+  fr: '924d756eeee8d8d7712893ee7b71144759288343d0bda12ed7a3bf0a82fb053c',
+  id: '8a3abf79c86e4e52766a0ad7a9460906919ff8c546af5fc36abac024e88d1b81',
+  it: '3553e07deb83ce41074c242e5beb27b6b7f8e56ee5bcb311abf4d74eb45185a9',
+  ja: '8fd5dee3fba7a540c4059383cfffef9b4568cdba4fc2ff587515514f9e2f0425',
+  pt: 'b4462e9e48c2ab5b788467170c65e8cc4d8411264d30d06598005810ec87c70a',
 })) {
   test(`${locale} science hub preserves the selected eleven-episode overview`, () => {
     const prefix = locale === 'en' ? '' : `${locale}/`;
@@ -87,17 +88,17 @@ for (const [locale, approvedHash] of Object.entries({
     const cards = [...hub.matchAll(/<article class="science-episode-card"(?: data-status="forthcoming")?>[\s\S]*?<\/article>/g)].map(match => match[0]);
     assert.equal(cards.length, 11);
     const blocks = [`# ${title}`, `**${question}**`, introduction];
-    const slugs = ['who-invented-alcohol.html', 'mesopotamia-beer-written-records.html', 'egypt-drinking-with-the-gods.html', 'greece-wine-and-the-human-mind.html'];
+    const slugs = ['who-invented-alcohol.html', 'mesopotamia-beer-written-records.html', 'egypt-drinking-with-the-gods.html', 'greece-wine-and-the-human-mind.html', null, null, 'japan-and-the-shared-cup.html'];
     cards.forEach((card, index) => {
       const label = card.match(/<p class="science-card-label">([^<]+)<\/p>/)[1];
       const heading = card.match(/<h3>([^<]+)<\/h3>/)[1];
       const description = card.match(/<h3>[^<]+<\/h3>\s*<p>([^<]+)<\/p>/)[1];
       assert.match(label, new RegExp(`1\\.${index + 1}(?!\\d)`));
       blocks.push(`### ${label} — ${heading}`, description);
-      if (index < 4) {
+      if (slugs[index]) {
         assert.ok(card.includes(`class="science-card-link" href="/${prefix}science/${slugs[index]}"`));
         assert.doesNotMatch(card, /data-status="forthcoming"|science-episode-status/);
-        if (index === 3) blocks.push(`*${ORIGINAL_FORTHCOMING[locale]}*`);
+        if (index >= 3) blocks.push(`*${ORIGINAL_FORTHCOMING[locale]}*`);
       } else {
         assert.match(card, /data-status="forthcoming"/);
         assert.doesNotMatch(card, /<a\b/);
@@ -111,7 +112,7 @@ for (const [locale, approvedHash] of Object.entries({
     for (const slug of ['who-invented-alcohol.html', 'mesopotamia-beer-written-records.html', 'egypt-drinking-with-the-gods.html']) {
       assert.ok(hub.includes(`class="science-card-link" href="/${prefix}science/${slug}"`));
     }
-    assert.equal((hub.match(/\/styles\.css\?v=history-overview-20261101a/g) || []).length, 2);
+    assert.equal((hub.match(/\/styles\.css\?v=history-japan-20261218a/g) || []).length, 2);
   });
 }
 

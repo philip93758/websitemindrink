@@ -74,15 +74,19 @@ export function buildArticleOverlay({ drafts, episode, slug, previousSlug, previ
     const href = prefix + slug, previousHref = prefix + previousSlug;
     const read = path => readFileSync(join(historyPreviewRoot, path), 'utf8');
     const hub = read(prefix + 'index.html');
-    const card = [...hub.matchAll(/<article class="science-episode-card" data-status="forthcoming">[^]*?<\/article>/g)]
+    const card = [...hub.matchAll(/<article class="science-episode-card"(?: data-status="forthcoming")?>[^]*?<\/article>/g)]
       .map(match => match[0]).find(card => /class="science-card-label">[^<]*?(1\.\d+)/.exec(card)?.[1] === episode);
     const description = card?.match(/<\/h3>\s*<p>([^<]+)<\/p>/)?.[1];
-    if (!description) throw new Error(`Missing Season 1 episode ${episode} placeholder: ${locale}`);
-    const updatedCard = card.replace('data-status="forthcoming"', 'data-status="preview"')
+    if (!description) throw new Error(`Missing Season 1 episode ${episode} card: ${locale}`);
+    const updatedCard = card.replace(/^<article [^>]+>/, '<article class="science-episode-card" data-status="preview">')
       .replace(/<h3>[^<]+<\/h3>/, () => `<h3>${escapeHtml(article.title)}</h3>`)
-      .replace(/<span class="science-episode-status">[^<]+<\/span>/, `<a class="science-card-link" href="${href}">${historyPreviewLabels[locale]}</a>`);
+      .replace(/<span class="science-episode-status">[^<]+<\/span>|<a class="science-card-link" [^>]+>[^<]+<\/a>/, `<a class="science-card-link" href="${href}">${historyPreviewLabels[locale]}</a>`);
     const hubPreview = updatePreviewSchema(hub.replace(card, () => updatedCard), data => {
-      if (data['@type'] === 'CollectionPage') data.hasPart.push({ '@type': 'Article', headline: article.title, url: 'https://mindrink.me' + href });
+      if (data['@type'] === 'CollectionPage') {
+        const url = 'https://mindrink.me' + href;
+        data.hasPart = data.hasPart.filter(part => part.url !== url);
+        data.hasPart.push({ '@type': 'Article', headline: article.title, url });
+      }
       return data;
     });
     pages.set(prefix, hubPreview);
