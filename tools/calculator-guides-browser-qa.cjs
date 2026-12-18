@@ -145,6 +145,45 @@ export default { init(token, options) { config = options; }, capture(event, prop
         } finally { await context.close(); }
       });
     }
+    for (const locale of editions.filter(l => l !== 'en-gb')) {
+      const prefix = locale === 'en' ? '/' : '/' + locale + '/';
+      for (const mode of ['normal', 'optout', 'gpc', 'dnt']) {
+        await check(locale + ': serving arrival privacy ' + mode, async () => {
+          const { context, page, captured, assets } = await setup({width:390,height:844}, mode, 'reduce');
+          try {
+            await page.goto(origin + prefix + 'alcohol-units.html');
+            const storage = () => page.evaluate(() => JSON.stringify([localStorage, sessionStorage, document.cookie]));
+            const before = await storage();
+            await page.locator('.serving-table a').nth(2).click();
+            await page.waitForSelector('#selected-drink-type option', {state:'attached'});
+            if (mode === 'normal') {
+              await page.waitForFunction(() => window.__events.some(e => e.event === 'site_page_viewed'));
+              assert.ok(captured.some(e => e.event === 'internal_navigation_clicked' &&
+                e.properties.to_page_path === prefix + 'alcohol-unit-calculator/'));
+            }
+            const count = event => captured.filter(e => e.event === event).length;
+            const actions = ['calculator_started','calculation_completed','calculator_total_added'];
+            assert.deepEqual(actions.map(count), [0,0,0]);
+            await page.locator('#selected-volume').fill('213');
+            await page.locator('#total-add-row').click();
+            if (mode === 'normal') {
+              await page.waitForFunction(() => window.__events.some(e => e.event === 'calculator_total_added'));
+              assert.deepEqual(actions.map(count), [1,1,1]);
+              for (const {properties} of captured) {
+                for (const key of ['volume','abv','quantity','result','total','drinkType','$current_url','$referrer'])
+                  assert.equal(properties[key], undefined);
+                assert.doesNotMatch(JSON.stringify(properties), /#|%23|example-|wine-glass|shochu|[?]|"213"|:213[,}]/i);
+              }
+            } else {
+              assert.deepEqual(captured, []);
+              assert.deepEqual(assets, []);
+            }
+            assert.equal(await storage(), before);
+            assert.deepEqual(await context.cookies(), []);
+          } finally { await context.close(); }
+        });
+      }
+    }
     const international = '/alcohol-unit-calculator/';
     const uk = '/en-gb/alcohol-unit-calculator/';
     for (const edition of editions) {

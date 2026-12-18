@@ -78,7 +78,7 @@ test('Japanese calculator and short-answer examples match the shared calculation
     assert.deepEqual([drinks,uk,us,grams].map(Number), [result.referenceUnits,result.ukUnits,result.usStandardDrinks,result.alcoholGrams]);
   }
   const short = read('ja/alcohol-units.html');
-  const examples = [...short.matchAll(/<td>[^<]*?(\d+) ml[^<]*?、(\d+)%<\/td><td>([\d.]+) g \/ 約([\d.]+)<\/td>/g)];
+  const examples = [...short.matchAll(/<span>(\d+) ml · (\d+)%<\/span><\/th><td>([\d.]+) g<br>約([\d.]+)<\/td>/g)];
   assert.equal(examples.length, 5);
   for (const [, volume, abv, grams, drinks] of examples) {
     const result = calculateDrinkResult({volumeMl:Number(volume), abvPercent:Number(abv), quantity:1});

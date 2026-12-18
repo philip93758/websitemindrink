@@ -44,7 +44,7 @@ test('Italian calculator and short-answer tables agree with 12 g calculations', 
     }
   }
   const short = read('it/alcohol-units.html');
-  const examples = [...short.matchAll(/<td>(\d+) ml di (?:birra|vino|superalcolico) al (\d+)%<\/td><td>([\d,]+)<\/td>/g)];
+  const examples = [...short.matchAll(/<span>(\d+) ml · (\d+)%<\/span><\/th><td>([\d,]+)<\/td>/g)];
   assert.equal(examples.length, 5);
   for (const [, volume, abv, ua] of examples) {
     assert.equal(Number(ua.replace(',', '.')), calculateDrinkResult({volumeMl:Number(volume), abvPercent:Number(abv), quantity:1}, 12).referenceUnits);

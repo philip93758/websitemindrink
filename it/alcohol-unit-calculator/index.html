@@ -7,7 +7,7 @@
     <meta name="robots" content="index, follow">
     <title>Calcolatore unità alcoliche | Mindrink</title>
     <link rel="preload" href="/styles.css?v=calculator-20261217c" as="style">
-    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261217c" as="script">
+    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261218" as="script">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicons/favicon-256x256.png">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#ffffff">
@@ -33,6 +33,7 @@
             location.replace('https:' + window.location.href.substring(window.location.protocol.length));
         }
     </script>
+<link rel="stylesheet" href="/assets/serving-examples.css?v=20261218">
 </head>
 <body class="answer-page">
     <header class="header">
@@ -79,6 +80,12 @@
                 <section id="calculator" class="answer-block calculator-shell">
 
                     <div class="drink-editor">
+                        <span class="serving-target" id="example-it-beer-bottle" data-type="beer" data-ml="330" data-abv="5"></span>
+                        <span class="serving-target" id="example-it-beer-large" data-type="beer" data-ml="500" data-abv="5"></span>
+                        <span class="serving-target" id="example-it-wine-glass" data-type="wine" data-ml="150" data-abv="13"></span>
+                        <span class="serving-target" id="example-it-wine-large" data-type="wine" data-ml="250" data-abv="13"></span>
+                        <span class="serving-target" id="example-it-spirits-shot" data-type="spirits" data-ml="40" data-abv="40"></span>
+                        <a hidden class="serving-return" href="/it/alcohol-units.html"><span aria-hidden="true">←</span> Torna agli esempi</a>
                         <div class="calculator-fields">
                             <div class="calculator-field">
                                 <label for="selected-drink-type">Tipo di bevanda</label>
@@ -292,7 +299,7 @@
         </div>
     </footer>
 
-    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261217c"></script>
+    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261218"></script>
     <script defer>document.getElementById('current-year').textContent=new Date().getFullYear();</script>
     <script>(function(){const t=document.querySelector('.menu-toggle'),n=document.querySelector('.nav');if(t&&n){function o(){const e=n.classList.toggle('active');t.classList.toggle('active');t.setAttribute('aria-expanded',e?'true':'false')}t.addEventListener('click',o);t.addEventListener('touchstart',function(e){e.preventDefault();o()},{passive:false});n.querySelectorAll('.nav-link').forEach(e=>e.addEventListener('click',function(){n.classList.remove('active');t.classList.remove('active');t.setAttribute('aria-expanded','false')}));document.addEventListener('click',function(e){if(n.classList.contains('active')&&!e.target.closest('.header-container')){n.classList.remove('active');t.classList.remove('active');t.setAttribute('aria-expanded','false')}})}})();</script>
 

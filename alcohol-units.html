@@ -79,6 +79,7 @@
             location.replace('https:' + window.location.href.substring(window.location.protocol.length));
         }
     </script>
+<link rel="stylesheet" href="/assets/serving-examples.css?v=20261218">
 </head>
 <body class="answer-page">
     <header class="header">
@@ -126,17 +127,18 @@
                 <section id="explanation" class="answer-block">
                     <h2>How to calculate alcohol units</h2>
                     <p>The safest way to compare systems is to calculate grams of pure alcohol first, then convert into the unit system you need. This matters because "one drink" is often a poor measurement. A beer can be 330 ml or a pint. Wine can be a small pour or half a bottle. A cocktail can contain one shot or three.</p>
+                    <p class="serving-help">Change the size or strength in the calculator.</p>
                     <div class="answer-table-wrap">
-                        <table class="answer-table">
-                            <thead><tr><th>Drink</th><th>Typical size</th><th>ABV</th><th>Approx. 10 g units</th></tr></thead>
-                            <tbody>
-                                <tr><td>Beer</td><td>330 ml bottle</td><td>5%</td><td>1.3</td></tr>
-                                <tr><td>Beer</td><td>568 ml pint</td><td>5%</td><td>2.2</td></tr>
-                                <tr><td>Wine</td><td>175 ml glass</td><td>13%</td><td>1.8</td></tr>
-                                <tr><td>Wine</td><td>750 ml bottle</td><td>13%</td><td>7.7</td></tr>
-                                <tr><td>Spirits</td><td>25 ml shot</td><td>40%</td><td>0.8</td></tr>
-                                <tr><td>Cocktail</td><td>One mixed drink</td><td>Varies</td><td>Often 2+</td></tr>
-                            </tbody>
+                        <table class="answer-table serving-table">
+                        <thead><tr><th scope="col">Drink</th><th scope="col">10 g units</th><th scope="col"><span class="serving-action">Adjust</span></th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Beer <span>330 ml bottle · 5%</span></th><td>1.3</td><td><a id="example-en-beer-bottle" href="/alcohol-unit-calculator/#example-en-beer-bottle" aria-label="Adjust · Beer · 330 ml bottle · 5%">Adjust</a></td></tr>
+                            <tr><th scope="row">Beer <span>568 ml pint · 5%</span></th><td>2.2</td><td><a id="example-en-beer-pint" href="/alcohol-unit-calculator/#example-en-beer-pint" aria-label="Adjust · Beer · 568 ml pint · 5%">Adjust</a></td></tr>
+                            <tr><th scope="row">Wine <span>175 ml glass · 13%</span></th><td>1.8</td><td><a id="example-en-wine-glass" href="/alcohol-unit-calculator/#example-en-wine-glass" aria-label="Adjust · Wine · 175 ml glass · 13%">Adjust</a></td></tr>
+                            <tr><th scope="row">Wine <span>750 ml bottle · 13%</span></th><td>7.7</td><td><a id="example-en-wine-bottle" href="/alcohol-unit-calculator/#example-en-wine-bottle" aria-label="Adjust · Wine · 750 ml bottle · 13%">Adjust</a></td></tr>
+                            <tr><th scope="row">Spirits <span>25 ml shot · 40%</span></th><td>0.8</td><td><a id="example-en-spirits-shot" href="/alcohol-unit-calculator/#example-en-spirits-shot" aria-label="Adjust · Spirits · 25 ml shot · 40%">Adjust</a></td></tr>
+                            <tr><th scope="row">Cocktail <span>One mixed drink · Varies</span></th><td>Often 2+</td><td></td></tr>
+                        </tbody>
                         </table>
                     </div>
                 </section>

@@ -325,7 +325,7 @@ function setText(id, value) {
 function syncEditorFields() {
   const draft = calculatorState.draftDrink;
   const type = document.getElementById('selected-drink-type');
-  if (type) type.value = draft.drinkType;
+  if (type) type.value = draft.servingLabel ? 'serving' : draft.drinkType;
   for (const { field, id } of EDITOR_FIELDS) {
     const input = document.getElementById(id);
     if (input) input.value = draft[field] ?? '';
@@ -447,7 +447,7 @@ function renderTotalRows() {
 
     const name = document.createElement('span');
     name.className = 'drink-list-name';
-    name.textContent = getDrinkLabel(row.drinkType);
+    name.textContent = row.servingLabel || getDrinkLabel(row.drinkType);
 
     const detail = document.createElement('span');
     detail.className = 'drink-list-detail';
@@ -594,6 +594,10 @@ function setupEditorEvents() {
     drinkSelect.addEventListener('change', (event) => {
       updateDraft((draft) => {
         const preset = getDrinkPreset(event.target.value, edition);
+        if (draft.servingLabel) {
+          drinkSelect.querySelector('option[value="serving"]').remove();
+          delete draft.servingLabel;
+        }
         calculatorState.invalidStrengthPaste = false;
         draft.drinkType = preset.id;
         draft.volumeMl = preset.defaultVolumeMl;
@@ -667,8 +671,30 @@ function setupCTAEvent() {
   }
 }
 
+// Only the five targets in this edition can seed a fresh document. A later
+// hash change, history restore or render must never replace a reader's edits.
+function loadServingExample() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target?.matches('.drink-editor > .serving-target')) return;
+
+  const { type, ml, abv, label } = target.dataset;
+  const draft = calculatorState.draftDrink;
+  draft.drinkType = type;
+  draft.volumeMl = Number(ml);
+  draft.abvPercent = Number(abv);
+  if (label) {
+    // Keep a labelled custom serving distinct from the ordinary Custom option.
+    draft.servingLabel = label;
+    document.getElementById('selected-drink-type').add(new Option(label, 'serving'));
+  }
+  const back = document.querySelector('.serving-return');
+  back.hash = target.id;
+  back.hidden = false;
+}
+
 function initCalculator() {
   setupEditorEvents();
+  loadServingExample();
   setupListEvents();
   setupCTAEvent();
   renderDraftResults(true);

@@ -1,0 +1,94 @@
+.answer-block .serving-help {
+    margin: 8px 0 0;
+    font-size: .875rem;
+    line-height: 1.4;
+    color: #515151;
+}
+
+.serving-help + .answer-table-wrap { margin-top: 10px; }
+
+table.serving-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #dedcd5;
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: .9375rem;
+    line-height: 1.36;
+}
+
+.serving-table tr > :is(th, td) {
+    padding: 9px 12px;
+    vertical-align: middle;
+    border: 0;
+    overflow-wrap: anywhere;
+}
+
+.serving-table thead th { font-size: .8125rem; }
+.serving-table tbody tr > * { border-top: 1px solid #e6e5df; }
+.serving-table tbody th { background: transparent; font-weight: 600; }
+.serving-table tbody th span {
+    display: block;
+    font-size: .875rem;
+    line-height: 1.55;
+    color: #575757;
+    font-weight: 400;
+}
+
+.serving-table tr > :first-child { width: 51%; }
+.serving-table tr > :nth-child(2) {
+    text-align: right;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.serving-table tr > :last-child {
+    width: 1%;
+    padding: 4px 9px;
+    border-left: 1px solid #e8e4de;
+    text-align: center;
+}
+.serving-action {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+}
+
+.serving-table a, .serving-return:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 4px;
+    font-size: .875rem;
+    line-height: 1.25;
+    font-weight: 600;
+    color: #1c5e65;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.serving-table a {
+    white-space: nowrap;
+    scroll-margin-block: 35vh;
+}
+.serving-table tbody tr:is(:hover, :focus-within) { background: #fff9ef; }
+.serving-table a:is(:focus-visible, :target), .serving-return:focus-visible {
+    outline: 2px solid #196067;
+    outline-offset: 1px;
+    border-radius: 3px;
+}
+
+.drink-editor { position: relative; }
+.serving-target { position: absolute; top: 0; scroll-margin-top: 84px; }
+.serving-return { justify-self: start; gap: 5px; }
+
+@media (max-width: 480px) {
+    .serving-table tr > :is(th, td) { padding: 7px; }
+    .serving-table tr > :first-child { width: 45%; }
+    .serving-table tr > :last-child { padding: 3px 4px; }
+    table.serving-table { font-size: .875rem; }
+    .serving-table thead th { font-size: .75rem; }
+    .serving-table tbody th span, .serving-table a { font-size: .8125rem; }
+}
