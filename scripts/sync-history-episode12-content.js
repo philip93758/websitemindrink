@@ -4,6 +4,7 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { EPISODE12_ASSETS, EPISODE12_IMAGES, EPISODE12_LOCALES, EPISODE12_SLUG, EPISODE12_SOURCE, EPISODE12_STYLES, editionPrefix, episode12Figures, imageVariant, imageWidths } from './history-episode12-config.js';
 import { applyScienceSearchMetadata } from './science-search-metadata.js';
+import { historyNavigation } from '../tools/history-navigation.mjs';
 import { retainNextHistoryEpisode } from './history-series-navigation.js';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -186,7 +187,7 @@ function renderPage(template, previous, parsed, locale, today) {
   const prefix = editionPrefix(locale);
   const url = `${ORIGIN}/${prefix}science/${EPISODE12_SLUG}`;
   const label = previous.match(/<p class="history-meta"><span>[^<]+<\/span><span>([^<]+)<\/span>/)[1].replace('1.1', '1.2');
-  const series = previous.match(/<p class="history-series-label">([^<]+)<\/p>/)[1].replace('1.1', '1.2');
+  const series = previous.match(/<span class="history-series-label">([^<]+)<\/span>/)[1].replace('1.1', '1.2');
   const breadcrumbs = previous.match(/<nav class="breadcrumbs history-breadcrumbs"[\s\S]*?<\/nav>/)[0].replace(/<span>[^<]+<\/span>(\s*<\/nav>)$/, `<span>${label}</span>$1`);
   const meta = previous.match(/<p class="history-meta">[\s\S]*?<\/p>/)[0].replace('1.1', '1.2');
   const previousTitle = previous.match(/<h1 class="history-title">([^<]+)<\/h1>/)[1];
@@ -246,6 +247,7 @@ ${parsed.body.split('\n').map(line => `                ${line}`).join('\n')}
   page = page.replace(/(<meta property="article:published_time" content=")[^"]+/, `$1${socialDate('published', published)}`)
     .replace(/(<meta property="article:modified_time" content=")[^"]+/, `$1${socialDate('modified', modified)}`);
   page = applyScienceSearchMetadata(page, locale, 'episode12');
+  page = historyNavigation(page, locale, 2);
   page = retainNextHistoryEpisode(page, template);
   if (page !== template) page = page.replace(/("dateModified": ")[^"]+/, `$1${today}`)
     .replace(/(<meta property="article:modified_time" content=")[^"]+/, `$1${socialDate('modified', today)}`);

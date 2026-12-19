@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { EPISODE13_ASSETS, EPISODE13_IMAGES, EPISODE13_LOCALES, EPISODE13_SLUG, EPISODE13_SOURCES, EPISODE13_STYLES, episode13Prefix, episode13Variant, episode13Widths } from './history-episode13-config.js';
 import { applyScienceSearchMetadata, escapeMetadata as escapeHtml } from './science-search-metadata.js';
+import { historyNavigation } from '../tools/history-navigation.mjs';
 import { linkNextHistoryEpisode, retainNextHistoryEpisode } from './history-series-navigation.js';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -185,7 +186,7 @@ function renderPage(template, parsed, locale, today, existing) {
   const prefix = episode13Prefix(locale);
   const url = `${ORIGIN}/${prefix}science/${EPISODE13_SLUG}`;
   const previousTitle = template.match(/<h1 class="history-title">([^<]+)<\/h1>/)[1];
-  const series = template.match(/<p class="history-series-label">([^<]+)<\/p>/)[1].replace('1.2', '1.3');
+  const series = template.match(/<span class="history-series-label">([^<]+)<\/span>/)[1].replace('1.2', '1.3');
   const meta = template.match(/<p class="history-meta">[\s\S]*?<\/p>/)[0].replace('1.2', '1.3');
   const breadcrumbs = template.match(/<nav class="breadcrumbs history-breadcrumbs"[\s\S]*?<\/nav>/)[0].replace('1.2', '1.3');
   const scienceLabel = template.match(/href="[^"]*science\/" class="nav-link"[^>]*>([^<]+)<\/a>/)[1];
@@ -235,6 +236,7 @@ ${parsed.body.split('\n').map(line => `                ${line}`).join('\n')}
   page = page.replace(/(<meta property="article:published_time" content=")[^"]+/, `$1${dateValue('published', published)}`)
     .replace(/(<meta property="article:modified_time" content=")[^"]+/, `$1${dateValue('modified', modified)}`);
   page = applyScienceSearchMetadata(page, locale, 'episode13');
+  page = historyNavigation(page, locale, 3);
   if (existing) page = retainNextHistoryEpisode(page, existing);
   if (existing && page !== existing) page = page.replace(/("dateModified": ")[^"]+/, `$1${today}`)
     .replace(/(<meta property="article:modified_time" content=")[^"]+/, `$1${dateValue('modified', today)}`);

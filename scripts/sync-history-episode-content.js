@@ -3,6 +3,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { EPISODE12_SLUG } from './history-episode12-config.js';
 import { applyScienceSearchMetadata } from './science-search-metadata.js';
+import { historyNavigation } from '../tools/history-navigation.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const modifiedDateParts = Object.fromEntries(new Intl.DateTimeFormat('en', {
@@ -483,6 +484,7 @@ export function main(args = process.argv.slice(2)) {
       );
 
     page = applyScienceSearchMetadata(page, locale, 'episode11');
+    page = historyNavigation(page, locale, 1);
     if (page !== original) {
       page = page
         .replace(/<meta property="article:modified_time" content="[^"]+">/, `<meta property="article:modified_time" content="${MODIFIED_TIME}">`)
