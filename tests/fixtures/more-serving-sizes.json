@@ -1,0 +1,278 @@
+{
+  "en": {
+    "headers": [
+      "Drink",
+      "10 g units"
+    ],
+    "rows": [
+      [
+        "Beer",
+        "330 ml bottle · 5%",
+        "1.3",
+        "example-en-beer-bottle"
+      ],
+      [
+        "Beer",
+        "568 ml pint · 5%",
+        "2.2",
+        "example-en-beer-pint"
+      ],
+      [
+        "Wine",
+        "175 ml glass · 13%",
+        "1.8",
+        "example-en-wine-glass"
+      ],
+      [
+        "Wine",
+        "750 ml bottle · 13%",
+        "7.7",
+        "example-en-wine-bottle"
+      ]
+    ]
+  },
+  "en-gb": {
+    "headers": [
+      "Drink",
+      "UK units"
+    ],
+    "rows": [
+      [
+        "Beer",
+        "330 ml bottle · 5%",
+        "1.7",
+        "example-en-beer-bottle"
+      ],
+      [
+        "Beer",
+        "568 ml pint · 5%",
+        "2.8",
+        "example-en-beer-pint"
+      ],
+      [
+        "Wine",
+        "175 ml glass · 13%",
+        "2.3",
+        "example-en-wine-glass"
+      ],
+      [
+        "Wine",
+        "750 ml bottle · 13%",
+        "9.8",
+        "example-en-wine-bottle"
+      ]
+    ]
+  },
+  "de": {
+    "headers": [
+      "Getränk",
+      "10-g-Einheiten"
+    ],
+    "rows": [
+      [
+        "Bier",
+        "330 ml · 5 %",
+        "1,3",
+        "example-de-beer-bottle"
+      ],
+      [
+        "Wein",
+        "150 ml · 13 %",
+        "1,5",
+        "example-de-wine-glass"
+      ],
+      [
+        "Wein",
+        "250 ml · 13 %",
+        "2,6",
+        "example-de-wine-large"
+      ],
+      [
+        "Spirituose",
+        "40 ml · 40 %",
+        "1,3",
+        "example-de-spirits-shot"
+      ]
+    ]
+  },
+  "es": {
+    "headers": [
+      "Bebida",
+      "Unidades de 10 g"
+    ],
+    "rows": [
+      [
+        "Cerveza",
+        "330 ml · 5%",
+        "1,3",
+        "example-es-beer-bottle"
+      ],
+      [
+        "Vino",
+        "150 ml · 13%",
+        "1,5",
+        "example-es-wine-glass"
+      ],
+      [
+        "Vino",
+        "250 ml · 13%",
+        "2,6",
+        "example-es-wine-large"
+      ],
+      [
+        "Licor",
+        "40 ml · 40%",
+        "1,3",
+        "example-es-spirits-shot"
+      ]
+    ]
+  },
+  "fr": {
+    "headers": [
+      "Boisson",
+      "Unités de 10 g"
+    ],
+    "rows": [
+      [
+        "Bière",
+        "330 ml · 5 %",
+        "1,3",
+        "example-fr-beer-bottle"
+      ],
+      [
+        "Vin",
+        "150 ml · 13 %",
+        "1,5",
+        "example-fr-wine-glass"
+      ],
+      [
+        "Vin",
+        "250 ml · 13 %",
+        "2,6",
+        "example-fr-wine-large"
+      ],
+      [
+        "Spiritueux",
+        "40 ml · 40 %",
+        "1,3",
+        "example-fr-spirits-shot"
+      ]
+    ]
+  },
+  "id": {
+    "headers": [
+      "Minuman",
+      "Unit 10 g"
+    ],
+    "rows": [
+      [
+        "Bir",
+        "330 ml · 5%",
+        "1,3",
+        "example-id-beer-bottle"
+      ],
+      [
+        "Wine",
+        "150 ml · 13%",
+        "1,5",
+        "example-id-wine-glass"
+      ],
+      [
+        "Wine",
+        "250 ml · 13%",
+        "2,6",
+        "example-id-wine-large"
+      ],
+      [
+        "Minuman spirit",
+        "40 ml · 40%",
+        "1,3",
+        "example-id-spirits-shot"
+      ]
+    ]
+  },
+  "it": {
+    "headers": [
+      "Bevanda",
+      "UA italiane (12 g)"
+    ],
+    "rows": [
+      [
+        "Birra",
+        "330 ml · 5%",
+        "1,1",
+        "example-it-beer-bottle"
+      ],
+      [
+        "Vino",
+        "150 ml · 13%",
+        "1,3",
+        "example-it-wine-glass"
+      ],
+      [
+        "Vino",
+        "250 ml · 13%",
+        "2,1",
+        "example-it-wine-large"
+      ],
+      [
+        "Superalcolico",
+        "40 ml · 40%",
+        "1,1",
+        "example-it-spirits-shot"
+      ]
+    ]
+  },
+  "ja": {
+    "headers": [
+      "飲み物",
+      "純アルコール量 / ドリンク（10 g）"
+    ],
+    "rows": [
+      [
+        "焼酎（割る前）",
+        "100 ml · 25%",
+        "19.7 g / 約2.0",
+        "example-ja-shochu"
+      ],
+      [
+        "缶チューハイ",
+        "500 ml · 9%",
+        "35.5 g / 約3.6",
+        "example-ja-chuhai-large"
+      ]
+    ]
+  },
+  "pt": {
+    "headers": [
+      "Bebida",
+      "Unidades de 10 g"
+    ],
+    "rows": [
+      [
+        "Cerveja",
+        "330 ml · 5%",
+        "1,3",
+        "example-pt-beer-bottle"
+      ],
+      [
+        "Vinho",
+        "150 ml · 13%",
+        "1,5",
+        "example-pt-wine-glass"
+      ],
+      [
+        "Vinho",
+        "250 ml · 13%",
+        "2,6",
+        "example-pt-wine-large"
+      ],
+      [
+        "Destilado",
+        "40 ml · 40%",
+        "1,3",
+        "example-pt-spirits-shot"
+      ]
+    ]
+  }
+}

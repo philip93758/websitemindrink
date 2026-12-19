@@ -37,7 +37,10 @@ function calculatorSetup(browser, errors, external, missing) {
       window.__events = [];
       if (mode === 'gpc') Object.defineProperty(navigator, 'globalPrivacyControl', { value: true });
       if (mode === 'dnt') Object.defineProperty(navigator, 'doNotTrack', { value: '1' });
-      if (mode === 'optout') localStorage.setItem('mindrink_analytics_opt_out', 'true');
+      // A noopener tab starts with an opaque blank document before the site loads.
+      if (mode === 'optout' && location.protocol === 'https:') {
+        localStorage.setItem('mindrink_analytics_opt_out', 'true');
+      }
     }, privacy);
     await context.route('**/*', async (route) => {
       const url = new URL(route.request().url());

@@ -156,3 +156,95 @@
     .drink-examples tbody tr { grid-template-columns: minmax(0, 1fr); }
     .drink-examples .example-action { grid-area: 2 / 1; justify-content: start; }
 }
+
+.answer-block details.more-servings {
+    padding: 0;
+    margin-top: 12px;
+    border: 1px solid #c6dfd9;
+    border-radius: 12px;
+    color: #203638;
+    overflow-wrap: anywhere;
+}
+
+.more-servings summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 10px 14px;
+    border-radius: 11px;
+    background: #edf7f4;
+    color: #07545c;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    list-style: none;
+}
+
+.more-servings summary::-webkit-details-marker { display: none; }
+
+.more-servings summary span {
+    flex: none;
+    padding: 3px 8px;
+    background: #d9ebe7;
+    border-radius: 2em;
+    font-size: .875rem;
+}
+
+.more-servings summary::after {
+    content: "";
+    flex: none;
+    width: 9px;
+    height: 9px;
+    margin: -4px 3px 0 auto;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.more-servings[open] summary { border-radius: 11px 11px 0 0; }
+.more-servings[open] summary::after { transform: rotate(225deg); margin-top: 4px; }
+
+.more-servings table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: .9375rem;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+}
+
+.more-servings :is(th, td) {
+    padding: 10px 14px;
+    border-bottom: 1px solid #dce5e3;
+    text-align: left;
+}
+
+.more-servings tr > :last-child { width: 43%; text-align: right; }
+.more-servings td { font-weight: 600; }
+.more-servings th span {
+    display: block;
+    font-weight: 400;
+    color: #465564;
+}
+
+.more-servings a {
+    display: block;
+    padding: 12px 14px;
+    color: #07545c;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.more-servings a span { display: inline-block; }
+.answer-block .more-servings p { margin: 0; padding: 0 14px 14px; }
+
+.more-servings :is(summary, a) {
+    scroll-margin-top: 96px;
+}
+
+.more-servings :is(summary, a):focus-visible {
+    outline: 2px solid #196067;
+    outline-offset: 2px;
+}
