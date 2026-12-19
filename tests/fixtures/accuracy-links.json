@@ -222,19 +222,21 @@
         "<meta name=\"twitter:description\" content=\"A clear guide to alcohol units in beer, wine, spirits, and common drinking patterns.\">",
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<link rel=\"stylesheet\" href=\"/styles.css\">",
-        "<link rel=\"stylesheet\" href=\"/assets/serving-examples.css?v=20261218\">"
+        "<link rel=\"stylesheet\" href=\"/assets/serving-examples.css?v=20261218\">",
+        "<link rel=\"stylesheet\" href=\"/assets/reading-paths.css?v=20261219\">"
       ],
       "headings": [
         "<h1>How many alcohol units are in common drinks?</h1>",
         "<h2>How many alcohol units are in common drinks?</h2>",
         "<h2>How to calculate alcohol units</h2>",
+        "<h3 id=\"drink-examples\" tabindex=\"-1\">Common drink examples</h3>",
         "<h2>Real-life examples</h2>",
         "<h2>Convert alcohol units between countries</h2>",
         "<h2>How to interpret units</h2>",
         "<h2>FAQ</h2>",
         "<h2>Understand the shape of a week</h2>"
       ],
-      "structureHash": "34b85b1f7f0ec2fa2a57652d507accceacb1ddbea942c166f8d8a0b427781762",
+      "structureHash": "59591ce558fc559a488820b8b84ddcf7a4f2be751c06e1dbbeca35693d64dddb",
       "links": [
         "/",
         "/discover/",
@@ -486,18 +488,19 @@
         "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://mindrink.me/alcohol-units.html\">",
         "<meta name=\"twitter:card\" content=\"summary_large_image\">",
         "<link rel=\"stylesheet\" href=\"/styles.css\">",
-        "<link rel=\"stylesheet\" href=\"/assets/serving-examples.css?v=20261218\">"
+        "<link rel=\"stylesheet\" href=\"/assets/serving-examples.css?v=20261218\">",
+        "<link rel=\"stylesheet\" href=\"/assets/reading-paths.css?v=20261219\">"
       ],
       "headings": [
         "<h1>Was ist eine Alkoholeinheit?</h1>",
         "<h2>Kurzantwort</h2>",
-        "<h2>Typische Beispiele</h2>",
+        "<h2 id=\"drink-examples\" tabindex=\"-1\">Typische Beispiele</h2>",
         "<h2>Zwischen Ländern umrechnen</h2>",
         "<h2>Was die Zahl bedeutet</h2>",
         "<h2>FAQ</h2>",
         "<h2>Den Wochenrhythmus verstehen</h2>"
       ],
-      "structureHash": "c0bb3bf81391166cb6e7d5cff01745b0e6af7e0c8cbe475d078bda50a87c2e2a",
+      "structureHash": "946bd8762f3c2948af9cccf2b3553c77801dcc4481260409dcbd7c3bbfd835f8",
       "links": [
         "/de/",
         "/de/discover/",
@@ -746,18 +749,19 @@
         "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://mindrink.me/alcohol-units.html\">",
         "<meta name=\"twitter:card\" content=\"summary_large_image\">",
         "<link rel=\"stylesheet\" href=\"/styles.css\">",
-        "<link rel=\"stylesheet\" href=\"/assets/serving-examples.css?v=20261218\">"
+        "<link rel=\"stylesheet\" href=\"/assets/serving-examples.css?v=20261218\">",
+        "<link rel=\"stylesheet\" href=\"/assets/reading-paths.css?v=20261219\">"
       ],
       "headings": [
         "<h1>Combien d’unités d’alcool y a-t-il dans les boissons courantes ?</h1>",
         "<h2>Réponse courte</h2>",
-        "<h2>Exemples courants</h2>",
+        "<h2 id=\"drink-examples\" tabindex=\"-1\">Exemples courants</h2>",
         "<h2>Convertir entre pays</h2>",
         "<h2>Comment lire le chiffre</h2>",
         "<h2>FAQ</h2>",
         "<h2>Comprendre la forme de la semaine</h2>"
       ],
-      "structureHash": "88419d0f9e4e81888938e365d8dd0dbdb4694052cf43af93d9384f4d665b38b5",
+      "structureHash": "22bf2cdb634400f66fcc5adc40f489f31e7a349f9846c2f78e69b056e00461fd",
       "links": [
         "/fr/",
         "/fr/discover/",
@@ -1004,18 +1008,19 @@
         "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://mindrink.me/alcohol-units.html\">",
         "<meta name=\"twitter:card\" content=\"summary_large_image\">",
         "<link rel=\"stylesheet\" href=\"/styles.css\">",
-        "<link rel=\"stylesheet\" href=\"/assets/serving-examples.css?v=20261218\">"
+        "<link rel=\"stylesheet\" href=\"/assets/serving-examples.css?v=20261218\">",
+        "<link rel=\"stylesheet\" href=\"/assets/reading-paths.css?v=20261219\">"
       ],
       "headings": [
         "<h1>¿Cuántas unidades de alcohol hay en bebidas comunes?</h1>",
         "<h2>Respuesta breve</h2>",
-        "<h2>Ejemplos comunes</h2>",
+        "<h2 id=\"drink-examples\" tabindex=\"-1\">Ejemplos comunes</h2>",
         "<h2>Conversión entre países</h2>",
         "<h2>Cómo interpretar las unidades</h2>",
         "<h2>FAQ</h2>",
         "<h2>Comprender el patrón de consumo semanal</h2>"
       ],
-      "structureHash": "ad29299c1d3c11695c4f29a4a4ad5221c88ed30145154c7d4bc2246ac3c27cfd",
+      "structureHash": "a654eb54a02e7388c75ad31a7855763a2e1b8b5da64cc0736cc1841878e7c97d",
       "links": [
         "/es/",
         "/es/discover/",
@@ -1263,18 +1268,19 @@
         "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://mindrink.me/alcohol-units.html\">",
         "<meta name=\"twitter:card\" content=\"summary_large_image\">",
         "<link rel=\"stylesheet\" href=\"/styles.css\">",
-        "<link rel=\"stylesheet\" href=\"/assets/serving-examples.css?v=20261218\">"
+        "<link rel=\"stylesheet\" href=\"/assets/serving-examples.css?v=20261218\">",
+        "<link rel=\"stylesheet\" href=\"/assets/reading-paths.css?v=20261219\">"
       ],
       "headings": [
         "<h1>Quantas unidades de álcool há em bebidas comuns?</h1>",
         "<h2>Resposta curta</h2>",
-        "<h2>Exemplos comuns</h2>",
+        "<h2 id=\"drink-examples\" tabindex=\"-1\">Exemplos comuns</h2>",
         "<h2>Converter entre países</h2>",
         "<h2>Como interpretar as unidades</h2>",
         "<h2>FAQ</h2>",
         "<h2>Compreender o padrão de consumo semanal</h2>"
       ],
-      "structureHash": "a5f6916e4cebdc4807d34aab03a727e46bdc7186646b4c1face9cfb67685c810",
+      "structureHash": "860385556b3c4c3b517628b055b4c11308f39d5caaa85b99be62d645aa64edc4",
       "links": [
         "/pt/",
         "/pt/discover/",
@@ -1533,18 +1539,19 @@
         "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://mindrink.me/alcohol-units.html\">",
         "<meta name=\"twitter:card\" content=\"summary_large_image\">",
         "<link rel=\"stylesheet\" href=\"/styles.css\">",
-        "<link rel=\"stylesheet\" href=\"/assets/serving-examples.css?v=20261218\">"
+        "<link rel=\"stylesheet\" href=\"/assets/serving-examples.css?v=20261218\">",
+        "<link rel=\"stylesheet\" href=\"/assets/reading-paths.css?v=20261219\">"
       ],
       "headings": [
         "<h1>Quante unità alcoliche ci sono nelle bevande comuni?</h1>",
         "<h2>Risposta breve</h2>",
-        "<h2>Esempi comuni</h2>",
+        "<h2 id=\"drink-examples\" tabindex=\"-1\">Esempi comuni</h2>",
         "<h2>Conversione tra paesi</h2>",
         "<h2>Come interpretare le unità</h2>",
         "<h2>FAQ</h2>",
         "<h2>Comprendere l'andamento settimanale</h2>"
       ],
-      "structureHash": "cb8b9de75e92ede7940b2c25f7336469d031ce0ba06fda8c2956b2f38cd01b61",
+      "structureHash": "3c11221ae2cee6549199612f2dbd493b11896ea2983196014cb776e95aaf191a",
       "links": [
         "/it/",
         "/it/discover/",
@@ -1803,18 +1810,19 @@
         "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://mindrink.me/alcohol-units.html\">",
         "<meta name=\"twitter:card\" content=\"summary_large_image\">",
         "<link rel=\"stylesheet\" href=\"/styles.css\">",
-        "<link rel=\"stylesheet\" href=\"/assets/serving-examples.css?v=20261218\">"
+        "<link rel=\"stylesheet\" href=\"/assets/serving-examples.css?v=20261218\">",
+        "<link rel=\"stylesheet\" href=\"/assets/reading-paths.css?v=20261219\">"
       ],
       "headings": [
         "<h1>ビール・日本酒・缶チューハイの純アルコール量は？</h1>",
         "<h2>要点</h2>",
-        "<h2>よくある例</h2>",
+        "<h2 id=\"drink-examples\" tabindex=\"-1\">よくある例</h2>",
         "<h2>ドリンク・単位・合の違い</h2>",
         "<h2>換算結果の見方</h2>",
         "<h2>FAQ</h2>",
         "<h2>1週間の飲酒パターンを理解する</h2>"
       ],
-      "structureHash": "fa4103517e94d3dc8bef9178f1954ff15008749b2de47d0d0ea11699c16b5d0f",
+      "structureHash": "c1764ff35d527d1709344d7035ba1d7e3e7f5007609ef19c0f9e1dc3e5174110",
       "links": [
         "/ja/",
         "/ja/discover/",
@@ -2060,18 +2068,19 @@
         "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://mindrink.me/alcohol-units.html\">",
         "<meta name=\"twitter:card\" content=\"summary_large_image\">",
         "<link rel=\"stylesheet\" href=\"/styles.css\">",
-        "<link rel=\"stylesheet\" href=\"/assets/serving-examples.css?v=20261218\">"
+        "<link rel=\"stylesheet\" href=\"/assets/serving-examples.css?v=20261218\">",
+        "<link rel=\"stylesheet\" href=\"/assets/reading-paths.css?v=20261219\">"
       ],
       "headings": [
         "<h1>Berapa unit alkohol dalam minuman umum?</h1>",
         "<h2>Jawaban singkat</h2>",
-        "<h2>Contoh umum</h2>",
+        "<h2 id=\"drink-examples\" tabindex=\"-1\">Contoh umum</h2>",
         "<h2>Konversi antarnegara</h2>",
         "<h2>Cara memahami unit</h2>",
         "<h2>FAQ</h2>",
         "<h2>Pahami pola mingguan</h2>"
       ],
-      "structureHash": "96a0fbfcf963e46f12712a018efa422b357b9bb730fda9e12a44313a079aac9a",
+      "structureHash": "978cc30c91581c4c43d281f73f62a740f5085de7371e63fce1906b9b11771c85",
       "links": [
         "/id/",
         "/id/discover/",

@@ -39,6 +39,7 @@
             location.replace('https:' + window.location.href.substring(window.location.protocol.length));
         }
     </script>
+    <link rel="stylesheet" href="/assets/reading-paths.css?v=20261219">
 </head>
 <body class="discover-page">
     <header class="header">
@@ -80,6 +81,11 @@
             <p class="discover-kicker">ガイド</p>
             <h1 class="discover-title">飲んでいるものを、よく見る</h1>
             <p class="discover-lede">飲む量を測る前によくある疑問 — なんとなく気になるところから、アプリを選ぶまで。</p>
+            <div class="discover-shortcuts">
+                <a href="#discover-answers-title">よくある疑問</a>
+                <a href="/ja/alcohol-unit-calculator/">計算ツール</a>
+                <a href="/ja/faq.html">FAQ</a>
+            </div>
         </div>
     </section>
     <section class="discover-path" aria-labelledby="discover-path-title">
@@ -173,7 +179,7 @@
     <section class="knowledge-section" aria-labelledby="discover-answers-title">
         <div class="container">
             <div class="knowledge-header">
-                <h2 class="knowledge-title" id="discover-answers-title">要点</h2>
+                <h2 class="knowledge-title" id="discover-answers-title" tabindex="-1">要点</h2>
                 <p class="knowledge-text">単位、飲まない日、多めの夜、そして手元に残る記録。</p>
             </div>
             <div class="knowledge-links">

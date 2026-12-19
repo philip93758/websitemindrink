@@ -53,54 +53,54 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Meu histórico de consumo fica na nuvem?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Seu histórico de consumo de álcool fica no seu dispositivo. Se exportar um backup, você escolhe onde salvá-lo. Por padrão, o Mindrink coleta uma quantidade limitada de dados sobre o uso do app. Você pode desativar essa coleta em Gestão de dados. Nossa política de privacidade explica a análise de uso e o envio separado de relatórios de falhas do app."
+        {
+          "@type": "Question",
+          "name": "Meu histórico de consumo fica na nuvem?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Seu histórico de consumo de álcool fica no seu dispositivo. Se exportar um backup, você escolhe onde salvá-lo. Por padrão, o Mindrink coleta uma quantidade limitada de dados sobre o uso do app. Você pode desativar essa coleta em Gestão de dados. Nossa política de privacidade explica a análise de uso e o envio separado de relatórios de falhas do app."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso registrar meu consumo de álcool de forma privada?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. Com o Mindrink, você pode registrar suas bebidas no iPhone ou no Android sem criar uma conta. Seus registros de consumo ficam no seu dispositivo. Registro privado sem conta"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quão precisos são os limites?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Os limites são baseados em diretrizes de saúde pública, simplificadas para clareza. São recomendações gerais, não prescrições pessoais. Cada corpo e situação são diferentes. Para uma explicação detalhada, veja nossa metodologia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso exportar ou apagar meus dados?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. Você pode exportar seus dados em CSV para sua própria análise. Também pode exportar um arquivo de backup para importar em outro dispositivo se trocar de telefone. Para apagar os dados, use a opção Excluir dados no app ou desinstale o app para apagar todos os dados locais. Você usava o DrinkControl? Veja como importar seu diário para o Mindrink."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O Mindrink recomenda que eu pare de beber?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. O Mindrink foi feito para consciência e equilíbrio, não para abstinência. Acreditamos que ficar totalmente sem álcool nem sempre é a resposta — consciência, acompanhamento e pequenos hábitos podem fazer diferença. Transparência traz controle, e controle traz liberdade. Saiba mais sobre como refletir sobre seus hábitos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O Mindrink funciona para todos os tipos de bebidas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. O Mindrink calcula unidades com base no volume e no teor alcoólico (ABV), então funciona para cerveja, vinho, destilados, coquetéis e qualquer outra bebida alcoólica. Basta informar o volume e a porcentagem de álcool. Experimente a calculadora de unidades e gramas de álcool ou veja o guia sobre o que conta como uma bebida."
+          }
         }
-      },
-      {
-        "@type": "Question",
-        "name": "Posso registrar meu consumo de álcool de forma privada?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Sim. Com o Mindrink, você pode registrar suas bebidas no iPhone ou no Android sem criar uma conta. Seus registros de consumo ficam no seu dispositivo."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Quão precisos são os limites?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Os limites são baseados em diretrizes de saúde pública, simplificadas para clareza. São recomendações gerais, não prescrições pessoais. Cada corpo e situação são diferentes. Para uma explicação detalhada, veja nossa metodologia."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Posso exportar ou apagar meus dados?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Sim. Você pode exportar seus dados em CSV para sua própria análise. Também pode exportar um arquivo de backup para importar em outro dispositivo se trocar de telefone. Para apagar os dados, use a opção Excluir dados no app ou desinstale o app para apagar todos os dados locais. Você usava o DrinkControl? Veja como importar seu diário para o Mindrink."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "O Mindrink recomenda que eu pare de beber?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Não. O Mindrink foi feito para consciência e equilíbrio, não para abstinência. Acreditamos que ficar totalmente sem álcool nem sempre é a resposta — consciência, acompanhamento e pequenos hábitos podem fazer diferença. Transparência traz controle, e controle traz liberdade. Saiba mais sobre como refletir sobre seus hábitos."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "O Mindrink funciona para todos os tipos de bebidas?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Sim. O Mindrink calcula unidades com base no volume e no teor alcoólico (ABV), então funciona para cerveja, vinho, destilados, coquetéis e qualquer outra bebida alcoólica. Basta informar o volume e a porcentagem de álcool. Veja nosso guia sobre o que conta como uma bebida."
-        }
-      }
       ]
     }
     </script>
@@ -111,6 +111,7 @@
         }
     </script>
     <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/assets/reading-paths.css?v=20261219">
 </head>
 <body>
     <!-- Sticky Header -->
@@ -150,127 +151,79 @@
 
     <main>
     <!-- Intro Section -->
-    <section class="philosophy">
+    <section class="philosophy faq-intro">
         <div class="container narrow">
             <p class="breadcrumb"><a href="/pt/discover/">Descobrir</a> / Perguntas frequentes</p>
             <h1 class="page-title">Perguntas frequentes</h1>
-            <p style="font-size: 18px; color: var(--text-light); line-height: 1.7; text-align: center; max-width: 700px; margin: 0 auto 48px;">
+            <p class="faq-lede">
                 Respostas rápidas sobre o Mindrink, seus dados e os limites. Para mais detalhes, veja nossa <a href="/pt/methodology.html" class="footer-link">metodologia</a> ou leia nosso <a href="/pt/blog/" class="footer-link">blog</a>.
             </p>
         </div>
     </section>
 
     <!-- FAQ Content -->
-    <section class="how-it-works">
+    <section class="how-it-works faq-content">
         <div class="container narrow">
-            <div style="display: flex; flex-direction: column; gap: 24px;">
-                <details class="feature" style="padding: 24px 32px;">
-                    <summary style="font-size: 20px; font-weight: 600; color: var(--text-dark); cursor: pointer; list-style: none; margin-bottom: 12px;">
-                        <span style="display: flex; align-items: center; gap: 8px;">
-                            <span>Meu histórico de consumo fica na nuvem?</span>
-                        </span>
-                    </summary>
-                    <p class="feature-text" style="margin-top: 16px;">
-                        Seu histórico de consumo de álcool fica no seu dispositivo. Se exportar um backup, você escolhe onde salvá-lo. Por padrão, o Mindrink coleta uma quantidade limitada de dados sobre o uso do app. Você pode desativar essa coleta em Gestão de dados. Nossa <a href="/pt/privacy.html" class="footer-link">política de privacidade</a> explica a análise de uso e o envio separado de relatórios de falhas do app.
-                    </p>
+            <a href="/pt/alcohol-unit-calculator/" class="faq-card faq-calculator">
+                <strong>Calculadora de unidades de álcool</strong>
+                <span>Informe o volume e o teor alcoólico para calcular a quantidade de álcool em gramas e unidades.</span>
+            </a>
+            <h2>Como usar o Mindrink</h2>
+            <div class="faq-questions">
+                <details class="feature">
+                    <summary>Meu histórico de consumo fica na nuvem?</summary>
+                    <p class="feature-text">Seu histórico de consumo de álcool fica no seu dispositivo. Se exportar um backup, você escolhe onde salvá-lo. Por padrão, o Mindrink coleta uma quantidade limitada de dados sobre o uso do app. Você pode desativar essa coleta em Gestão de dados. Nossa <a href="/pt/privacy.html" class="footer-link">política de privacidade</a> explica a análise de uso e o envio separado de relatórios de falhas do app.</p>
                 </details>
-
-                <details class="feature" style="padding: 24px 32px;">
-                    <summary style="font-size: 20px; font-weight: 600; color: var(--text-dark); cursor: pointer; list-style: none; margin-bottom: 12px;">
-                        <span style="display: flex; align-items: center; gap: 8px;">
-                            <span>Posso registrar meu consumo de álcool de forma privada?</span>
-                        </span>
-                    </summary>
-                    <p class="feature-text" style="margin-top: 16px;">
-                        Sim. Com o Mindrink, você pode registrar suas bebidas no iPhone ou no Android sem criar uma conta. Seus registros de consumo ficam no seu dispositivo.
-                    </p>
+                <details class="feature">
+                    <summary>Posso registrar meu consumo de álcool de forma privada?</summary>
+                    <p class="feature-text">Sim. Com o Mindrink, você pode registrar suas bebidas no iPhone ou no Android sem criar uma conta. Seus registros de consumo ficam no seu dispositivo.</p>
+                    <p class="feature-text"><a href="/pt/private-alcohol-tracking.html" class="footer-link">Registro privado sem conta</a></p>
                 </details>
-
-                <details class="feature" style="padding: 24px 32px;">
-                    <summary style="font-size: 20px; font-weight: 600; color: var(--text-dark); cursor: pointer; list-style: none; margin-bottom: 12px;">
-                        <span style="display: flex; align-items: center; gap: 8px;">
-                            <span>Quão precisos são os limites?</span>
-                        </span>
-                    </summary>
-                    <p class="feature-text" style="margin-top: 16px;">
-                        Os limites são baseados em diretrizes de saúde pública, simplificadas para clareza. São recomendações gerais, não prescrições pessoais. Cada corpo e situação são diferentes. Para uma explicação detalhada, veja nossa <a href="/pt/methodology.html" class="footer-link">metodologia</a>.
-                    </p>
+                <details class="feature">
+                    <summary>Quão precisos são os limites?</summary>
+                    <p class="feature-text">Os limites são baseados em diretrizes de saúde pública, simplificadas para clareza. São recomendações gerais, não prescrições pessoais. Cada corpo e situação são diferentes. Para uma explicação detalhada, veja nossa <a href="/pt/methodology.html" class="footer-link">metodologia</a>.</p>
                 </details>
-
-                <details class="feature" style="padding: 24px 32px;">
-                    <summary style="font-size: 20px; font-weight: 600; color: var(--text-dark); cursor: pointer; list-style: none; margin-bottom: 12px;">
-                        <span style="display: flex; align-items: center; gap: 8px;">
-                            <span>Posso exportar ou apagar meus dados?</span>
-                        </span>
-                    </summary>
-                    <p class="feature-text" style="margin-top: 16px;">
-                        Sim. Você pode exportar seus dados em CSV para sua própria análise. Também pode exportar um arquivo de backup para importar em outro dispositivo se trocar de telefone. Para apagar os dados, use a opção Excluir dados no app ou desinstale o app para apagar todos os dados locais.
-                    </p>
+                <details class="feature">
+                    <summary>Posso exportar ou apagar meus dados?</summary>
+                    <p class="feature-text">Sim. Você pode exportar seus dados em CSV para sua própria análise. Também pode exportar um arquivo de backup para importar em outro dispositivo se trocar de telefone. Para apagar os dados, use a opção Excluir dados no app ou desinstale o app para apagar todos os dados locais.</p>
                     <p class="feature-text">Você usava o DrinkControl? Veja como <a href="/pt/import-drinkcontrol-to-mindrink.html">importar seu diário para o Mindrink</a>.</p>
                 </details>
-
-                <details class="feature" style="padding: 24px 32px;">
-                    <summary style="font-size: 20px; font-weight: 600; color: var(--text-dark); cursor: pointer; list-style: none; margin-bottom: 12px;">
-                        <span style="display: flex; align-items: center; gap: 8px;">
-                            <span>O Mindrink recomenda que eu pare de beber?</span>
-                        </span>
-                    </summary>
-                    <p class="feature-text" style="margin-top: 16px;">
-                        Não. O Mindrink foi feito para consciência e equilíbrio, não para abstinência. Acreditamos que ficar totalmente sem álcool nem sempre é a resposta — consciência, acompanhamento e pequenos hábitos podem fazer diferença. Transparência traz controle, e controle traz liberdade. Saiba mais sobre <a href="/pt/blog/am-i-drinking-too-much-without-judgment.html" class="footer-link">como refletir sobre seus hábitos</a>.
-                    </p>
+                <details class="feature">
+                    <summary>O Mindrink recomenda que eu pare de beber?</summary>
+                    <p class="feature-text">Não. O Mindrink foi feito para consciência e equilíbrio, não para abstinência. Acreditamos que ficar totalmente sem álcool nem sempre é a resposta — consciência, acompanhamento e pequenos hábitos podem fazer diferença. Transparência traz controle, e controle traz liberdade. Saiba mais sobre <a href="/pt/blog/am-i-drinking-too-much-without-judgment.html" class="footer-link">como refletir sobre seus hábitos</a>.</p>
                 </details>
-
-                <details class="feature" style="padding: 24px 32px;">
-                    <summary style="font-size: 20px; font-weight: 600; color: var(--text-dark); cursor: pointer; list-style: none; margin-bottom: 12px;">
-                        <span style="display: flex; align-items: center; gap: 8px;">
-                            <span>O Mindrink funciona para todos os tipos de bebidas?</span>
-                        </span>
-                    </summary>
-                    <p class="feature-text" style="margin-top: 16px;">
-                        Sim. O Mindrink calcula unidades com base no volume e no teor alcoólico (ABV), então funciona para cerveja, vinho, destilados, coquetéis e qualquer outra bebida alcoólica. Basta informar o volume e a porcentagem de álcool. Experimente a <a href="/pt/alcohol-unit-calculator/" class="footer-link">calculadora de unidades e gramas de álcool</a> ou veja o <a href="/pt/blog/what-counts-as-a-drink-alcohol-units.html" class="footer-link">guia sobre o que conta como uma bebida</a>.
-                    </p>
+                <details class="feature">
+                    <summary>O Mindrink funciona para todos os tipos de bebidas?</summary>
+                    <p class="feature-text">Sim. O Mindrink calcula unidades com base no volume e no teor alcoólico (ABV), então funciona para cerveja, vinho, destilados, coquetéis e qualquer outra bebida alcoólica. Basta informar o volume e a porcentagem de álcool. Experimente a <a href="/pt/alcohol-unit-calculator/" class="footer-link">calculadora de unidades e gramas de álcool</a> ou veja o <a href="/pt/blog/what-counts-as-a-drink-alcohol-units.html" class="footer-link">guia sobre o que conta como uma bebida</a>.</p>
                 </details>
             </div>
+            <h2>Bebidas e hábitos</h2>
+            <a href="/pt/dry-day.html" class="faq-card">
+                <strong>O que é um dia sem álcool?</strong>
+                <span>Um dia em que você não bebe álcool.</span>
+            </a>
+            <a href="/pt/alcohol-units.html" class="faq-card">
+                <strong>Quantas unidades tem uma dose?</strong>
+                <span>As unidades medem o álcool puro. A quantidade depende do volume e do teor alcoólico.</span>
+            </a>
+            <a href="/pt/reduce-drinking.html" class="faq-card">
+                <strong>Beber menos sem parar de vez</strong>
+                <span>Uma dose menor ou um dia sem álcool pode mudar o total da semana.</span>
+            </a>
+            <a href="/pt/binge-drinking.html" class="faq-card">
+                <strong>O que é binge drinking?</strong>
+                <span>Beber muito álcool em pouco tempo.</span>
+            </a>
+            <a href="/pt/blog/why-weekly-drinking-patterns-matter.html#example-week" class="faq-card">
+                <strong>O que o resumo semanal mostra?</strong>
+                <span>Você pode distinguir os dias sem álcool, os de maior consumo e os que ficaram sem registro.</span>
+            </a>
+            <a href="/pt/what-to-look-for-in-alcohol-tracker.html" class="faq-card">
+                <strong>O que olhar num app?</strong>
+                <span>Compare o registro, as unidades, o resumo semanal, a exportação, a privacidade e o preço.</span>
+            </a>
         </div>
     </section>
-    <!-- Knowledge Links -->
-    <section class="knowledge-section" aria-labelledby="faq-knowledge-title-pt">
-        <div class="container">
-            <div class="knowledge-header">
-                <h2 class="knowledge-title" id="faq-knowledge-title-pt">Entenda seu padrão de consumo</h2>
-                <p class="knowledge-text">
-                    Respostas claras sobre unidades, dias sem álcool, redução e conversões rápidas.
-                </p>
-            </div>
-            <div class="knowledge-links">
-                <a href="/pt/dry-day.html" class="knowledge-link">
-                    <span class="knowledge-link-title">O que é um dia sem álcool?</span>
-                    <span class="knowledge-link-text">Um marcador simples para ver pausas.</span>
-                </a>
-                <a href="/pt/alcohol-units.html" class="knowledge-link">
-                    <span class="knowledge-link-title">Unidades de álcool explicadas</span>
-                    <span class="knowledge-link-text">Comparar cerveja, vinho e destilados.</span>
-                </a>
-                <a href="/pt/reduce-drinking.html" class="knowledge-link">
-                    <span class="knowledge-link-title">Beber menos sem parar</span>
-                    <span class="knowledge-link-text">Pequenas mudanças que alteram o padrão.</span>
-                </a>
-                <a href="/pt/alcohol-unit-calculator/" class="knowledge-link">
-                    <span class="knowledge-link-title">Calculadora de unidades e gramas de álcool</span>
-                    <span class="knowledge-link-text">Calcule unidades e gramas de álcool puro a partir do volume e do teor alcoólico.</span>
-                </a>
-                <a href="/pt/private-alcohol-tracking.html" class="knowledge-link">
-                    <span class="knowledge-link-title">Registro privado de álcool</span>
-                    <span class="knowledge-link-text">Registrar sem perfil público nem conta obrigatória.</span>
-                </a>
-                <a href="/pt/what-to-look-for-in-alcohol-tracker.html" class="knowledge-link">
-                    <span class="knowledge-link-title">O que procurar em um rastreador</span>
-                    <span class="knowledge-link-text">Comparar registro, análise, exportação, privacidade e paywalls.</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
     </main>
 
     <!-- Footer -->

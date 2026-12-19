@@ -48,7 +48,7 @@ for (const locale of locales) {
   });
 }
 
-for (const path of ['binge-drinking.html','dry-day.html','private-alcohol-tracking.html','reduce-drinking.html','what-to-look-for-in-alcohol-tracker.html','it/faq.html']) {
+for (const path of ['binge-drinking.html','dry-day.html','private-alcohol-tracking.html','reduce-drinking.html','what-to-look-for-in-alcohol-tracker.html', ...locales.map(lang => (lang === 'en' ? '' : lang + '/') + 'faq.html')]) {
   test(`${path}: FAQ schema matches the existing visible questions and answers`, () => {
     const html = read(path), main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
     const faqs = [...main.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details>/g)].map(([, detail]) => ({

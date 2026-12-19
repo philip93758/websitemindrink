@@ -335,10 +335,6 @@ async function run(b, lang, [width, height], js) {
         r.discover = true;
       } else await p.goto(origin + tracker);
       const entry = p.locator('main a[href="' + prefix + guide + overview + '"]');
-      if (!(await entry.count())) {
-        r.tracker = 'missing';
-        return;
-      }
       assert.equal(await entry.count(), 1);
       await entry.first().click();
       await checkOverview(p, f);
@@ -444,13 +440,11 @@ async function controls(b, lang) {
     const extra = {};
     for (const lang of langs) extra[lang] = await controls(b, lang);
     const report = { version: b.version(), results, extra, failures };
-    if (results.some((r) => r.tracker === 'missing'))
-      console.warn('Missing checklist links: these journeys are blocked, not passes.');
     if (out) fs.writeFileSync(path.join(out, 'results.json'), JSON.stringify(report, null, 2));
     console.log({
       layouts: results.length,
       trips: results.reduce((a, r) => a + r.trips.length, 0),
-      missing: results.filter((r) => r.tracker === 'missing').length,
+      trackerLinks: results.filter((r) => r.tracker).length,
       failures: failures.length,
       samples: failures.slice(0, 2),
     });

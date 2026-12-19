@@ -10,14 +10,8 @@ test('routes each English FAQ answer to the page promised by its question', () =
   const faq = readFileSync(join(ROOT, 'faq.html'), 'utf8');
   const weeklyArticle = join(ROOT, 'blog', 'why-weekly-drinking-patterns-matter.html');
 
-  assert.match(
-    faq,
-    /Can I reduce drinking without quitting\?[\s\S]*?href="\/reduce-drinking\.html"/,
-  );
-  assert.match(
-    faq,
-    /Why track weekly patterns\?[\s\S]*?href="\/blog\/why-weekly-drinking-patterns-matter\.html"/,
-  );
+  assert.match(faq, /href="\/reduce-drinking\.html" class="faq-card">\s*<strong>Reduce drinking without quitting<\/strong>/);
+  assert.match(faq, /href="\/blog\/why-weekly-drinking-patterns-matter\.html#example-week" class="faq-card">\s*<strong>How does a week of entries help\?<\/strong>/);
   assert.ok(existsSync(weeklyArticle), 'weekly-pattern FAQ target must exist');
 });
 
@@ -42,7 +36,7 @@ for (const [locale, [cloudQuestion, trackingQuestion, settingsLabel, policyLabel
       const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
         .map(match => JSON.parse(match[1])).filter(item => item['@type'] === 'FAQPage');
       assert.equal(schemas.length, 1);
-      assert.equal(schemas[0].mainEntity.length, locale === 'en' ? 12 : 6);
+      assert.equal(schemas[0].mainEntity.length, 6);
       const questions = schemas[0].mainEntity.filter(item => item.name === name);
       assert.equal(questions.length, 1);
       assert.equal(questions[0]['@type'], 'Question');
@@ -51,7 +45,7 @@ for (const [locale, [cloudQuestion, trackingQuestion, settingsLabel, policyLabel
       const entries = [...html.matchAll(/<details class="feature"[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)]
         .filter(match => normalize(match[1]) === name);
       assert.equal(entries.length, 1);
-      const visibleAnswer = entries[0][2].match(/<p[^>]*>([\s\S]*?)<\/p>/)[1];
+      const visibleAnswer = [...entries[0][2].matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map(m => m[1]).join(' ');
       assert.equal(normalize(visibleAnswer), questions[0].acceptedAnswer.text);
       assert.match(visibleAnswer, /Mindrink/);
       if (kind === 'cloud storage') {

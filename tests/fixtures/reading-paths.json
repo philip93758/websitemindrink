@@ -1,0 +1,610 @@
+{
+  "en": {
+    "criteria": [
+      [
+        "Logging",
+        "Can I log a drink in a few taps?"
+      ],
+      [
+        "Units",
+        "Can I enter the serving size and alcohol percentage?"
+      ],
+      [
+        "Weekly view",
+        "Can I see weekly totals, alcohol-free days and heavier days?"
+      ],
+      [
+        "Export",
+        "Can I keep a copy of my diary?"
+      ],
+      [
+        "Privacy",
+        "Where is my diary stored, and who can see it?"
+      ],
+      [
+        "Cost",
+        "Which features require a subscription?"
+      ]
+    ],
+    "topics": [
+      [
+        "What is a dry day?",
+        "A day when you drink no alcohol."
+      ],
+      [
+        "How many units are in common drinks?",
+        "Units measure pure alcohol. The amount depends on serving size and strength."
+      ],
+      [
+        "Reduce drinking without quitting",
+        "A smaller serving or an alcohol-free day can change the weekly total."
+      ],
+      [
+        "What is binge drinking?",
+        "Drinking a large amount of alcohol in a short time."
+      ],
+      [
+        "How does a week of entries help?",
+        "See which days were alcohol-free, which were heavier and where entries are missing."
+      ],
+      [
+        "What to look for in a tracker",
+        "Check logging, units, weekly summaries, exports, privacy and price."
+      ]
+    ],
+    "questions": [
+      "Is my drinking history stored in the cloud?",
+      "Is private alcohol tracking possible?",
+      "How accurate are the limits?",
+      "Can I export or delete my data?",
+      "Is Mindrink recommending that I stop drinking?",
+      "Does Mindrink work for all types of drinks?"
+    ],
+    "labels": {
+      "compare": "Compare how four apps log drinks and show your week",
+      "reduce": "See a week with drinks, alcohol-free days and gaps in the diary",
+      "binge": "Compare the alcohol in different serving sizes",
+      "dry": "See how a recorded alcohol-free day differs from a blank day in the example week.",
+      "calculator": "Alcohol unit calculator",
+      "description": "Enter the size and strength of a drink to see grams of alcohol, units and estimated calories.",
+      "appHeading": "Using Mindrink",
+      "privacy": "Private tracking without an account",
+      "topicHeading": "Drinks and habits",
+      "answers": "Short answers",
+      "calculate": "Calculator",
+      "faq": "FAQ"
+    }
+  },
+  "de": {
+    "criteria": [
+      [
+        "Eingabe",
+        "Kann ich ein Getränk mit wenigen Fingertipps eintragen?"
+      ],
+      [
+        "Einheiten",
+        "Kann ich Menge und Alkoholgehalt eingeben?"
+      ],
+      [
+        "Wochenansicht",
+        "Sehe ich die Wochenmenge, alkoholfreie Tage und Tage mit höherem Konsum?"
+      ],
+      [
+        "Export",
+        "Kann ich eine Kopie meines Tagebuchs speichern?"
+      ],
+      [
+        "Datenschutz",
+        "Wo werden meine Einträge gespeichert und wer kann sie sehen?"
+      ],
+      [
+        "Kosten",
+        "Für welche Funktionen brauche ich ein Abo?"
+      ]
+    ],
+    "topics": [
+      [
+        "Was ist ein trockener Tag?",
+        "Ein Tag, an dem du keinen Alkohol trinkst."
+      ],
+      [
+        "Was ist eine Alkoholeinheit?",
+        "Eine Einheit misst reinen Alkohol. Menge und Alkoholgehalt bestimmen die Zahl der Einheiten."
+      ],
+      [
+        "Weniger trinken, ohne aufzuhören",
+        "Ein kleineres Glas oder ein alkoholfreier Tag kann die Wochenmenge verändern."
+      ],
+      [
+        "Was heißt Binge Drinking?",
+        "In kurzer Zeit viel Alkohol trinken."
+      ],
+      [
+        "Was zeigt der Wochenüberblick?",
+        "Er zeigt alkoholfreie Tage, Tage mit höherem Konsum und Lücken im Protokoll."
+      ],
+      [
+        "Worauf bei einer App achten?",
+        "Vergleiche Eingabe, Einheiten, Wochenübersicht, Export, Datenschutz und Preis."
+      ]
+    ],
+    "questions": [
+      "Wird mein Trinkverlauf in der Cloud gespeichert?",
+      "Kann ich meinen Alkoholkonsum privat erfassen?",
+      "Wie genau sind die Limits?",
+      "Kann ich meine Daten exportieren oder löschen?",
+      "Empfiehlt Mindrink, dass ich aufhören soll zu trinken?",
+      "Funktioniert Mindrink für alle Arten von Getränken?"
+    ],
+    "labels": {
+      "compare": "Vier Apps im Vergleich – so erfasst du Getränke und siehst deine Woche",
+      "reduce": "Beispielwoche mit Getränken, alkoholfreien Tagen und fehlenden Einträgen ansehen",
+      "binge": "Alkoholgehalt verschiedener Portionsgrößen vergleichen",
+      "dry": "Die Beispielwoche zeigt den Unterschied zwischen einem als alkoholfrei markierten Tag und einem Tag ohne Eintrag.",
+      "calculator": "Alkoholrechner",
+      "description": "Gib Menge und Alkoholgehalt ein, um die Gramm Alkohol und die Einheiten zu berechnen.",
+      "appHeading": "Mindrink nutzen",
+      "privacy": "Privat und ohne Konto protokollieren",
+      "topicHeading": "Getränke und Gewohnheiten",
+      "answers": "Kurz erklärt",
+      "calculate": "Rechner",
+      "faq": "FAQ"
+    }
+  },
+  "es": {
+    "criteria": [
+      [
+        "Registro",
+        "¿Puedo anotar una bebida con unos pocos toques?"
+      ],
+      [
+        "Unidades",
+        "¿Puedo indicar el volumen y la graduación?"
+      ],
+      [
+        "Vista semanal",
+        "¿Veo el total, los días sin alcohol y los de mayor consumo?"
+      ],
+      [
+        "Exportación",
+        "¿Puedo guardar una copia de mi diario?"
+      ],
+      [
+        "Privacidad",
+        "¿Dónde se guardan mis datos y quién puede verlos?"
+      ],
+      [
+        "Precio",
+        "¿Qué funciones requieren una suscripción?"
+      ]
+    ],
+    "topics": [
+      [
+        "¿Qué es un día sin alcohol?",
+        "Un día en el que no bebes alcohol."
+      ],
+      [
+        "¿Cuántas unidades tiene una copa?",
+        "Las unidades miden el alcohol puro. Dependen del volumen y la graduación."
+      ],
+      [
+        "Beber menos sin dejarlo del todo",
+        "Una copa más pequeña o un día sin alcohol pueden cambiar el total semanal."
+      ],
+      [
+        "¿Qué es el binge drinking?",
+        "Beber mucho alcohol en poco tiempo."
+      ],
+      [
+        "¿Qué muestra el resumen semanal?",
+        "Distingue los días sin alcohol, los de mayor consumo y los que no tienen registros."
+      ],
+      [
+        "¿Qué mirar en una app?",
+        "Compara registro, unidades, resumen semanal, exportación, privacidad y precio."
+      ]
+    ],
+    "questions": [
+      "¿Mi historial de consumo se guarda en la nube?",
+      "¿Puedo llevar un registro privado de mi consumo de alcohol?",
+      "¿Qué tan precisos son los límites?",
+      "¿Puedo exportar o borrar mis datos?",
+      "¿Mindrink recomienda que deje de beber?",
+      "¿Funciona Mindrink para todo tipo de bebidas?"
+    ],
+    "labels": {
+      "compare": "Compara cómo se registra una bebida y se ve la semana en cuatro apps",
+      "reduce": "Ver una semana con bebidas, días sin alcohol y días sin registrar",
+      "binge": "Comparar cuánto alcohol hay en distintas raciones",
+      "dry": "En la semana de ejemplo puedes ver la diferencia entre un día marcado como sin alcohol y un día sin registrar.",
+      "calculator": "Calculadora de unidades de alcohol",
+      "description": "Introduce el volumen y la graduación para calcular los gramos de alcohol y las unidades.",
+      "appHeading": "Cómo usar Mindrink",
+      "privacy": "Registro privado sin cuenta",
+      "topicHeading": "Bebidas y hábitos",
+      "answers": "Respuestas breves",
+      "calculate": "Calculadora",
+      "faq": "FAQ"
+    }
+  },
+  "fr": {
+    "criteria": [
+      [
+        "Saisie",
+        "Puis-je noter un verre en quelques gestes ?"
+      ],
+      [
+        "Unités",
+        "Puis-je préciser le volume et le degré d’alcool ?"
+      ],
+      [
+        "Bilan hebdomadaire",
+        "Puis-je voir le total, les jours sans alcool et ceux où j’ai bu davantage ?"
+      ],
+      [
+        "Export",
+        "Puis-je garder une copie de mon journal ?"
+      ],
+      [
+        "Confidentialité",
+        "Où sont stockées mes données et qui peut les consulter ?"
+      ],
+      [
+        "Prix",
+        "Quelles fonctions nécessitent un abonnement ?"
+      ]
+    ],
+    "topics": [
+      [
+        "Qu’est-ce qu’un jour sans alcool ?",
+        "Une journée où vous ne buvez pas d’alcool."
+      ],
+      [
+        "Combien d’unités dans un verre ?",
+        "Les unités mesurent l’alcool pur. Leur nombre dépend du volume et du degré d’alcool."
+      ],
+      [
+        "Réduire sans tout arrêter",
+        "Un verre moins rempli ou un jour sans alcool peut changer le total de la semaine."
+      ],
+      [
+        "C’est quoi, le binge drinking ?",
+        "Boire beaucoup d’alcool en peu de temps."
+      ],
+      [
+        "Que montre le bilan de la semaine ?",
+        "Il distingue les jours sans alcool, ceux où vous avez bu davantage et les jours sans saisie."
+      ],
+      [
+        "Que regarder dans une appli ?",
+        "Comparez la saisie, les unités, le bilan hebdomadaire, l’export, la confidentialité et le prix."
+      ]
+    ],
+    "questions": [
+      "Mon historique de consommation est-il stocké dans le cloud ?",
+      "Puis-je suivre ma consommation d’alcool en privé ?",
+      "Les limites sont-elles fiables ?",
+      "Puis-je exporter ou supprimer mes données ?",
+      "Mindrink recommande-t-elle d’arrêter de boire ?",
+      "Mindrink fonctionne-t-elle pour tous les types de boissons ?"
+    ],
+    "labels": {
+      "compare": "Comparez la saisie d’un verre et le bilan de la semaine dans quatre applis",
+      "reduce": "Voir une semaine avec des verres, des jours sans alcool et des jours non renseignés",
+      "binge": "Comparer la quantité d’alcool selon la taille du verre",
+      "dry": "Dans cette semaine d’exemple, voyez la différence entre un jour noté sans alcool et un jour sans aucune entrée.",
+      "calculator": "Calculateur d’unités d’alcool",
+      "description": "Indiquez le volume et le degré d’alcool pour obtenir la quantité d’alcool en grammes et en unités.",
+      "appHeading": "Utiliser Mindrink",
+      "privacy": "Suivi privé sans compte",
+      "topicHeading": "Boissons et habitudes",
+      "answers": "Réponses courtes",
+      "calculate": "Calculateur",
+      "faq": "FAQ"
+    }
+  },
+  "id": {
+    "criteria": [
+      [
+        "Pencatatan",
+        "Bisakah saya mencatat minuman dengan beberapa ketukan saja?"
+      ],
+      [
+        "Unit",
+        "Bisakah saya memasukkan volume dan kadar alkohol?"
+      ],
+      [
+        "Ringkasan mingguan",
+        "Bisakah saya melihat total mingguan, hari tanpa alkohol, dan hari saat saya minum lebih banyak?"
+      ],
+      [
+        "Ekspor",
+        "Bisakah saya menyimpan salinan catatan saya?"
+      ],
+      [
+        "Privasi",
+        "Di mana catatan saya disimpan dan siapa yang bisa melihatnya?"
+      ],
+      [
+        "Biaya",
+        "Fitur apa saja yang memerlukan langganan?"
+      ]
+    ],
+    "topics": [
+      [
+        "Apa itu hari tanpa alkohol?",
+        "Hari saat kamu tidak minum alkohol sama sekali."
+      ],
+      [
+        "Berapa unit dalam satu gelas?",
+        "Unit mengukur alkohol murni. Jumlahnya tergantung pada volume dan kadar alkohol."
+      ],
+      [
+        "Kurangi minum tanpa berhenti total",
+        "Porsi yang lebih kecil atau satu hari tanpa alkohol bisa mengubah total mingguan."
+      ],
+      [
+        "Apa itu binge drinking?",
+        "Minum banyak alkohol dalam waktu singkat."
+      ],
+      [
+        "Apa yang terlihat di ringkasan mingguan?",
+        "Kamu bisa membedakan hari tanpa alkohol, hari dengan konsumsi lebih banyak, dan hari tanpa catatan."
+      ],
+      [
+        "Apa yang perlu dilihat di aplikasi?",
+        "Bandingkan cara mencatat, unit, ringkasan mingguan, ekspor, privasi, dan biaya."
+      ]
+    ],
+    "questions": [
+      "Apakah riwayat konsumsi saya disimpan di cloud?",
+      "Apakah saya bisa mencatat konsumsi alkohol secara privat?",
+      "Seberapa akurat batasannya?",
+      "Apakah saya bisa mengekspor atau menghapus data saya?",
+      "Apakah Mindrink menyarankan saya berhenti minum?",
+      "Apakah Mindrink bisa digunakan untuk semua jenis minuman?"
+    ],
+    "labels": {
+      "compare": "Bandingkan cara mencatat minuman dan melihat ringkasan mingguan di empat aplikasi",
+      "reduce": "Lihat contoh satu minggu dengan catatan minuman, hari tanpa alkohol, dan hari tanpa catatan",
+      "binge": "Bandingkan jumlah alkohol dalam berbagai ukuran sajian",
+      "dry": "Lihat perbedaan antara hari yang kamu tandai sebagai hari tanpa alkohol dan hari yang tidak kamu catat dalam contoh minggu ini.",
+      "calculator": "Kalkulator unit alkohol",
+      "description": "Masukkan volume dan kadar alkohol untuk melihat jumlah alkohol dalam gram dan unit.",
+      "appHeading": "Menggunakan Mindrink",
+      "privacy": "Catatan pribadi tanpa akun",
+      "topicHeading": "Minuman dan kebiasaan",
+      "answers": "Jawaban singkat",
+      "calculate": "Kalkulator",
+      "faq": "FAQ"
+    }
+  },
+  "it": {
+    "criteria": [
+      [
+        "Registrazione",
+        "Posso annotare una bevanda in pochi tocchi?"
+      ],
+      [
+        "Unità",
+        "Posso indicare il volume e la gradazione alcolica?"
+      ],
+      [
+        "Riepilogo settimanale",
+        "Vedo il totale, i giorni senza alcol e quelli in cui ho bevuto di più?"
+      ],
+      [
+        "Esportazione",
+        "Posso salvare una copia del mio diario?"
+      ],
+      [
+        "Privacy",
+        "Dove vengono salvati i miei dati e chi può vederli?"
+      ],
+      [
+        "Costo",
+        "Quali funzioni richiedono un abbonamento?"
+      ]
+    ],
+    "topics": [
+      [
+        "Che cos’è un giorno senza alcol?",
+        "Un giorno in cui non bevi alcol."
+      ],
+      [
+        "Quante unità ha un bicchiere?",
+        "Le unità misurano l’alcol puro. Il numero dipende dal volume e dalla gradazione."
+      ],
+      [
+        "Bere meno senza smettere del tutto",
+        "Un bicchiere meno pieno o un giorno senza alcol possono cambiare il totale settimanale."
+      ],
+      [
+        "Che cos’è il binge drinking?",
+        "Bere molto alcol in poco tempo."
+      ],
+      [
+        "A cosa serve il riepilogo settimanale?",
+        "Distingui i giorni senza alcol da quelli in cui hai bevuto di più e da quelli senza registrazioni."
+      ],
+      [
+        "Cosa guardare in un’app?",
+        "Confronta registrazione, unità, riepilogo settimanale, esportazione, privacy e costo."
+      ]
+    ],
+    "questions": [
+      "I miei dati sulle consumazioni sono archiviati nel cloud?",
+      "Posso tenere un registro privato del mio consumo di alcol?",
+      "Quanto sono affidabili i limiti mostrati?",
+      "Posso esportare o eliminare i miei dati?",
+      "Mindrink mi sta consigliando di smettere di bere?",
+      "Mindrink funziona per tutti i tipi di bevande?"
+    ],
+    "labels": {
+      "compare": "Confronta come si registra una bevanda e si consulta il riepilogo settimanale in quattro app",
+      "reduce": "Guarda una settimana con bevande, giorni senza alcol e giorni senza registrazioni",
+      "binge": "Confronta quanto alcol contengono porzioni diverse",
+      "dry": "Nella settimana di esempio puoi vedere la differenza tra un giorno segnato come senza alcol e un giorno senza registrazioni.",
+      "calculator": "Calcolatore di unità alcoliche",
+      "description": "Calcola i grammi di alcol e confronta le unità Mindrink da 10 g con le UA italiane da 12 g.",
+      "appHeading": "Usare Mindrink",
+      "privacy": "Diario privato senza account",
+      "topicHeading": "Bevande e abitudini",
+      "answers": "Risposte brevi",
+      "calculate": "Calcolatore",
+      "faq": "FAQ"
+    }
+  },
+  "ja": {
+    "criteria": [
+      [
+        "記録のしやすさ",
+        "数回のタップでお酒を記録できますか？"
+      ],
+      [
+        "単位",
+        "飲んだ量とアルコール度数を入力できますか？"
+      ],
+      [
+        "週ごとの表示",
+        "週の合計や、飲まなかった日、多めに飲んだ日がわかりますか？"
+      ],
+      [
+        "書き出し",
+        "記録のコピーを保存できますか？"
+      ],
+      [
+        "プライバシー",
+        "記録はどこに保存され、誰が見ることができますか？"
+      ],
+      [
+        "料金",
+        "どの機能に有料プランが必要ですか？"
+      ]
+    ],
+    "topics": [
+      [
+        "ドライデーとは？",
+        "お酒をまったく飲まない日のことです。"
+      ],
+      [
+        "1杯は何単位？",
+        "純アルコール量を表す単位です。飲んだ量と度数によって変わります。"
+      ],
+      [
+        "やめずに減らす",
+        "グラスに注ぐ量を減らしたり、飲まない日を設けたりすると、週の合計が変わります。"
+      ],
+      [
+        "ビンジドリンキングとは？",
+        "短い時間に多量のお酒を飲むことです。"
+      ],
+      [
+        "1週間を振り返ると何がわかりますか？",
+        "飲まなかった日、多めに飲んだ日、記録のない日を見分けられます。"
+      ],
+      [
+        "アプリで何を見る？",
+        "記録方法、単位、週のまとめ、データの書き出し、プライバシー、料金を比べます。"
+      ]
+    ],
+    "questions": [
+      "飲酒データはクラウドに保存されますか？",
+      "飲酒記録を非公開でつけられますか？",
+      "表示される上限値はどのくらい正確ですか？",
+      "データのエクスポートや削除はできますか？",
+      "Mindrinkはお酒をやめることを勧めていますか？",
+      "Mindrinkはすべての種類のお酒に対応していますか？"
+    ],
+    "labels": {
+      "compare": "4つのアプリで、お酒の記録方法と1週間の振り返り方を比べる",
+      "reduce": "飲んだ日、飲まなかった日、記録のない日がある1週間の例を見る",
+      "binge": "飲む量によって純アルコール量がどう変わるか比べる",
+      "dry": "飲まなかったと記録した日と、何も記録していない日の違いを、1週間の例で見てみましょう。",
+      "calculator": "純アルコール量の計算",
+      "description": "お酒の量と度数から、純アルコール量（g）とドリンク数を計算できます。",
+      "appHeading": "Mindrinkの使い方",
+      "privacy": "アカウントなしで非公開の記録をつける",
+      "topicHeading": "お酒と飲み方",
+      "answers": "よくある疑問",
+      "calculate": "計算ツール",
+      "faq": "FAQ"
+    }
+  },
+  "pt": {
+    "criteria": [
+      [
+        "Registro",
+        "Consigo registrar uma bebida com poucos toques?"
+      ],
+      [
+        "Unidades",
+        "Posso informar o volume e o teor alcoólico?"
+      ],
+      [
+        "Resumo semanal",
+        "Vejo o total, os dias sem álcool e os de maior consumo?"
+      ],
+      [
+        "Exportação",
+        "Posso salvar uma cópia do meu diário?"
+      ],
+      [
+        "Privacidade",
+        "Onde ficam meus registros e quem pode vê-los?"
+      ],
+      [
+        "Preço",
+        "Quais recursos exigem assinatura?"
+      ]
+    ],
+    "topics": [
+      [
+        "O que é um dia sem álcool?",
+        "Um dia em que você não bebe álcool."
+      ],
+      [
+        "Quantas unidades tem uma dose?",
+        "As unidades medem o álcool puro. A quantidade depende do volume e do teor alcoólico."
+      ],
+      [
+        "Beber menos sem parar de vez",
+        "Uma dose menor ou um dia sem álcool pode mudar o total da semana."
+      ],
+      [
+        "O que é binge drinking?",
+        "Beber muito álcool em pouco tempo."
+      ],
+      [
+        "O que o resumo semanal mostra?",
+        "Você pode distinguir os dias sem álcool, os de maior consumo e os que ficaram sem registro."
+      ],
+      [
+        "O que olhar num app?",
+        "Compare o registro, as unidades, o resumo semanal, a exportação, a privacidade e o preço."
+      ]
+    ],
+    "questions": [
+      "Meu histórico de consumo fica na nuvem?",
+      "Posso registrar meu consumo de álcool de forma privada?",
+      "Quão precisos são os limites?",
+      "Posso exportar ou apagar meus dados?",
+      "O Mindrink recomenda que eu pare de beber?",
+      "O Mindrink funciona para todos os tipos de bebidas?"
+    ],
+    "labels": {
+      "compare": "Compare como registrar uma bebida e consultar o resumo semanal em quatro apps",
+      "reduce": "Veja uma semana com bebidas, dias sem álcool e dias sem registro",
+      "binge": "Compare a quantidade de álcool em porções de tamanhos diferentes",
+      "dry": "Veja na semana de exemplo a diferença entre um dia marcado como sem álcool e um dia sem registro.",
+      "calculator": "Calculadora de unidades de álcool",
+      "description": "Informe o volume e o teor alcoólico para calcular a quantidade de álcool em gramas e unidades.",
+      "appHeading": "Como usar o Mindrink",
+      "privacy": "Registro privado sem conta",
+      "topicHeading": "Bebidas e hábitos",
+      "answers": "Respostas rápidas",
+      "calculate": "Calculadora",
+      "faq": "FAQ"
+    }
+  }
+}

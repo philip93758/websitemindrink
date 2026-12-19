@@ -53,81 +53,54 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Is my drinking history stored in the cloud?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Your drinking history stays on your device. If you export a backup, you choose where to save it. Mindrink collects limited usage analytics by default. You can turn these off in Data Management. Our privacy policy explains usage analytics and separate crash reporting."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How accurate are the limits?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The limits are based on public health guidelines, simplified for clarity. They're general recommendations, not personal prescriptions. Everyone's body and situation are different. For a detailed explanation, see our methodology page."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I export or delete my data?",
-        "acceptedAnswer": {
-          "@type": "Answer",
+        {
+          "@type": "Question",
+          "name": "Is my drinking history stored in the cloud?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your drinking history stays on your device. If you export a backup, you choose where to save it. Mindrink collects limited usage analytics by default. You can turn these off in Data Management. Our privacy policy explains usage analytics and separate crash reporting."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is private alcohol tracking possible?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. With Mindrink, you can log drinks on iPhone or Android without an account. Your drink records stay on your device. Private tracking without an account"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How accurate are the limits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The limits are based on public health guidelines, simplified for clarity. They're general recommendations, not personal prescriptions. Everyone's body and situation are different. For a detailed explanation, see our methodology page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I export or delete my data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
             "text": "Yes. You can export your data as a CSV for your own analysis. You can also export a backup file to import on another device if you change phones. To delete data, use the Delete Data option in the app or uninstall the app to clear all local data. Coming from DrinkControl? See how to import your diary into Mindrink."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Mindrink recommending that I stop drinking?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Mindrink is designed for awareness and balance, not abstinence. We believe being fully dry isn't always the answer—awareness, tracking, and small habits can make all the difference. Transparency brings control, and control brings freedom. Learn more about reflecting on your habits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Mindrink work for all types of drinks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Mindrink calculates units based on volume and ABV (alcohol by volume), so it works for beer, wine, spirits, cocktails, and any other alcoholic drink. You just need to enter the volume and alcohol percentage. See how alcohol units work for examples."
+          }
         }
-      },
-      {
-        "@type": "Question",
-        "name": "Is Mindrink recommending that I stop drinking?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. Mindrink is designed for awareness and balance, not abstinence. We believe being fully dry isn't always the answer—awareness, tracking, and small habits can make all the difference. Transparency brings control, and control brings freedom. Learn more about reflecting on your habits."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does Mindrink work for all types of drinks?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Mindrink calculates units based on volume and ABV (alcohol by volume), so it works for beer, wine, spirits, cocktails, and any other alcoholic drink. You just need to enter the volume and alcohol percentage. See our guide on what counts as a drink for examples."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is a dry day?",
-        "acceptedAnswer": {"@type": "Answer", "text": "A dry day is a day without alcohol consumption."}
-      },
-      {
-        "@type": "Question",
-        "name": "What are alcohol units?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Alcohol units estimate the amount of pure alcohol in a drink."}
-      },
-      {
-        "@type": "Question",
-        "name": "Can I reduce drinking without quitting?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can reduce drinking by changing frequency, serving size, pacing, or weekly routines."}
-      },
-      {
-        "@type": "Question",
-        "name": "What is binge drinking?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Binge drinking means drinking a large amount of alcohol in one session."}
-      },
-      {
-        "@type": "Question",
-        "name": "Is private alcohol tracking possible?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Yes. With Mindrink, you can log drinks on iPhone or Android without an account. Your drink records stay on your device."}
-      },
-      {
-        "@type": "Question",
-        "name": "What should I look for in an alcohol tracker?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Look for privacy, fast logging, units, dry days, and simple pattern review."}
-      },
-      {
-        "@type": "Question",
-        "name": "Why track weekly patterns?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Weekly patterns show dry days, heavier sessions, and changes over time more clearly than memory."}
-      }
       ]
     }
     </script>
@@ -138,6 +111,7 @@
         }
     </script>
     <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/assets/reading-paths.css?v=20261219">
 </head>
 <body>
     <!-- Sticky Header -->
@@ -177,122 +151,77 @@
 
     <main>
     <!-- Intro Section -->
-    <section class="philosophy">
+    <section class="philosophy faq-intro">
         <div class="container narrow">
             <p class="breadcrumb"><a href="/discover/">Discover</a> / Frequently asked questions</p>
             <h1 class="page-title">Frequently asked questions</h1>
-            <p style="font-size: 18px; color: var(--text-light); line-height: 1.7; text-align: center; max-width: 700px; margin: 0 auto 48px;">
+            <p class="faq-lede">
                 Quick answers about how Mindrink works, your data, and the limits. For more detailed explanations, see our <a href="/methodology.html" class="footer-link">methodology page</a> or read our <a href="/blog/" class="footer-link">blog articles</a>.
             </p>
         </div>
     </section>
 
     <!-- FAQ Content -->
-    <section class="how-it-works">
+    <section class="how-it-works faq-content">
         <div class="container narrow">
-            <div style="display: flex; flex-direction: column; gap: 24px;">
-                <h2 class="section-title" style="text-align: left; margin-bottom: 0;">Basics</h2>
-                <a href="/alcohol-unit-calculator/" class="feature" style="display: block; padding: 24px 32px; text-decoration: none;">
-                    <h3 style="font-size: 20px; font-weight: 600; color: var(--text-dark); margin-bottom: 12px;">Alcohol unit calculator</h3>
-                    <p class="feature-text">Convert one drink into standard units, UK units, US standard drinks, grams, and calories.</p>
-                </a>
-
-                <details class="feature" style="padding: 24px 32px;">
-                    <summary style="font-size: 20px; font-weight: 600; color: var(--text-dark); cursor: pointer; list-style: none; margin-bottom: 12px;">
-                        <span style="display: flex; align-items: center; gap: 8px;">
-                            <span>Is my drinking history stored in the cloud?</span>
-                        </span>
-                    </summary>
-                    <p class="feature-text" style="margin-top: 16px;">
-                        Your drinking history stays on your device. If you export a backup, you choose where to save it. Mindrink collects limited usage analytics by default. You can turn these off in Data Management. Our <a href="/privacy.html" class="footer-link">privacy policy</a> explains usage analytics and separate crash reporting.
-                    </p>
+            <a href="/alcohol-unit-calculator/" class="faq-card faq-calculator">
+                <strong>Alcohol unit calculator</strong>
+                <span>Enter the size and strength of a drink to see grams of alcohol, units and estimated calories.</span>
+            </a>
+            <h2>Using Mindrink</h2>
+            <div class="faq-questions">
+                <details class="feature">
+                    <summary>Is my drinking history stored in the cloud?</summary>
+                    <p class="feature-text">Your drinking history stays on your device. If you export a backup, you choose where to save it. Mindrink collects limited usage analytics by default. You can turn these off in Data Management. Our <a href="/privacy.html" class="footer-link">privacy policy</a> explains usage analytics and separate crash reporting.</p>
                 </details>
-
-                <details class="feature" style="padding: 24px 32px;">
-                    <summary style="font-size: 20px; font-weight: 600; color: var(--text-dark); cursor: pointer; list-style: none; margin-bottom: 12px;">
-                        <span style="display: flex; align-items: center; gap: 8px;">
-                            <span>How accurate are the limits?</span>
-                        </span>
-                    </summary>
-                    <p class="feature-text" style="margin-top: 16px;">
-                        The limits are based on public health guidelines, simplified for clarity. They're general recommendations, not personal prescriptions. Everyone's body and situation are different. For a detailed explanation, see our <a href="/methodology.html" class="footer-link">methodology page</a>.
-                    </p>
+                <details class="feature">
+                    <summary>Is private alcohol tracking possible?</summary>
+                    <p class="feature-text">Yes. With Mindrink, you can log drinks on iPhone or Android without an account. Your drink records stay on your device.</p>
+                    <p class="feature-text"><a href="/private-alcohol-tracking.html" class="footer-link">Private tracking without an account</a></p>
                 </details>
-
-                <details class="feature" style="padding: 24px 32px;">
-                    <summary style="font-size: 20px; font-weight: 600; color: var(--text-dark); cursor: pointer; list-style: none; margin-bottom: 12px;">
-                        <span style="display: flex; align-items: center; gap: 8px;">
-                            <span>Can I export or delete my data?</span>
-                        </span>
-                    </summary>
-                    <p class="feature-text" style="margin-top: 16px;">
-                        Yes. You can export your data as a CSV for your own analysis. You can also export a backup file to import on another device if you change phones. To delete data, use the Delete Data option in the app or uninstall the app to clear all local data.
-                    </p>
+                <details class="feature">
+                    <summary>How accurate are the limits?</summary>
+                    <p class="feature-text">The limits are based on public health guidelines, simplified for clarity. They're general recommendations, not personal prescriptions. Everyone's body and situation are different. For a detailed explanation, see our <a href="/methodology.html" class="footer-link">methodology page</a>.</p>
+                </details>
+                <details class="feature">
+                    <summary>Can I export or delete my data?</summary>
+                    <p class="feature-text">Yes. You can export your data as a CSV for your own analysis. You can also export a backup file to import on another device if you change phones. To delete data, use the Delete Data option in the app or uninstall the app to clear all local data.</p>
                     <p class="feature-text">Coming from DrinkControl? See how to <a href="/import-drinkcontrol-to-mindrink.html">import your diary into Mindrink</a>.</p>
                 </details>
-
-                <details class="feature" style="padding: 24px 32px;">
-                    <summary style="font-size: 20px; font-weight: 600; color: var(--text-dark); cursor: pointer; list-style: none; margin-bottom: 12px;">
-                        <span style="display: flex; align-items: center; gap: 8px;">
-                            <span>Is Mindrink recommending that I stop drinking?</span>
-                        </span>
-                    </summary>
-                    <p class="feature-text" style="margin-top: 16px;">
-                        No. Mindrink is designed for awareness and balance, not abstinence. We believe being fully dry isn't always the answer—awareness, tracking, and small habits can make all the difference. Transparency brings control, and control brings freedom. Learn more about <a href="/blog/am-i-drinking-too-much-without-judgment.html" class="footer-link">reflecting on your habits</a>.
-                    </p>
+                <details class="feature">
+                    <summary>Is Mindrink recommending that I stop drinking?</summary>
+                    <p class="feature-text">No. Mindrink is designed for awareness and balance, not abstinence. We believe being fully dry isn't always the answer—awareness, tracking, and small habits can make all the difference. Transparency brings control, and control brings freedom. Learn more about <a href="/blog/am-i-drinking-too-much-without-judgment.html" class="footer-link">reflecting on your habits</a>.</p>
                 </details>
-
-                <details class="feature" style="padding: 24px 32px;">
-                    <summary style="font-size: 20px; font-weight: 600; color: var(--text-dark); cursor: pointer; list-style: none; margin-bottom: 12px;">
-                        <span style="display: flex; align-items: center; gap: 8px;">
-                            <span>Does Mindrink work for all types of drinks?</span>
-                        </span>
-                    </summary>
-                    <p class="feature-text" style="margin-top: 16px;">
-                        Yes. Mindrink calculates units based on volume and ABV (alcohol by volume), so it works for beer, wine, spirits, cocktails, and any other alcoholic drink. You just need to enter the volume and alcohol percentage. See <a href="/alcohol-units.html" class="footer-link">how alcohol units work</a> for examples.
-                    </p>
-                </details>
-
-                <h2 class="section-title" style="text-align: left; margin: 24px 0 0;">Habits</h2>
-
-                <details class="feature" style="padding: 24px 32px;">
-                    <summary style="font-size: 20px; font-weight: 600; color: var(--text-dark); cursor: pointer; list-style: none; margin-bottom: 12px;">What is a dry day?</summary>
-                    <p class="feature-text" style="margin-top: 16px;">A dry day is a day without alcohol consumption. <a href="/dry-day.html" class="footer-link">Read full explanation</a>.</p>
-                </details>
-
-                <details class="feature" style="padding: 24px 32px;">
-                    <summary style="font-size: 20px; font-weight: 600; color: var(--text-dark); cursor: pointer; list-style: none; margin-bottom: 12px;">What are alcohol units?</summary>
-                    <p class="feature-text" style="margin-top: 16px;">Alcohol units estimate the amount of pure alcohol in a drink. <a href="/alcohol-units.html" class="footer-link">Read full explanation</a>.</p>
-                </details>
-
-                <details class="feature" style="padding: 24px 32px;">
-                    <summary style="font-size: 20px; font-weight: 600; color: var(--text-dark); cursor: pointer; list-style: none; margin-bottom: 12px;">Can I reduce drinking without quitting?</summary>
-                    <p class="feature-text" style="margin-top: 16px;">Yes. Small changes to frequency, serving size, and pacing can reduce intake without an abstinence goal. <a href="/reduce-drinking.html" class="footer-link">Read full explanation</a>.</p>
-                </details>
-
-                <details class="feature" style="padding: 24px 32px;">
-                    <summary style="font-size: 20px; font-weight: 600; color: var(--text-dark); cursor: pointer; list-style: none; margin-bottom: 12px;">What is binge drinking?</summary>
-                    <p class="feature-text" style="margin-top: 16px;">Binge drinking means drinking a large amount of alcohol in one session. <a href="/binge-drinking.html" class="footer-link">Read full explanation</a>.</p>
-                </details>
-
-                <h2 class="section-title" style="text-align: left; margin: 24px 0 0;">Tracking</h2>
-
-                <details class="feature" style="padding: 24px 32px;">
-                    <summary style="font-size: 20px; font-weight: 600; color: var(--text-dark); cursor: pointer; list-style: none; margin-bottom: 12px;">Is private alcohol tracking possible?</summary>
-                    <p class="feature-text" style="margin-top: 16px;">Yes. With Mindrink, you can log drinks on iPhone or Android without an account. Your drink records stay on your device.</p>
-                    <p class="feature-text" style="margin-top: 16px;"><a href="/private-alcohol-tracking.html" class="footer-link">Read full explanation</a>.</p>
-                </details>
-
-                <details class="feature" style="padding: 24px 32px;">
-                    <summary style="font-size: 20px; font-weight: 600; color: var(--text-dark); cursor: pointer; list-style: none; margin-bottom: 12px;">What should I look for in an alcohol tracker?</summary>
-                    <p class="feature-text" style="margin-top: 16px;">Look for privacy, fast logging, units, dry days, and simple pattern review. <a href="/what-to-look-for-in-alcohol-tracker.html" class="footer-link">Read full explanation</a>.</p>
-                </details>
-
-                <details class="feature" style="padding: 24px 32px;">
-                    <summary style="font-size: 20px; font-weight: 600; color: var(--text-dark); cursor: pointer; list-style: none; margin-bottom: 12px;">Why track weekly patterns?</summary>
-                    <p class="feature-text" style="margin-top: 16px;">Weekly patterns show dry days, heavier sessions, and changes over time more clearly than memory. <a href="/blog/why-weekly-drinking-patterns-matter.html" class="footer-link">Read full explanation</a>.</p>
+                <details class="feature">
+                    <summary>Does Mindrink work for all types of drinks?</summary>
+                    <p class="feature-text">Yes. Mindrink calculates units based on volume and ABV (alcohol by volume), so it works for beer, wine, spirits, cocktails, and any other alcoholic drink. You just need to enter the volume and alcohol percentage. See <a href="/alcohol-units.html" class="footer-link">how alcohol units work</a> for examples.</p>
                 </details>
             </div>
+            <h2>Drinks and habits</h2>
+            <a href="/dry-day.html" class="faq-card">
+                <strong>What is a dry day?</strong>
+                <span>A day when you drink no alcohol.</span>
+            </a>
+            <a href="/alcohol-units.html" class="faq-card">
+                <strong>How many units are in common drinks?</strong>
+                <span>Units measure pure alcohol. The amount depends on serving size and strength.</span>
+            </a>
+            <a href="/reduce-drinking.html" class="faq-card">
+                <strong>Reduce drinking without quitting</strong>
+                <span>A smaller serving or an alcohol-free day can change the weekly total.</span>
+            </a>
+            <a href="/binge-drinking.html" class="faq-card">
+                <strong>What is binge drinking?</strong>
+                <span>Drinking a large amount of alcohol in a short time.</span>
+            </a>
+            <a href="/blog/why-weekly-drinking-patterns-matter.html#example-week" class="faq-card">
+                <strong>How does a week of entries help?</strong>
+                <span>See which days were alcohol-free, which were heavier and where entries are missing.</span>
+            </a>
+            <a href="/what-to-look-for-in-alcohol-tracker.html" class="faq-card">
+                <strong>What to look for in a tracker</strong>
+                <span>Check logging, units, weekly summaries, exports, privacy and price.</span>
+            </a>
         </div>
     </section>
     </main>
