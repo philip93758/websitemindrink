@@ -1,0 +1,234 @@
+{
+  "en": {
+    "title": "How many UK units are in a bottle of Prosecco?",
+    "note": "One bottle fills six 125 mL glasses. This example uses 11% ABV. Check your label.",
+    "back": "Back to the comparison",
+    "rows": [
+      {
+        "id": "compare-en-0",
+        "label": "Glass · 125 mL",
+        "primary": "≈ 1.4 UK units",
+        "ref": "1.1 Mindrink units (10 g each)",
+        "verb": "Adjust",
+        "type": "sparkling_wine",
+        "ml": 125,
+        "abv": 11,
+        "outputs": [10.8, 1.1, 1.4, 0.8, 76]
+      },
+      {
+        "id": "compare-en-1",
+        "label": "Bottle · 750 mL",
+        "primary": "≈ 8.3 UK units",
+        "ref": "6.5 Mindrink units (10 g each)",
+        "verb": "Adjust",
+        "type": "sparkling_wine",
+        "ml": 750,
+        "abv": 11,
+        "outputs": [65.1, 6.5, 8.3, 4.6, 456]
+      }
+    ]
+  },
+  "de": {
+    "title": "Wie viel Alkohol steckt in einem Bier?",
+    "note": "Bei 5 % vol. enthält das größere Glas rund 8 g mehr Alkohol. Den Alkoholgehalt findest du auf dem Etikett.",
+    "back": "Zurück zum Vergleich",
+    "rows": [
+      {
+        "id": "compare-de-0",
+        "label": "Glas · 0,3 l",
+        "primary": "≈ 11,8 g reiner Alkohol",
+        "ref": "1,2 Einheiten à 10 g",
+        "verb": "Anpassen",
+        "type": "beer",
+        "ml": 300,
+        "abv": 5,
+        "outputs": [11.8, 1.2, 1.5, 0.8, 83]
+      },
+      {
+        "id": "compare-de-1",
+        "label": "Glas · 0,5 l",
+        "primary": "≈ 19,7 g reiner Alkohol",
+        "ref": "2,0 Einheiten à 10 g",
+        "verb": "Anpassen",
+        "type": "beer",
+        "ml": 500,
+        "abv": 5,
+        "outputs": [19.7, 2, 2.5, 1.4, 138]
+      }
+    ]
+  },
+  "es": {
+    "title": "¿Cuánto alcohol hay en una cerveza?",
+    "note": "Al 5 %, la botella contiene unos 3 g más de alcohol que el vaso. Comprueba el porcentaje en la etiqueta.",
+    "back": "Volver a la comparación",
+    "rows": [
+      {
+        "id": "compare-es-0",
+        "label": "Vaso (caña) · 250 ml",
+        "primary": "≈ 9,9 g de alcohol puro",
+        "ref": "1,0 UBE (10 g por UBE)",
+        "verb": "Ajustar",
+        "type": "beer",
+        "ml": 250,
+        "abv": 5,
+        "outputs": [9.9, 1, 1.3, 0.7, 69]
+      },
+      {
+        "id": "compare-es-1",
+        "label": "Botella (tercio) · 330 ml",
+        "primary": "≈ 13,0 g de alcohol puro",
+        "ref": "1,3 UBE (10 g por UBE)",
+        "verb": "Ajustar",
+        "type": "beer",
+        "ml": 330,
+        "abv": 5,
+        "outputs": [13, 1.3, 1.7, 0.9, 91]
+      }
+    ]
+  },
+  "fr": {
+    "title": "Quelle quantité d’alcool contient un verre de vin ?",
+    "note": "Pour ce vin à 12 %, on compare un verre de 10 cl à la bouteille entière. Vérifiez le degré sur l’étiquette.",
+    "back": "Revenir à la comparaison",
+    "rows": [
+      {
+        "id": "compare-fr-0",
+        "label": "Verre de 10 cl",
+        "primary": "≈ 9,5 g d’alcool pur",
+        "ref": "0,9 unité de 10 g",
+        "verb": "Ajuster",
+        "type": "wine",
+        "ml": 100,
+        "abv": 12,
+        "outputs": [9.5, 0.9, 1.2, 0.7, 66]
+      },
+      {
+        "id": "compare-fr-1",
+        "label": "Bouteille de 75 cl",
+        "primary": "≈ 71,0 g d’alcool pur",
+        "ref": "7,1 unités de 10 g",
+        "verb": "Ajuster",
+        "type": "wine",
+        "ml": 750,
+        "abv": 12,
+        "outputs": [71, 7.1, 9, 5.1, 497]
+      }
+    ]
+  },
+  "id": {
+    "title": "Berapa banyak alkohol dalam sebotol bir?",
+    "note": "Pada kadar 4,7%, botol besar berisi sekitar 11 g lebih banyak alkohol. Cek kadar pada label.",
+    "back": "Kembali ke perbandingan",
+    "rows": [
+      {
+        "id": "compare-id-0",
+        "label": "Botol kecil · 330 ml",
+        "primary": "≈ 12,2 g alkohol murni",
+        "ref": "1,2 unit (10 g per unit)",
+        "verb": "Sesuaikan",
+        "type": "beer",
+        "ml": 330,
+        "abv": 4.7,
+        "outputs": [12.2, 1.2, 1.6, 0.9, 86]
+      },
+      {
+        "id": "compare-id-1",
+        "label": "Botol besar · 620 ml",
+        "primary": "≈ 23,0 g alkohol murni",
+        "ref": "2,3 unit (10 g per unit)",
+        "verb": "Sesuaikan",
+        "type": "beer",
+        "ml": 620,
+        "abv": 4.7,
+        "outputs": [23, 2.3, 2.9, 1.6, 161]
+      }
+    ]
+  },
+  "it": {
+    "title": "Quante unità alcoliche ci sono in un calice e in una bottiglia di vino?",
+    "note": "Una bottiglia riempie sei calici da 125 ml. Qui il vino è al 12% vol. Controlla l’etichetta.",
+    "back": "Torna al confronto",
+    "rows": [
+      {
+        "id": "compare-it-0",
+        "label": "Calice · 125 ml",
+        "primary": "≈ 1,0 UA da 12 g",
+        "ref": "1,2 unità Mindrink da 10 g",
+        "verb": "Modifica",
+        "type": "wine",
+        "ml": 125,
+        "abv": 12,
+        "outputs": [11.8, 1.2, 1, 0.8, 83]
+      },
+      {
+        "id": "compare-it-1",
+        "label": "Bottiglia · 750 ml",
+        "primary": "≈ 5,9 UA da 12 g",
+        "ref": "7,1 unità Mindrink da 10 g",
+        "verb": "Modifica",
+        "type": "wine",
+        "ml": 750,
+        "abv": 12,
+        "outputs": [71, 7.1, 5.9, 5.1, 497]
+      }
+    ]
+  },
+  "ja": {
+    "title": "缶チューハイの純アルコール量はどれくらい？",
+    "note": "度数が同じ7%なら、500 mL缶のほうが純アルコールは約8.3 g多くなります。度数は缶の表示で確認できます。",
+    "back": "比較に戻る",
+    "rows": [
+      {
+        "id": "compare-ja-0",
+        "label": "350 mL缶",
+        "primary": "純アルコール 約19.3 g",
+        "ref": "1.9ドリンク（1ドリンク＝10 g）",
+        "verb": "調整する",
+        "type": "custom",
+        "ml": 350,
+        "abv": 7,
+        "outputs": [19.3, 1.9, 2.5, 1.4, 135]
+      },
+      {
+        "id": "compare-ja-1",
+        "label": "500 mL缶",
+        "primary": "純アルコール 約27.6 g",
+        "ref": "2.8ドリンク（1ドリンク＝10 g）",
+        "verb": "調整する",
+        "type": "custom",
+        "ml": 500,
+        "abv": 7,
+        "outputs": [27.6, 2.8, 3.5, 2, 193]
+      }
+    ]
+  },
+  "pt": {
+    "title": "Quanto álcool há em uma lata e em uma garrafa de cerveja?",
+    "note": "Se a cerveja tem 5% de álcool, a garrafa contém cerca de 10 g de álcool a mais que a lata. Confira o teor no rótulo.",
+    "back": "Voltar à comparação",
+    "rows": [
+      {
+        "id": "compare-pt-0",
+        "label": "Lata de 350 ml",
+        "primary": "≈ 13,8 g de álcool puro",
+        "ref": "1,4 doses de 10 g",
+        "verb": "Ajustar",
+        "type": "beer",
+        "ml": 350,
+        "abv": 5,
+        "outputs": [13.8, 1.4, 1.8, 1, 97]
+      },
+      {
+        "id": "compare-pt-1",
+        "label": "Garrafa de 600 ml",
+        "primary": "≈ 23,7 g de álcool puro",
+        "ref": "2,4 doses de 10 g",
+        "verb": "Ajustar",
+        "type": "beer",
+        "ml": 600,
+        "abv": 5,
+        "outputs": [23.7, 2.4, 3, 1.7, 166]
+      }
+    ]
+  }
+}

@@ -27,7 +27,9 @@ test('English editions share controls, sections, guide links and the English app
   // The result cards deliberately put different measures first.
   assert.equal((original.match(/id="example-en-/g) || []).length, 5);
   assert.doesNotMatch(regional, /id="example-/);
-  const ids = html => html.match(/\bid="(?!example-en-)[^"]+"/g).sort();
+  assert.equal((original.match(/id="compare-en-/g) || []).length, 2);
+  assert.doesNotMatch(regional, /id="compare-/);
+  const ids = html => html.match(/\bid="(?!(?:example|compare)-en-)[^"]+"/g).sort();
   assert.deepEqual(ids(regional), ids(original));
   assert.equal(regional.match(/<section class="answer-cta">[\s\S]*?<\/section>/)[0],
     original.match(/<section class="answer-cta">[\s\S]*?<\/section>/)[0]);

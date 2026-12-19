@@ -7,7 +7,7 @@
     <meta name="robots" content="index, follow">
     <title>純アルコール量計算機 | Mindrink</title>
     <link rel="preload" href="/styles.css?v=calculator-20261217c" as="style">
-    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261218" as="script">
+    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261219b" as="script">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicons/favicon-256x256.png">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#ffffff">
@@ -85,7 +85,9 @@
                         <span class="serving-target" id="example-ja-shochu" data-type="custom" data-ml="100" data-abv="25" data-label="焼酎（割る前）"></span>
                         <span class="serving-target" id="example-ja-chuhai-can" data-type="custom" data-ml="350" data-abv="7" data-label="缶チューハイ"></span>
                         <span class="serving-target" id="example-ja-chuhai-large" data-type="custom" data-ml="500" data-abv="9" data-label="缶チューハイ"></span>
-                        <a hidden class="serving-return" href="/ja/alcohol-units.html"><span aria-hidden="true">←</span> 例の一覧に戻る</a>
+                        <span class="serving-target" id="compare-ja-0" data-type="custom" data-ml="350" data-abv="7" data-label="缶チューハイ"></span>
+                        <span class="serving-target" id="compare-ja-1" data-type="custom" data-ml="500" data-abv="7" data-label="缶チューハイ"></span>
+                        <a hidden class="serving-return" data-guide="/ja/blog/what-counts-as-a-drink-alcohol-units.html" data-guide-label="比較に戻る" href="/ja/alcohol-units.html"><span aria-hidden="true">←</span> 例の一覧に戻る</a>
                         <div class="calculator-fields">
                             <div class="calculator-field">
                                 <label for="selected-drink-type">飲み物の種類</label>
@@ -300,7 +302,7 @@
         </div>
     </footer>
 
-    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261218"></script>
+    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261219b"></script>
     <script defer>document.getElementById('current-year').textContent=new Date().getFullYear();</script>
     <script>(function(){const t=document.querySelector('.menu-toggle'),n=document.querySelector('.nav');if(t&&n){function o(){const e=n.classList.toggle('active');t.classList.toggle('active');t.setAttribute('aria-expanded',e?'true':'false')}t.addEventListener('click',o);t.addEventListener('touchstart',function(e){e.preventDefault();o()},{passive:false});n.querySelectorAll('.nav-link').forEach(e=>e.addEventListener('click',function(){n.classList.remove('active');t.classList.remove('active');t.setAttribute('aria-expanded','false')}));document.addEventListener('click',function(e){if(n.classList.contains('active')&&!e.target.closest('.header-container')){n.classList.remove('active');t.classList.remove('active');t.setAttribute('aria-expanded','false')}})}})();</script>
 

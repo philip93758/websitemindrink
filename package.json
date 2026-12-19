@@ -19,7 +19,7 @@
     "test": "node --test",
     "test:homepage": "node tools/homepage-browser-qa.cjs",
     "test:homepage:zoom": "node tools/release-browser-qa.cjs --native-zoom",
-    "test:browser": "node tools/release-browser-qa.cjs && node tools/calculator-guides-browser-qa.cjs && node tools/app-discovery-browser-qa.cjs && node tools/calculator-paste-qa.cjs && node tools/guide-navigation-qa.cjs && node tools/serving-examples-qa.cjs",
+    "test:browser": "node tools/release-browser-qa.cjs && node tools/calculator-guides-browser-qa.cjs && node tools/app-discovery-browser-qa.cjs && node tools/calculator-paste-qa.cjs && node tools/guide-navigation-qa.cjs && node tools/serving-examples-qa.cjs && node tools/drink-comparisons-qa.cjs",
     "sitemap:update": "node scripts/update-sitemap-lastmod.js",
     "sitemap:check": "node scripts/update-sitemap-lastmod.js --check"
   },

@@ -671,7 +671,7 @@ function setupCTAEvent() {
   }
 }
 
-// Only the five targets in this edition can seed a fresh document. A later
+// Only fixed targets in this edition can seed a fresh document. A later
 // hash change, history restore or render must never replace a reader's edits.
 function loadServingExample() {
   const target = document.getElementById(location.hash.slice(1));
@@ -688,13 +688,36 @@ function loadServingExample() {
     document.getElementById('selected-drink-type').add(new Option(label, 'serving'));
   }
   const back = document.querySelector('.serving-return');
+  if (target.id.startsWith('compare-')) {
+    back.href = back.dataset.guide;
+    back.replaceChildren(back.querySelector('span'), ' ' + back.dataset.guideLabel);
+  }
   back.hash = target.id;
   back.hidden = false;
+}
+
+// On history traversal without a cached document the browser can restore
+// form controls after initialization. Reconcile without emitting user events.
+function restoreEditor(event) {
+  if (event.persisted || performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') return;
+  const draft = calculatorState.draftDrink;
+  const picker = document.getElementById('selected-drink-type');
+  if (picker.value !== 'serving') {
+    draft.drinkType = picker.value;
+    delete draft.servingLabel;
+    picker.querySelector('option[value="serving"]')?.remove();
+  }
+  for (const { field, id } of EDITOR_FIELDS) {
+    const value = document.getElementById(id).valueAsNumber;
+    draft[field] = Number.isFinite(value) ? value : null;
+  }
+  renderDraftResults();
 }
 
 function initCalculator() {
   setupEditorEvents();
   loadServingExample();
+  window.addEventListener('pageshow', restoreEditor, { once: true });
   setupListEvents();
   setupCTAEvent();
   renderDraftResults(true);

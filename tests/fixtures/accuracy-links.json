@@ -305,11 +305,13 @@
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"Mindrink app helping you understand alcohol units\">",
         "<link rel=\"stylesheet\" href=\"/styles.css\">",
-        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">"
+        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">",
+        "<link rel=\"stylesheet\" href=\"/assets/blog/drink-comparison.css?v=20261219\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">What counts as a drink? Understanding alcohol units and standard drinks</h1>",
         "<h2 class=\"feature-title\">Four serving examples</h2>",
+        "<h2 id=\"compare-heading\">How many UK units are in a bottle of Prosecco?</h2>",
         "<h2 class=\"feature-title\">What is an alcohol unit?</h2>",
         "<h2 class=\"feature-title\">🍺 Examples (using 1 unit = 10 g ethanol)</h2>",
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Beer</h3>",
@@ -327,7 +329,7 @@
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">What this means for users</h3>",
         "<h2 class=\"feature-title\">A natural next step: reflecting on your habits without judgment</h2>"
       ],
-      "structureHash": "878f82b1619f0d61638c895048442783db2cc819d1ba212fa1880434697ea3e4",
+      "structureHash": "5babe0ae50ea5c7204855dc452ea1e558707fcbb7332cbd58d6f4edd6fe4446f",
       "links": [
         "/",
         "/discover/",
@@ -351,7 +353,9 @@
         "/science/",
         "/about.html",
         "/#how-it-works",
-        "https://tally.so/r/WOr06N?source=website_footer"
+        "https://tally.so/r/WOr06N?source=website_footer",
+        "/alcohol-unit-calculator/#compare-en-0",
+        "/alcohol-unit-calculator/#compare-en-1"
       ]
     },
     "de/methodology.html": {
@@ -562,11 +566,13 @@
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"Mindrink App – bewusst trinken und genießen\">",
         "<link rel=\"stylesheet\" href=\"/styles.css\">",
-        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">"
+        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">",
+        "<link rel=\"stylesheet\" href=\"/assets/blog/drink-comparison.css?v=20261219\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">Was ist eigentlich ein „Drink“? Alkoholeinheiten einfach erklärt</h1>",
         "<h2 class=\"feature-title\">Vier Beispiele für Getränke</h2>",
+        "<h2 id=\"compare-heading\">Wie viel Alkohol steckt in einem Bier?</h2>",
         "<h2 class=\"feature-title\">Wie misst man Alkohol eigentlich? Die einfache Erklärung</h2>",
         "<h2 class=\"feature-title\">🍺 Beispiele (mit 1 Einheit = 10 g Ethanol)</h2>",
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Bier</h3>",
@@ -584,7 +590,7 @@
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Was das für Nutzer bedeutet</h3>",
         "<h2 class=\"feature-title\">Der nächste Schritt: Wie kann ich über mein Trinkverhalten nachdenken – ganz ohne Schuldgefühle?</h2>"
       ],
-      "structureHash": "12e1612f191c2463281ca4fcc5486be137cd11fdb9bcf12c6f6bd7105b46331b",
+      "structureHash": "17a8b08162411ed98b0d11f8a0019bce2a0dd8209f044fa08d1c66fecfb9e487",
       "links": [
         "/de/",
         "/de/discover/",
@@ -609,7 +615,9 @@
         "/de/science/",
         "/de/about.html",
         "/de/#how-it-works",
-        "https://tally.so/r/WOr06N?source=website_footer"
+        "https://tally.so/r/WOr06N?source=website_footer",
+        "/de/alcohol-unit-calculator/#compare-de-0",
+        "/de/alcohol-unit-calculator/#compare-de-1"
       ]
     },
     "fr/methodology.html": {
@@ -816,11 +824,13 @@
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"Mindrink app helping you understand alcohol units\">",
         "<link rel=\"stylesheet\" href=\"/styles.css\">",
-        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">"
+        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">",
+        "<link rel=\"stylesheet\" href=\"/assets/blog/drink-comparison.css?v=20261219\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">Un verre, une unité : comment s’y retrouver dans les mesures d’alcool ?</h1>",
         "<h2 class=\"feature-title\">Quatre exemples de verres</h2>",
+        "<h2 id=\"compare-heading\">Quelle quantité d’alcool contient un verre de vin ?</h2>",
         "<h2 class=\"feature-title\">Qu’est-ce qu’une unité d’alcool ?</h2>",
         "<h2 class=\"feature-title\">🍺 Exemples (avec 1 unité = 10 g d’éthanol)</h2>",
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Bière</h3>",
@@ -838,7 +848,7 @@
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Ce que cela change pour vous</h3>",
         "<h2 class=\"feature-title\">Et après ? Réfléchir à ses habitudes sans jugement</h2>"
       ],
-      "structureHash": "9c1304e81fd8fe965e336c873ce64c5ed32311dae0bc205be43b0070b8c170f6",
+      "structureHash": "2e64feef87df9cc339b16017a08c20f5f3f701763f54cdb48ca9ea99d632b7c5",
       "links": [
         "/fr/",
         "/fr/discover/",
@@ -862,7 +872,9 @@
         "/fr/science/",
         "/fr/about.html",
         "/fr/#how-it-works",
-        "https://tally.so/r/WOr06N?source=website_footer"
+        "https://tally.so/r/WOr06N?source=website_footer",
+        "/fr/alcohol-unit-calculator/#compare-fr-0",
+        "/fr/alcohol-unit-calculator/#compare-fr-1"
       ]
     },
     "es/methodology.html": {
@@ -1071,11 +1083,13 @@
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"Mindrink app helping you understand alcohol units\">",
         "<link rel=\"stylesheet\" href=\"/styles.css\">",
-        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">"
+        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">",
+        "<link rel=\"stylesheet\" href=\"/assets/blog/drink-comparison.css?v=20261219\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">¿Qué cuenta como una bebida? Entender unidades de alcohol y bebidas estándar</h1>",
         "<h2 class=\"feature-title\">Cuatro ejemplos de bebidas</h2>",
+        "<h2 id=\"compare-heading\">¿Cuánto alcohol hay en una cerveza?</h2>",
         "<h2 class=\"feature-title\">¿Qué es una unidad de alcohol?</h2>",
         "<h2 class=\"feature-title\">🍺 Ejemplos (con 1 unidad = 10 g de etanol)</h2>",
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Cerveza</h3>",
@@ -1093,7 +1107,7 @@
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Lo que significa para los usuarios</h3>",
         "<h2 class=\"feature-title\">Un siguiente paso natural: reflexionar sobre tus hábitos sin juicio</h2>"
       ],
-      "structureHash": "5eb203ad8334b5174d53e7bafc2af03678f92b3fa7e77a0a9951846cf468b378",
+      "structureHash": "d01d165ccb211b17d880ebc1f1c5aa859a54924e45f62cec939b75bd3f2f0998",
       "links": [
         "/es/",
         "/es/discover/",
@@ -1117,7 +1131,9 @@
         "/es/science/",
         "/es/about.html",
         "/es/#how-it-works",
-        "https://tally.so/r/WOr06N?source=website_footer"
+        "https://tally.so/r/WOr06N?source=website_footer",
+        "/es/alcohol-unit-calculator/#compare-es-0",
+        "/es/alcohol-unit-calculator/#compare-es-1"
       ]
     },
     "pt/methodology.html": {
@@ -1326,11 +1342,13 @@
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"O Mindrink ajuda você a curtir uma relação mais consciente com o álcool\">",
         "<link rel=\"stylesheet\" href=\"/styles.css\">",
-        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">"
+        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">",
+        "<link rel=\"stylesheet\" href=\"/assets/blog/drink-comparison.css?v=20261219\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">O que conta como uma bebida? Entender unidades de álcool e bebidas padrão</h1>",
         "<h2 class=\"feature-title\">Quatro exemplos de bebidas</h2>",
+        "<h2 id=\"compare-heading\">Quanto álcool há em uma lata e em uma garrafa de cerveja?</h2>",
         "<h2 class=\"feature-title\">O que é uma unidade de álcool?</h2>",
         "<h2 class=\"feature-title\">🍺 Exemplos (com 1 unidade = 10 g de etanol)</h2>",
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Cerveja</h3>",
@@ -1348,7 +1366,7 @@
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">O que isso significa para os usuários</h3>",
         "<h2 class=\"feature-title\">Um próximo passo natural: refletir sobre seus hábitos sem julgamento</h2>"
       ],
-      "structureHash": "54725eba458d9a21f239069c772e3c4d0b953d3ccd3f5f42eb6612a55dbe9cf5",
+      "structureHash": "5bae590f3e20169c57a1a9101227a6b2b13e59ee20122a12f5882f3865b4bb74",
       "links": [
         "/pt/",
         "/pt/discover/",
@@ -1372,7 +1390,9 @@
         "/pt/science/",
         "/pt/about.html",
         "/pt/#how-it-works",
-        "https://tally.so/r/WOr06N?source=website_footer"
+        "https://tally.so/r/WOr06N?source=website_footer",
+        "/pt/alcohol-unit-calculator/#compare-pt-0",
+        "/pt/alcohol-unit-calculator/#compare-pt-1"
       ]
     },
     "it/methodology.html": {
@@ -1594,11 +1614,13 @@
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"L'app Mindrink ti aiuta a capire le unità alcoliche\">",
         "<link rel=\"stylesheet\" href=\"/styles.css?v=qa-20260913a\">",
-        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">"
+        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">",
+        "<link rel=\"stylesheet\" href=\"/assets/blog/drink-comparison.css?v=20261219\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">Cosa conta come un drink? Capire le unità alcoliche e le bevande standard</h1>",
         "<h2 class=\"feature-title\">Quattro esempi di bevande</h2>",
+        "<h2 id=\"compare-heading\">Quante unità alcoliche ci sono in un calice e in una bottiglia di vino?</h2>",
         "<h2 class=\"feature-title\">Cos'è un'unità alcolica?</h2>",
         "<h2 class=\"feature-title\">🍺 Esempi (usando 1 UA italiana = 12 g di etanolo)</h2>",
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Birra</h3>",
@@ -1616,7 +1638,7 @@
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Cosa significa per gli utenti</h3>",
         "<h2 class=\"feature-title\">Un passo successivo naturale: riflettere sulle tue abitudini senza giudizio</h2>"
       ],
-      "structureHash": "a74492a4a713b941d984038e6b53efa85907f091a84ff2ff879a0053901c431e",
+      "structureHash": "6ca6475d104a559334d9937a4541ca17a828484227c1c2b15822e4518f3f6476",
       "links": [
         "/it/",
         "/it/discover/",
@@ -1643,7 +1665,9 @@
         "/it/science/",
         "/it/about.html",
         "/it/#how-it-works",
-        "https://tally.so/r/WOr06N?source=website_footer"
+        "https://tally.so/r/WOr06N?source=website_footer",
+        "/it/alcohol-unit-calculator/#compare-it-0",
+        "/it/alcohol-unit-calculator/#compare-it-1"
       ]
     },
     "ja/methodology.html": {
@@ -1857,11 +1881,13 @@
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"Mindrinkアプリでアルコール単位を理解する\">",
         "<link rel=\"stylesheet\" href=\"/styles.css?v=qa-20260913a\">",
-        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">"
+        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">",
+        "<link rel=\"stylesheet\" href=\"/assets/blog/drink-comparison.css?v=20261219\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">1杯はどのくらい？純アルコール量とドリンクを理解する</h1>",
         "<h2 class=\"feature-title\">4種類のお酒で比べる</h2>",
+        "<h2 id=\"compare-heading\">缶チューハイの純アルコール量はどれくらい？</h2>",
         "<h2 class=\"feature-title\">純アルコール量とドリンクとは？</h2>",
         "<h2 class=\"feature-title\">🍺 具体例（1ドリンク = 純アルコール10 g）</h2>",
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">ビール</h3>",
@@ -1879,7 +1905,7 @@
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">利用時の注意点</h3>",
         "<h2 class=\"feature-title\">あわせて読みたい：自分を責めずに自分の習慣を振り返る</h2>"
       ],
-      "structureHash": "fe4e9d83a34a961b1c2e4b5ca85d20aeaec0b7fad40713410be8d61e34f94cf3",
+      "structureHash": "cf72db326a3f674b84a2598bb2b7a7130e3a240779cd030b683d4587a1cbdcd5",
       "links": [
         "/ja/",
         "/ja/discover/",
@@ -1903,7 +1929,9 @@
         "/ja/science/",
         "/ja/about.html",
         "/ja/#how-it-works",
-        "https://tally.so/r/WOr06N?source=website_footer"
+        "https://tally.so/r/WOr06N?source=website_footer",
+        "/ja/alcohol-unit-calculator/#compare-ja-0",
+        "/ja/alcohol-unit-calculator/#compare-ja-1"
       ]
     },
     "id/methodology.html": {
@@ -2110,11 +2138,13 @@
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"Mindrink membantu kamu menikmati minuman dengan lebih sadar\">",
         "<link rel=\"stylesheet\" href=\"/styles.css\">",
-        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">"
+        "<link rel=\"stylesheet\" href=\"/assets/blog/guide-navigation.css?v=20261218\">",
+        "<link rel=\"stylesheet\" href=\"/assets/blog/drink-comparison.css?v=20261219\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">Apa yang dianggap sebagai satu minuman? Memahami unit alkohol dan minuman standar</h1>",
         "<h2 class=\"feature-title\">Empat contoh takaran</h2>",
+        "<h2 id=\"compare-heading\">Berapa banyak alkohol dalam sebotol bir?</h2>",
         "<h2 class=\"feature-title\">Apa itu unit alkohol?</h2>",
         "<h2 class=\"feature-title\">🍺 Contoh (dengan 1 unit = 10 g etanol)</h2>",
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Bir</h3>",
@@ -2132,7 +2162,7 @@
         "<h3 class=\"feature-title\" style=\"font-size: 18px; margin-top: 24px; margin-bottom: 12px;\">Apa artinya bagi pengguna</h3>",
         "<h2 class=\"feature-title\">Langkah berikutnya yang alami: merefleksikan kebiasaan tanpa menghakimi</h2>"
       ],
-      "structureHash": "7bfb1982b7074a70f04aa6de8142af0c806e9cd5c842840e9e64c7c8aa51937f",
+      "structureHash": "2ebc907f72b6fe2e981afad5fbf120ac878feff9402d36ac545af9cf3c9ca9c1",
       "links": [
         "/id/",
         "/id/discover/",
@@ -2156,7 +2186,9 @@
         "/id/science/",
         "/id/about.html",
         "/id/#how-it-works",
-        "https://tally.so/r/WOr06N?source=website_footer"
+        "https://tally.so/r/WOr06N?source=website_footer",
+        "/id/alcohol-unit-calculator/#compare-id-0",
+        "/id/alcohol-unit-calculator/#compare-id-1"
       ]
     }
   },

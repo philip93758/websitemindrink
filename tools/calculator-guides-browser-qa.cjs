@@ -148,17 +148,23 @@ export default { init(token, options) { config = options; }, capture(event, prop
     for (const locale of editions.filter(l => l !== 'en-gb')) {
       const prefix = locale === 'en' ? '/' : '/' + locale + '/';
       for (const mode of ['normal', 'optout', 'gpc', 'dnt']) {
-        await check(locale + ': serving arrival privacy ' + mode, async () => {
+        const guide = 'blog/what-counts-as-a-drink-alcohol-units.html';
+        for (const [source, selector] of [
+          ['alcohol-units.html', '.serving-table tbody tr:nth-child(3) a'],
+          [guide, '#compare-' + locale + '-0'],
+          [guide, '#compare-' + locale + '-1'],
+        ]) await check(locale + ': serving arrival privacy ' + selector + ' ' + mode, async () => {
           const { context, page, captured, assets } = await setup({width:390,height:844}, mode, 'reduce');
           try {
-            await page.goto(origin + prefix + 'alcohol-units.html');
+            await page.goto(origin + prefix + source);
             const storage = () => page.evaluate(() => JSON.stringify([localStorage, sessionStorage, document.cookie]));
             const before = await storage();
-            await page.locator('.serving-table a').nth(2).click();
+            await page.locator(selector).click();
             await page.waitForSelector('#selected-drink-type option', {state:'attached'});
             if (mode === 'normal') {
               await page.waitForFunction(() => window.__events.some(e => e.event === 'site_page_viewed'));
               assert.ok(captured.some(e => e.event === 'internal_navigation_clicked' &&
+                e.properties.from_page_path === prefix + source &&
                 e.properties.to_page_path === prefix + 'alcohol-unit-calculator/'));
             }
             const count = event => captured.filter(e => e.event === event).length;
@@ -166,13 +172,23 @@ export default { init(token, options) { config = options; }, capture(event, prop
             assert.deepEqual(actions.map(count), [0,0,0]);
             await page.locator('#selected-volume').fill('213');
             await page.locator('#total-add-row').click();
+            if (source === guide) {
+              await page.locator('.serving-return').click();
+              await page.waitForURL(origin + prefix + guide + selector);
+            }
             if (mode === 'normal') {
-              await page.waitForFunction(() => window.__events.some(e => e.event === 'calculator_total_added'));
+              if (source === guide) {
+                assert.ok(captured.some(e => e.event === 'internal_navigation_clicked' &&
+                  e.properties.to_page_path === prefix + guide));
+                assert.ok(!captured.some(e => e.event.includes('store')));
+              } else {
+                await page.waitForFunction(() => window.__events.some(e => e.event === 'calculator_total_added'));
+              }
               assert.deepEqual(actions.map(count), [1,1,1]);
               for (const {properties} of captured) {
                 for (const key of ['volume','abv','quantity','result','total','drinkType','$current_url','$referrer'])
                   assert.equal(properties[key], undefined);
-                assert.doesNotMatch(JSON.stringify(properties), /#|%23|example-|wine-glass|shochu|[?]|"213"|:213[,}]/i);
+                assert.doesNotMatch(JSON.stringify(properties), /#|%23|example-|compare-|wine-glass|shochu|sparkling_wine|[?]|"213"|:213[,}]/i);
               }
             } else {
               assert.deepEqual(captured, []);
