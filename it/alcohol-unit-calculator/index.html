@@ -7,7 +7,7 @@
     <meta name="robots" content="index, follow">
     <title>Calcolatore unità alcoliche | Mindrink</title>
     <link rel="preload" href="/styles.css?v=calculator-20261217c" as="style">
-    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261219b" as="script">
+    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261219c" as="script">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicons/favicon-256x256.png">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#ffffff">
@@ -34,6 +34,7 @@
         }
     </script>
 <link rel="stylesheet" href="/assets/serving-examples.css?v=20261218">
+    <link rel="stylesheet" href="/assets/drink-examples.css?v=20261219">
 </head>
 <body class="answer-page">
     <header class="header">
@@ -229,46 +230,39 @@
 
                 <section class="answer-block">
                     <h2>Esempi comuni</h2>
-                    <div class="answer-table-wrap">
-                        <table class="answer-table">
-                            <thead>
-                                <tr>
-                                    <th>Bevanda</th>
-                                    <th>Volume</th>
-                                    <th>ABV</th>
-                                    <th>Unità Mindrink (10 g)</th>
-                                    <th>UA italiane (12 g)</th>
-                                    <th>Drink USA</th>
-                                    <th>Grammi di alcol</th>
+                    <div class="drink-examples">
+                        <table role="table" aria-label="Esempi comuni" data-adjust="Modifica" data-return="Torna agli esempi" data-local-return="Torna agli esempi del calcolatore"
+                               data-question="Sostituire la bevanda attuale? Il totale resterà invariato." data-keep="Mantieni" data-load="Usa l’esempio">
+                            <thead role="rowgroup">
+                                <tr role="row">
+                                    <th scope="col" role="columnheader">Bevanda</th>
+                                    <th scope="col" role="columnheader">Unità Mindrink (10 g)</th>
+                                    <th scope="col" role="columnheader">UA italiane (12 g)</th>
+                                    <th scope="col" role="columnheader">Drink USA</th>
+                                    <th scope="col" role="columnheader">Grammi di alcol</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Birra</td>
-                                    <td>500ml</td>
-                                    <td>5%</td>
-                                    <td>2,0</td>
-                                    <td>1,6</td>
-                                    <td>1,4</td>
-                                    <td>19,7g</td>
+                            <tbody role="rowgroup">
+                                <tr role="row" data-type="beer" data-ml="500" data-abv="5">
+                                    <th scope="row" role="rowheader">Birra <span>500 mL · 5%</span></th>
+                                    <td role="cell"><span aria-hidden="true">Unità Mindrink (10 g)</span>2,0</td>
+                                    <td role="cell"><span aria-hidden="true">UA italiane (12 g)</span>1,6</td>
+                                    <td role="cell"><span aria-hidden="true">Drink USA</span>1,4</td>
+                                    <td role="cell"><span aria-hidden="true">Grammi di alcol</span>19,7 g</td>
                                 </tr>
-                                <tr>
-                                    <td>Vino</td>
-                                    <td>175ml</td>
-                                    <td>12%</td>
-                                    <td>1,7</td>
-                                    <td>1,4</td>
-                                    <td>1,2</td>
-                                    <td>16,6g</td>
+                                <tr role="row" data-type="wine" data-ml="175" data-abv="12">
+                                    <th scope="row" role="rowheader">Vino <span>175 mL · 12%</span></th>
+                                    <td role="cell"><span aria-hidden="true">Unità Mindrink (10 g)</span>1,7</td>
+                                    <td role="cell"><span aria-hidden="true">UA italiane (12 g)</span>1,4</td>
+                                    <td role="cell"><span aria-hidden="true">Drink USA</span>1,2</td>
+                                    <td role="cell"><span aria-hidden="true">Grammi di alcol</span>16,6 g</td>
                                 </tr>
-                                <tr>
-                                    <td>Distillato</td>
-                                    <td>25ml</td>
-                                    <td>40%</td>
-                                    <td>0,8</td>
-                                    <td>0,7</td>
-                                    <td>0,6</td>
-                                    <td>7,9g</td>
+                                <tr role="row" data-type="spirits" data-ml="25" data-abv="40">
+                                    <th scope="row" role="rowheader">Distillato <span>25 mL · 40%</span></th>
+                                    <td role="cell"><span aria-hidden="true">Unità Mindrink (10 g)</span>0,8</td>
+                                    <td role="cell"><span aria-hidden="true">UA italiane (12 g)</span>0,7</td>
+                                    <td role="cell"><span aria-hidden="true">Drink USA</span>0,6</td>
+                                    <td role="cell"><span aria-hidden="true">Grammi di alcol</span>7,9 g</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -301,7 +295,7 @@
         </div>
     </footer>
 
-    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261219b"></script>
+    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261219c"></script>
     <script type="module" src="/scripts/navigation.js?v=20261219"></script>
 
     <script type="module" src="/scripts/analytics.js?v=analytics-20261216"></script>

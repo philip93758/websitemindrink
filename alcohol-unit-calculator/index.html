@@ -8,7 +8,7 @@
     <meta name="robots" content="index, follow">
     <title>Alcohol Unit Calculator | Standard Drinks &amp; Grams | Mindrink</title>
     <link rel="preload" href="/styles.css?v=calculator-20261217c" as="style">
-    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261219b" as="script">
+    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261219c" as="script">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicons/favicon-256x256.png">
     <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicons/favicon-512x512.png">
     <link rel="apple-touch-icon" sizes="1024x1024" href="/assets/favicons/apple-touch-icon.png">
@@ -45,6 +45,7 @@
         }
     </script>
 <link rel="stylesheet" href="/assets/serving-examples.css?v=20261218">
+    <link rel="stylesheet" href="/assets/drink-examples.css?v=20261219">
 </head>
 <body class="answer-page">
     <header class="header">
@@ -252,73 +253,60 @@
                 <!-- Common drink examples -->
                 <section id="common-examples" class="answer-block">
                     <h2>Common drink examples</h2>
-                    <div class="answer-table-wrap">
-                        <table class="answer-table">
-                            <thead>
-                                <tr>
-                                    <th>Drink</th>
-                                    <th>Volume</th>
-                                    <th>ABV</th>
-                                    <th>UK units</th>
-                                    <th>10 g units</th>
-                                    <th>US standard drinks</th>
-                                    <th>Pure alcohol grams</th>
+                    <div class="drink-examples">
+                        <table role="table" aria-label="Common drink examples" data-adjust="Adjust" data-return="Back to examples" data-local-return="Back to calculator examples"
+                               data-question="Replace your current drink? Your total stays the same." data-keep="Keep my drink" data-load="Load example">
+                            <thead role="rowgroup">
+                                <tr role="row">
+                                    <th scope="col" role="columnheader">Drink</th>
+                                    <th scope="col" role="columnheader">UK units</th>
+                                    <th scope="col" role="columnheader">10 g units</th>
+                                    <th scope="col" role="columnheader">US standard drinks</th>
+                                    <th scope="col" role="columnheader">Pure alcohol grams</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Beer</td>
-                                    <td>500ml</td>
-                                    <td>5%</td>
-                                    <td>2.5</td>
-                                    <td>2.0</td>
-                                    <td>1.4</td>
-                                    <td>19.7g</td>
+                            <tbody role="rowgroup">
+                                <tr role="row" data-type="beer" data-ml="500" data-abv="5">
+                                    <th scope="row" role="rowheader">Beer <span>500 mL · 5%</span></th>
+                                    <td role="cell"><span aria-hidden="true">UK units</span>2.5</td>
+                                    <td role="cell"><span aria-hidden="true">10 g units</span>2.0</td>
+                                    <td role="cell"><span aria-hidden="true">US standard drinks</span>1.4</td>
+                                    <td role="cell"><span aria-hidden="true">Pure alcohol</span>19.7 g</td>
                                 </tr>
-                                <tr>
-                                    <td>Wine</td>
-                                    <td>175ml</td>
-                                    <td>12%</td>
-                                    <td>2.1</td>
-                                    <td>1.7</td>
-                                    <td>1.2</td>
-                                    <td>16.6g</td>
+                                <tr role="row" data-type="wine" data-ml="175" data-abv="12">
+                                    <th scope="row" role="rowheader">Wine <span>175 mL · 12%</span></th>
+                                    <td role="cell"><span aria-hidden="true">UK units</span>2.1</td>
+                                    <td role="cell"><span aria-hidden="true">10 g units</span>1.7</td>
+                                    <td role="cell"><span aria-hidden="true">US standard drinks</span>1.2</td>
+                                    <td role="cell"><span aria-hidden="true">Pure alcohol</span>16.6 g</td>
                                 </tr>
-                                <tr>
-                                    <td>Wine</td>
-                                    <td>250ml</td>
-                                    <td>12%</td>
-                                    <td>3.0</td>
-                                    <td>2.4</td>
-                                    <td>1.7</td>
-                                    <td>23.7g</td>
+                                <tr role="row" data-type="wine" data-ml="250" data-abv="12">
+                                    <th scope="row" role="rowheader">Wine <span>250 mL · 12%</span></th>
+                                    <td role="cell"><span aria-hidden="true">UK units</span>3.0</td>
+                                    <td role="cell"><span aria-hidden="true">10 g units</span>2.4</td>
+                                    <td role="cell"><span aria-hidden="true">US standard drinks</span>1.7</td>
+                                    <td role="cell"><span aria-hidden="true">Pure alcohol</span>23.7 g</td>
                                 </tr>
-                                <tr>
-                                    <td>Spirit</td>
-                                    <td>25ml</td>
-                                    <td>40%</td>
-                                    <td>1.0</td>
-                                    <td>0.8</td>
-                                    <td>0.6</td>
-                                    <td>7.9g</td>
+                                <tr role="row" data-type="spirits" data-ml="25" data-abv="40">
+                                    <th scope="row" role="rowheader">Spirit <span>25 mL · 40%</span></th>
+                                    <td role="cell"><span aria-hidden="true">UK units</span>1.0</td>
+                                    <td role="cell"><span aria-hidden="true">10 g units</span>0.8</td>
+                                    <td role="cell"><span aria-hidden="true">US standard drinks</span>0.6</td>
+                                    <td role="cell"><span aria-hidden="true">Pure alcohol</span>7.9 g</td>
                                 </tr>
-                                <tr>
-                                    <td>Spirit</td>
-                                    <td>50ml</td>
-                                    <td>40%</td>
-                                    <td>2.0</td>
-                                    <td>1.6</td>
-                                    <td>1.1</td>
-                                    <td>15.8g</td>
+                                <tr role="row" data-type="spirits" data-ml="50" data-abv="40">
+                                    <th scope="row" role="rowheader">Spirit <span>50 mL · 40%</span></th>
+                                    <td role="cell"><span aria-hidden="true">UK units</span>2.0</td>
+                                    <td role="cell"><span aria-hidden="true">10 g units</span>1.6</td>
+                                    <td role="cell"><span aria-hidden="true">US standard drinks</span>1.1</td>
+                                    <td role="cell"><span aria-hidden="true">Pure alcohol</span>15.8 g</td>
                                 </tr>
-                                <tr>
-                                    <td>Cider</td>
-                                    <td>330ml</td>
-                                    <td>4.5%</td>
-                                    <td>1.5</td>
-                                    <td>1.2</td>
-                                    <td>0.8</td>
-                                    <td>11.7g</td>
+                                <tr role="row" data-type="cider" data-ml="330" data-abv="4.5">
+                                    <th scope="row" role="rowheader">Cider <span>330 mL · 4.5%</span></th>
+                                    <td role="cell"><span aria-hidden="true">UK units</span>1.5</td>
+                                    <td role="cell"><span aria-hidden="true">10 g units</span>1.2</td>
+                                    <td role="cell"><span aria-hidden="true">US standard drinks</span>0.8</td>
+                                    <td role="cell"><span aria-hidden="true">Pure alcohol</span>11.7 g</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -480,7 +468,7 @@
     </footer>
 
     <!-- Calculator Script (ES Module) -->
-    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261219b"></script>
+    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261219c"></script>
 
     <script type="module" src="/scripts/navigation.js?v=20261219"></script>
 

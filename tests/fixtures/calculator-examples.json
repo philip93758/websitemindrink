@@ -1,0 +1,473 @@
+{
+  "en": {
+    "path": "alcohol-unit-calculator/index.html",
+    "labels": [
+      "Adjust",
+      "Back to examples",
+      "Replace your current drink? Your total stays the same.",
+      "Keep my drink",
+      "Load example"
+    ],
+    "back": "Back to calculator examples",
+    "headers": [
+      "UK units",
+      "10 g units",
+      "US standard drinks",
+      "Pure alcohol grams"
+    ],
+    "rows": [
+      [
+        "Beer",
+        "500",
+        "5%",
+        "beer",
+        "2.5",
+        "2.0",
+        "1.4",
+        "19.7 g"
+      ],
+      [
+        "Wine",
+        "175",
+        "12%",
+        "wine",
+        "2.1",
+        "1.7",
+        "1.2",
+        "16.6 g"
+      ],
+      [
+        "Wine",
+        "250",
+        "12%",
+        "wine",
+        "3.0",
+        "2.4",
+        "1.7",
+        "23.7 g"
+      ],
+      [
+        "Spirit",
+        "25",
+        "40%",
+        "spirits",
+        "1.0",
+        "0.8",
+        "0.6",
+        "7.9 g"
+      ],
+      [
+        "Spirit",
+        "50",
+        "40%",
+        "spirits",
+        "2.0",
+        "1.6",
+        "1.1",
+        "15.8 g"
+      ],
+      [
+        "Cider",
+        "330",
+        "4.5%",
+        "cider",
+        "1.5",
+        "1.2",
+        "0.8",
+        "11.7 g"
+      ]
+    ]
+  },
+  "en-gb": {
+    "path": "en-gb/alcohol-unit-calculator/index.html",
+    "labels": [
+      "Adjust",
+      "Back to examples",
+      "Replace your current drink? Your total stays the same.",
+      "Keep my drink",
+      "Load example"
+    ],
+    "back": "Back to examples",
+    "headers": [
+      "UK units",
+      "10 g units",
+      "US standard drinks",
+      "Pure alcohol grams"
+    ],
+    "rows": [
+      [
+        "Pint of beer",
+        "568",
+        "4.5%",
+        "beer",
+        "2.6",
+        "2.0",
+        "1.4",
+        "20.2 g"
+      ],
+      [
+        "Glass of wine",
+        "175",
+        "12%",
+        "wine",
+        "2.1",
+        "1.7",
+        "1.2",
+        "16.6 g"
+      ],
+      [
+        "Single spirit measure",
+        "25",
+        "40%",
+        "spirits",
+        "1.0",
+        "0.8",
+        "0.6",
+        "7.9 g"
+      ]
+    ]
+  },
+  "de": {
+    "path": "de/alcohol-unit-calculator/index.html",
+    "labels": [
+      "Anpassen",
+      "Zurück zu den Beispielen",
+      "Aktuelles Getränk ersetzen? Die Summe bleibt gleich.",
+      "Beibehalten",
+      "Beispiel laden"
+    ],
+    "back": "Zurück zu den Beispielen im Rechner",
+    "headers": [
+      "10-g-Einheiten",
+      "UK-Einheiten",
+      "US-Standarddrinks",
+      "Alkohol in Gramm"
+    ],
+    "rows": [
+      [
+        "Bier",
+        "500",
+        "5%",
+        "beer",
+        "2.0",
+        "2.5",
+        "1.4",
+        "19.7 g"
+      ],
+      [
+        "Wein",
+        "175",
+        "12%",
+        "wine",
+        "1.7",
+        "2.1",
+        "1.2",
+        "16.6 g"
+      ],
+      [
+        "Spirituose",
+        "25",
+        "40%",
+        "spirits",
+        "0.8",
+        "1.0",
+        "0.6",
+        "7.9 g"
+      ]
+    ]
+  },
+  "es": {
+    "path": "es/alcohol-unit-calculator/index.html",
+    "labels": [
+      "Ajustar",
+      "Volver a los ejemplos",
+      "¿Sustituir la bebida actual? El total no cambiará.",
+      "Conservarla",
+      "Usar ejemplo"
+    ],
+    "back": "Volver a los ejemplos de la calculadora",
+    "headers": [
+      "Unidades de 10 g",
+      "Unidades UK",
+      "Bebidas US",
+      "Gramos de alcohol"
+    ],
+    "rows": [
+      [
+        "Cerveza",
+        "500",
+        "5%",
+        "beer",
+        "2.0",
+        "2.5",
+        "1.4",
+        "19.7 g"
+      ],
+      [
+        "Vino",
+        "175",
+        "12%",
+        "wine",
+        "1.7",
+        "2.1",
+        "1.2",
+        "16.6 g"
+      ],
+      [
+        "Destilado",
+        "25",
+        "40%",
+        "spirits",
+        "0.8",
+        "1.0",
+        "0.6",
+        "7.9 g"
+      ]
+    ]
+  },
+  "fr": {
+    "path": "fr/alcohol-unit-calculator/index.html",
+    "labels": [
+      "Ajuster",
+      "Retour aux exemples",
+      "Remplacer la boisson en cours ? Le total restera inchangé.",
+      "La garder",
+      "Utiliser l’exemple"
+    ],
+    "back": "Retour aux exemples du calculateur",
+    "headers": [
+      "Unités de 10 g",
+      "Unités UK",
+      "Verres standard US",
+      "Grammes d'alcool"
+    ],
+    "rows": [
+      [
+        "Bière",
+        "500",
+        "5%",
+        "beer",
+        "2.0",
+        "2.5",
+        "1.4",
+        "19.7 g"
+      ],
+      [
+        "Vin",
+        "175",
+        "12%",
+        "wine",
+        "1.7",
+        "2.1",
+        "1.2",
+        "16.6 g"
+      ],
+      [
+        "Spiritueux",
+        "25",
+        "40%",
+        "spirits",
+        "0.8",
+        "1.0",
+        "0.6",
+        "7.9 g"
+      ]
+    ]
+  },
+  "id": {
+    "path": "id/alcohol-unit-calculator/index.html",
+    "labels": [
+      "Sesuaikan",
+      "Kembali ke contoh",
+      "Ganti minuman saat ini? Total tidak akan berubah.",
+      "Pertahankan",
+      "Gunakan contoh"
+    ],
+    "back": "Kembali ke contoh di kalkulator",
+    "headers": [
+      "Unit 10 g",
+      "Unit UK",
+      "Minuman AS",
+      "Gram alkohol"
+    ],
+    "rows": [
+      [
+        "Bir",
+        "500",
+        "5%",
+        "beer",
+        "2.0",
+        "2.5",
+        "1.4",
+        "19.7 g"
+      ],
+      [
+        "Anggur",
+        "175",
+        "12%",
+        "wine",
+        "1.7",
+        "2.1",
+        "1.2",
+        "16.6 g"
+      ],
+      [
+        "Minuman keras",
+        "25",
+        "40%",
+        "spirits",
+        "0.8",
+        "1.0",
+        "0.6",
+        "7.9 g"
+      ]
+    ]
+  },
+  "it": {
+    "path": "it/alcohol-unit-calculator/index.html",
+    "labels": [
+      "Modifica",
+      "Torna agli esempi",
+      "Sostituire la bevanda attuale? Il totale resterà invariato.",
+      "Mantieni",
+      "Usa l’esempio"
+    ],
+    "back": "Torna agli esempi del calcolatore",
+    "headers": [
+      "Unità Mindrink (10 g)",
+      "UA italiane (12 g)",
+      "Drink USA",
+      "Grammi di alcol"
+    ],
+    "rows": [
+      [
+        "Birra",
+        "500",
+        "5%",
+        "beer",
+        "2,0",
+        "1,6",
+        "1,4",
+        "19,7 g"
+      ],
+      [
+        "Vino",
+        "175",
+        "12%",
+        "wine",
+        "1,7",
+        "1,4",
+        "1,2",
+        "16,6 g"
+      ],
+      [
+        "Distillato",
+        "25",
+        "40%",
+        "spirits",
+        "0,8",
+        "0,7",
+        "0,6",
+        "7,9 g"
+      ]
+    ]
+  },
+  "ja": {
+    "path": "ja/alcohol-unit-calculator/index.html",
+    "labels": [
+      "調整する",
+      "例に戻る",
+      "入力中の飲み物を置き換えますか？合計は変わりません。",
+      "入力を残す",
+      "例を使う"
+    ],
+    "back": "計算ツールの例に戻る",
+    "headers": [
+      "ドリンク（10 g）",
+      "UK単位",
+      "米国標準ドリンク",
+      "純アルコール量（g）"
+    ],
+    "rows": [
+      [
+        "ビール",
+        "500",
+        "5%",
+        "beer",
+        "2.0",
+        "2.5",
+        "1.4",
+        "19.7 g"
+      ],
+      [
+        "日本酒（1合）",
+        "180",
+        "15%",
+        "custom",
+        "2.1",
+        "2.7",
+        "1.5",
+        "21.3 g"
+      ],
+      [
+        "缶チューハイ",
+        "350",
+        "7%",
+        "custom",
+        "1.9",
+        "2.5",
+        "1.4",
+        "19.3 g"
+      ]
+    ]
+  },
+  "pt": {
+    "path": "pt/alcohol-unit-calculator/index.html",
+    "labels": [
+      "Ajustar",
+      "Voltar aos exemplos",
+      "Substituir a bebida atual? O total não muda.",
+      "Manter a bebida",
+      "Usar exemplo"
+    ],
+    "back": "Voltar aos exemplos da calculadora",
+    "headers": [
+      "Unidades de 10 g",
+      "Unidades do Reino Unido",
+      "Bebidas padrão dos EUA",
+      "Gramas de álcool"
+    ],
+    "rows": [
+      [
+        "Cerveja",
+        "500",
+        "5%",
+        "beer",
+        "2.0",
+        "2.5",
+        "1.4",
+        "19.7 g"
+      ],
+      [
+        "Vinho",
+        "175",
+        "12%",
+        "wine",
+        "1.7",
+        "2.1",
+        "1.2",
+        "16.6 g"
+      ],
+      [
+        "Destilado",
+        "25",
+        "40%",
+        "spirits",
+        "0.8",
+        "1.0",
+        "0.6",
+        "7.9 g"
+      ]
+    ]
+  }
+}

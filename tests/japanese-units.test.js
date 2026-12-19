@@ -1,3 +1,4 @@
+import { exampleRows } from './fixtures/calculator-examples.js';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -71,7 +72,8 @@ test('Japanese examples retain 0.789 and 10 g while Italian reference remains 12
 
 test('Japanese calculator and short-answer examples match the shared calculation outputs', () => {
   const calculator = read(paths[0]);
-  const rows = [...calculator.matchAll(/<tr>\s*<td>[^<]*<\/td>\s*<td>(\d+)ml<\/td>\s*<td>(\d+)%<\/td>\s*<td>([\d.]+)<\/td>\s*<td>([\d.]+)<\/td>\s*<td>([\d.]+)<\/td>\s*<td>([\d.]+)g<\/td>/g)];
+  const rows = exampleRows(calculator).map(([name, volume, strength, a, b, us, grams]) =>
+    [name, parseFloat(volume), parseFloat(strength), a, b, us, grams.replace(/ g$/, '')]);
   assert.equal(rows.length, 3);
   for (const [, volume, abv, drinks, uk, us, grams] of rows) {
     const result = calculateDrinkResult({volumeMl:Number(volume), abvPercent:Number(abv), quantity:1});

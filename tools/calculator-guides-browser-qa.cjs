@@ -4,11 +4,9 @@ const { chromium } = require(process.env.MINDRINK_PLAYWRIGHT_MODULE || 'playwrig
 const assert = require('node:assert/strict');
 const mobileChecks = require('./calculator-mobile-qa.cjs');
 const checkJourneys = require('./drink-journeys-browser-qa.cjs');
-const { readFileSync, mkdirSync } = require('node:fs');
-const { resolve, join, extname, sep } = require('node:path');
-const root = resolve(__dirname, '..');
-const origin = 'https://mindrink.me'; // Intercepted locally, never forwarded.
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif', '.jpg': 'image/jpeg' };
+const { mkdirSync } = require('node:fs');
+const { join } = require('node:path');
+const { calculatorSetup, origin } = require('./calculator-qa-context.cjs');
 const editions = ['en', 'en-gb', 'de', 'fr', 'es', 'pt', 'id', 'it', 'ja'];
 const fieldWords = {
   en: [/volume/i, /alcohol strength/i, /drinks?/i],
@@ -20,13 +18,6 @@ const fieldWords = {
   it: [/volume/i, /grado alcolico/i, /bevande|bevanda/i],
   ja: [/容量/u, /アルコール度数/u, /数量/u],
 };
-const sdk = `let config; const memoryId = crypto.randomUUID();
-export default { init(token, options) { config = options; }, capture(event, properties) {
- const safe = config.before_send({ event, properties: { ...properties, distinct_id: memoryId,
-   $current_url: location.href, $referrer: 'private-test', volume: 999, result: 123 } });
- if (safe) { window.__events.push(safe); void window.__recordAnalytics(safe); }
-} };`;
-
 (async () => {
   const channel = process.env.MINDRINK_BROWSER_CHANNEL || (process.platform === 'win32' ? 'msedge' : undefined);
   const browser = await chromium.launch({ headless: true, ...(channel ? { channel } : {}) });
@@ -36,39 +27,7 @@ export default { init(token, options) { config = options; }, capture(event, prop
     try { await fn(); passed++; }
     catch (e) { failures.push({ name, error: e.message }); }
   }
-  async function setup(viewport, privacy, reducedMotion, options = {}) {
-    const context = await browser.newContext({ viewport, serviceWorkers: 'block', reducedMotion, ...options });
-    await context.routeWebSocket('**/*', socket => socket.close());
-    const captured = [], assets = [];
-    await context.exposeBinding('__recordAnalytics', (_, event) => captured.push(event));
-    await context.addInitScript(mode => {
-      window.__events = [];
-      if (mode === 'gpc') Object.defineProperty(navigator, 'globalPrivacyControl', { value: true });
-      if (mode === 'dnt') Object.defineProperty(navigator, 'doNotTrack', { value: '1' });
-      if (mode === 'optout') localStorage.setItem('mindrink_analytics_opt_out', 'true');
-    }, privacy);
-    await context.route('**/*', async route => {
-      const url = new URL(route.request().url());
-      if (url.origin !== origin || route.request().method() !== 'GET') { external.push(url.origin); return route.abort(); }
-      if (url.pathname === '/scripts/analytics-config.js') {
-        assets.push('config');
-        return route.fulfill({ body: 'export const POSTHOG_CONFIG = { publicToken: "phc_test", apiHost: "https://eu.i.posthog.com" };', contentType: 'text/javascript' });
-      }
-      if (url.pathname === '/scripts/vendor/posthog.js') {
-        assets.push('sdk');
-        return route.fulfill({ body: sdk, contentType: 'text/javascript' });
-      }
-      let path = resolve(root, '.' + decodeURIComponent(url.pathname));
-      if (url.pathname.endsWith('/')) path = join(path, 'index.html');
-      if (!path.startsWith(root + sep)) return route.abort();
-      try { return await route.fulfill({ body: readFileSync(path), contentType: types[extname(path)] || 'application/octet-stream' }); }
-      catch { missing.push(url.pathname); return route.fulfill({ status: 404, body: '' }); }
-    });
-    const page = await context.newPage();
-    page.setDefaultTimeout(8000);
-    page.on('pageerror', e => errors.push(e.message));
-    return { context, page, captured, assets };
-  }
+  const setup = calculatorSetup(browser, errors, external, missing);
   try {
     await checkJourneys({ check, setup, editions, origin, fieldWords });
     await mobileChecks({ check, setup, editions, origin });

@@ -1,3 +1,4 @@
+import { exampleRows } from './fixtures/calculator-examples.js';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -35,7 +36,8 @@ test('Italian methodology preserves the entire 10 g app threshold table', () => 
 
 test('Italian calculator and short-answer tables agree with 12 g calculations', () => {
   const calculator = read('it/alcohol-unit-calculator/index.html');
-  const rows = [...calculator.matchAll(/<tr>\s*<td>[^<]*<\/td>\s*<td>(\d+)ml<\/td>\s*<td>(\d+)%<\/td>\s*<td>([\d,]+)<\/td>\s*<td>([\d,]+)<\/td>\s*<td>([\d,]+)<\/td>\s*<td>([\d,]+)g<\/td>/g)];
+  const rows = exampleRows(calculator).map(([name, volume, strength, a, b, us, grams]) =>
+    [name, parseFloat(volume), parseFloat(strength), a, b, us, grams.replace(/ g$/, '')]);
   assert.equal(rows.length, 3);
   for (const [, volume, abv, mindrink, ua, us, grams] of rows) {
     const result = calculateDrinkResult({volumeMl:Number(volume), abvPercent:Number(abv), quantity:1}, 12);

@@ -255,6 +255,7 @@ const calculatorState = {
   draftDrink: { drinkType: initialBeer.id, volumeMl: initialBeer.defaultVolumeMl, abvPercent: initialBeer.defaultAbvPercent, quantity: 1 },
   totalRows: [],
   invalidStrengthPaste: false,
+  protectDraft: false,
   nextRowId: 1,
   lastCompletedDraftSignature: null,
 };
@@ -533,6 +534,7 @@ function renderSavedDrinks() {
 
 function updateDraft(updater, syncFields = false) {
   analytics?.trackCalculatorStarted?.();
+  calculatorState.protectDraft = true;
   updater(calculatorState.draftDrink);
   // Preserve the active editor's raw text and caret while typing, including
   // intermediate decimal values. Preset changes explicitly replace fields.
@@ -556,6 +558,7 @@ function addDraftToTotal() {
     return;
   }
 
+  calculatorState.protectDraft = false;
   calculatorState.totalRows.push({
     id: generateRowId(),
     ...calculatorState.draftDrink,
@@ -669,22 +672,134 @@ function setupCTAEvent() {
   }
 }
 
+// Both the external guides and this page's examples provide typed serving data.
+// Applying a serving is a prefill, not an edit or a saved drink.
+function setServing({ type, ml, abv, label }) {
+  const picker = document.getElementById('selected-drink-type');
+  picker.querySelector('option[value="serving"]')?.remove();
+  const draft = { drinkType: type, volumeMl: Number(ml), abvPercent: Number(abv), quantity: 1 };
+  if (label) {
+    draft.servingLabel = label;
+    picker.add(new Option(label, 'serving'));
+  }
+  calculatorState.invalidStrengthPaste = false;
+  calculatorState.draftDrink = draft;
+}
+
+function exampleButton(label, className) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = className;
+  button.textContent = label;
+  return button;
+}
+
+function focusExample(button, block = 'center') {
+  button.focus({ preventScroll: true });
+  button.scrollIntoView({ block, behavior: 'instant' });
+}
+
+function setupCommonExamples() {
+  const table = document.querySelector('.drink-examples table');
+  if (!table) return;
+
+  const labels = table.dataset;
+  const guide = document.querySelector('.serving-return');
+  const back = exampleButton(guide && !guide.hidden ? labels.localReturn : labels.return, 'example-back');
+  back.hidden = true;
+  if (guide) guide.after(back);
+  else document.querySelector('.drink-editor').prepend(back);
+
+  let selected;
+  let pending;
+  back.addEventListener('click', () => focusExample(selected));
+
+  const column = document.createElement('th');
+  column.scope = 'col';
+  column.setAttribute('role', 'columnheader');
+  column.textContent = labels.adjust;
+  table.tHead.rows[0].append(column);
+
+  // One movable choice row keeps the question beside the requested serving.
+  const prompt = document.createElement('tr');
+  prompt.className = 'example-choice';
+  prompt.setAttribute('role', 'row');
+  const cell = prompt.insertCell();
+  cell.colSpan = 6;
+  cell.setAttribute('role', 'cell');
+  const question = document.createElement('p');
+  question.id = 'replace-drink-question';
+  question.textContent = labels.question;
+  const keep = exampleButton(labels.keep, 'example-keep');
+  const load = exampleButton(labels.load, 'example-load');
+  for (const button of [keep, load]) button.setAttribute('aria-describedby', question.id);
+  cell.append(question, keep, load);
+
+  function dismiss() {
+    pending?.setAttribute('aria-expanded', 'false');
+    prompt.remove();
+    pending = null;
+  }
+
+  function cancel() {
+    const opener = pending;
+    dismiss();
+    focusExample(opener, 'nearest');
+  }
+
+  function apply(button) {
+    dismiss();
+    selected?.closest('tr').classList.remove('example-selected');
+    selected = button;
+    const row = selected.closest('tr');
+    row.classList.add('example-selected');
+    setServing(row.dataset);
+    calculatorState.protectDraft = false;
+    renderDraftResults(true);
+    back.hidden = false;
+    focusExample(back, 'start');
+  }
+
+  // A reader can scroll back to the editor without answering the question.
+  document.getElementById('total-add-row').addEventListener('click', () => {
+    if (pending && !calculatorState.protectDraft) dismiss();
+  });
+  keep.addEventListener('click', cancel);
+  load.addEventListener('click', () => apply(pending));
+  table.addEventListener('keydown', event => {
+    if (pending && event.key === 'Escape') {
+      event.preventDefault();
+      cancel();
+    }
+  });
+
+  for (const row of table.tBodies[0].rows) {
+    const button = exampleButton(labels.adjust, 'example-adjust');
+    button.setAttribute('aria-label', labels.adjust + ' · ' + row.cells[0].textContent.trim());
+    button.setAttribute('aria-expanded', 'false');
+    button.addEventListener('click', () => {
+      if (!calculatorState.protectDraft) return apply(button);
+      dismiss();
+      pending = button;
+      button.setAttribute('aria-expanded', 'true');
+      row.after(prompt);
+      focusExample(keep, 'nearest');
+    });
+    const action = row.insertCell();
+    action.className = 'example-action';
+    action.setAttribute('role', 'cell');
+    action.append(button);
+  }
+}
+
 // Only fixed targets in this edition can seed a fresh document. A later
 // hash change, history restore or render must never replace a reader's edits.
 function loadServingExample() {
   const target = document.getElementById(location.hash.slice(1));
   if (!target?.matches('.drink-editor > .serving-target')) return;
 
-  const { type, ml, abv, label } = target.dataset;
-  const draft = calculatorState.draftDrink;
-  draft.drinkType = type;
-  draft.volumeMl = Number(ml);
-  draft.abvPercent = Number(abv);
-  if (label) {
-    // Keep a labelled custom serving distinct from the ordinary Custom option.
-    draft.servingLabel = label;
-    document.getElementById('selected-drink-type').add(new Option(label, 'serving'));
-  }
+  setServing(target.dataset);
+  calculatorState.protectDraft = true;
   const back = document.querySelector('.serving-return');
   if (target.id.startsWith('compare-')) {
     back.href = back.dataset.guide;
@@ -697,9 +812,13 @@ function loadServingExample() {
 // On history traversal without a cached document the browser can restore
 // form controls after initialization. Reconcile without emitting user events.
 function restoreEditor(event) {
-  if (event.persisted || performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') return;
+  if (event.persisted) return;
   const draft = calculatorState.draftDrink;
   const picker = document.getElementById('selected-drink-type');
+  const restored = picker.value !== (draft.servingLabel ? 'serving' : draft.drinkType)
+    || EDITOR_FIELDS.some(({ field, id }) => document.getElementById(id).valueAsNumber !== draft[field]);
+  if (!restored && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') return;
+  calculatorState.protectDraft = true;
   if (picker.value !== 'serving') {
     draft.drinkType = picker.value;
     delete draft.servingLabel;
@@ -723,6 +842,7 @@ function initCalculator() {
   setupCTAEvent();
   renderDraftResults(true);
   renderSavedDrinks();
+  setupCommonExamples();
 }
 
 if (document.readyState === 'loading') {

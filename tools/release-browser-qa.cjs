@@ -494,11 +494,15 @@ async function checkNativeHomepageZoom() {
         await page.locator('#selected-volume').fill('500');
         assert.equal(await number('selected-grams'), 19.7);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-        const comparison = page.locator('.answer-table-wrap');
-        const tableSizes = await comparison.evaluate(el => ({viewport:el.clientWidth, table:el.querySelector('table').getBoundingClientRect().width}));
-        assert.ok(tableSizes.table >= 600); // Japanese headings must not become single-character columns.
-        if (width < 600) assert.ok(tableSizes.table > tableSizes.viewport);
-        else assert.ok(tableSizes.table <= tableSizes.viewport + 1);
+        const comparison = page.locator('.drink-examples');
+        assert.equal(await comparison.getByRole('rowheader').count(), 3);
+        assert.equal(await comparison.locator('tbody td:not(.example-action)').count(), 12);
+        assert.ok(await comparison.evaluate(el => el.scrollWidth <= el.clientWidth + 1 &&
+          [...el.querySelectorAll('tbody td, thead th, tbody td span')].every(cell => {
+            if (!cell.offsetWidth || cell.closest('thead')?.offsetWidth === 1) return true;
+            return cell.clientWidth >= 3 * parseFloat(getComputedStyle(cell).fontSize) &&
+              cell.scrollWidth <= cell.clientWidth + 1;
+          })));
         if (process.env.MINDRINK_QA_SCREENSHOT_DIR) {
           await page.evaluate(() => scrollTo(0,0));
           await page.screenshot({path:join(process.env.MINDRINK_QA_SCREENSHOT_DIR, `ja-calculator-${width}.png`),fullPage:true});

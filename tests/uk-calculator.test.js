@@ -1,3 +1,4 @@
+import { exampleRows } from './fixtures/calculator-examples.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -40,9 +41,7 @@ test('English editions share controls, sections, guide links and the English app
 });
 
 test('UK examples show the shared engine results in every table column', () => {
-  const examples = page(uk).match(/<tbody>([\s\S]*?)<\/tbody>/)[1];
-  const rows = [...examples.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(([, row]) =>
-    [...row.matchAll(/<td>([^<]+)<\/td>/g)].map(([, value]) => value));
+  const rows = exampleRows(page(uk));
   assert.deepEqual(rows.map(cells => cells.slice(0, 4)), [
     ['Pint of beer', '568 mL', '4.5%', '2.6'],
     ['Glass of wine', '175 mL', '12%', '2.1'],
