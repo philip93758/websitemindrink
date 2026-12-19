@@ -7,16 +7,18 @@ const comparisonPath = 'blog/best-alcohol-tracking-apps.html';
 const weekPath = 'blog/why-weekly-drinking-patterns-matter.html';
 const comparison = html => html.match(/<dl class="tracker-comparison">([\s\S]*?)<\/dl>/)?.[1];
 const links = html => [...html.matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
-const sources = links(comparison(read(comparisonPath))).filter(href => href.startsWith('https://'));
+const panel = html => html.match(/<details class="app-sources">([\s\S]*?)<\/details>/)[1];
+const sources = links(panel(read(comparisonPath))).filter(href => href.startsWith('https://'));
 
 for (const locale of ['en', 'fr', 'de', 'es', 'pt', 'it', 'ja', 'id']) {
   test(locale + ': the sourced app comparison opens its own illustrated example week', () => {
     const prefix = locale === 'en' ? '' : locale + '/';
     const list = comparison(read(prefix + comparisonPath));
     assert.ok(list, 'comparison list');
-    assert.deepEqual([...list.matchAll(/<dt>([^<]+)<span>/g)].map(match => match[1].trim()),
+    assert.deepEqual([...list.matchAll(/<dt><a [^>]+>([^<]+)<\/a> <span>/g)].map(match => match[1]),
       ['DrinkControl', 'Reframe', 'Try Dry', 'Mindrink']);
-    const destinations = links(list);
+    const destinations = links(panel(read(prefix + comparisonPath)));
+    assert.equal(destinations.length, 8);
     assert.equal(sources.length, 7);
     assert.deepEqual(destinations.filter(href => href.startsWith('https://')), sources);
     assert.deepEqual(destinations.filter(href => href.startsWith('/')), ['/' + prefix + weekPath + '#example-week']);

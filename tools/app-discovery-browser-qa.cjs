@@ -22,6 +22,7 @@ const sdk = 'let config; const memoryId = crypto.randomUUID();\n'
  }
  async function setup(width=390,mode) {
   const context = await browser.newContext({viewport:{width,height:844},serviceWorkers:'block'});
+  await context.routeWebSocket('**/*', socket => { external.push('websocket'); socket.close(); });
   const captured=[],assets=[];
   await context.exposeBinding('__recordAnalytics',(_,event)=>captured.push(event));
   await context.addInitScript(mode=>{
@@ -60,6 +61,60 @@ const sdk = 'let config; const memoryId = crypto.randomUUID();\n'
  const storeButtons = page => page.locator('.cta a[href*="apps.apple.com"], .cta a[href*="play.google.com"]');
  const eventCount = (captured,event,path) => captured.filter(e=>e.event===event&&(!path||e.properties.page_path===path)).length;
  try {
+  for (const locale of locales) for (const mode of ['default', 'optout', 'reenabled']) {
+   await check(locale + ': comparison links ' + mode, async () => {
+    const { context, page, captured, assets } = await setup(390, mode);
+    try {
+     const prefix = locale === 'en' ? '/' : '/' + locale + '/';
+     const path = prefix + 'blog/best-alcohol-tracking-apps.html';
+     const count = event => eventCount(captured, event, path);
+     if (mode === 'reenabled') {
+      // The site has a browser opt-out, not a consent banner. Exercise its real undo.
+      await page.goto(origin + prefix + 'privacy.html');
+      await page.evaluate(() => localStorage.setItem('mindrink_analytics_opt_out', 'true'));
+      await page.reload();
+      await Promise.all([page.waitForEvent('load'), page.locator('[data-analytics-opt-out] button').click()]);
+      assert.equal(await page.evaluate(() => localStorage.getItem('mindrink_analytics_opt_out')), null);
+     }
+     await page.emulateMedia({ reducedMotion: 'reduce' });
+     await page.goto(origin + path);
+     const storage = () => page.evaluate(() => JSON.stringify([localStorage, sessionStorage, document.cookie]));
+     const initial = await storage();
+     await page.locator('.guide-jump').click();
+     const summary = page.locator('.tracker-comparison + .app-sources summary');
+     await summary.click();
+     await summary.click();
+     assert.equal(count('app_comparison_section_viewed'), 0);
+     await page.locator('#choice-mindrink').click();
+     if (mode !== 'optout') await page.waitForFunction(() => window.__events.some(e => e.event === 'app_comparison_section_viewed'));
+     await page.locator('.review-back[href="#choice-mindrink"]').click();
+     await page.locator('#choice-reframe').click();
+     await page.locator('.review-back[href="#choice-reframe"]').click();
+     assert.equal(count('app_store_clicked'), 0);
+     await page.evaluate(() => document.addEventListener('click', e => {
+      if (e.target.closest('.cta a')) e.preventDefault();
+     }));
+     await storeButtons(page).first().click();
+     await summary.click();
+     await page.locator('.app-sources a[href$="#example-week"]').click();
+     await page.waitForURL(origin + prefix + 'blog/why-weekly-drinking-patterns-matter.html#example-week');
+     if (mode === 'optout') {
+      assert.deepEqual(captured, []);
+      assert.deepEqual(assets, []);
+     } else {
+      for (const event of ['site_page_viewed','app_comparison_section_viewed','app_store_clicked']) assert.equal(count(event), 1,event);
+      const edges = captured.filter(e => e.event === 'internal_navigation_clicked' && e.properties.from_page_path === path);
+      assert.deepEqual(edges.map(e => e.properties.to_page_path), [prefix + 'blog/why-weekly-drinking-patterns-matter.html']);
+      for (const {properties} of captured) {
+       assert.doesNotMatch(JSON.stringify(properties), /#|%23|[?]|choice-|review-|reframe|drinkcontrol|try dry|https?:|private-test/i);
+       for (const k of ['$current_url','$referrer','link_text','volume','result','$session_id']) assert.equal(properties[k],undefined);
+      }
+     }
+     assert.equal(await storage(), initial);
+     assert.deepEqual(await context.cookies(), []);
+    } finally { await context.close(); }
+   });
+  }
   for(const locale of locales)for(const width of [390,1280]) {
    await check(locale+'/'+width+': section/button exposure, quiet local link and independent homepage placements',async()=>{
     const {context,page,captured}=await setup(width);

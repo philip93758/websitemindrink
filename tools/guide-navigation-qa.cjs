@@ -221,8 +221,13 @@ async function visit(browser, lang, [width, height]) {
     await page.goForward();
     await page.waitForURL(origin + urls[to - 1]);
   }
-  async function incoming() {
-    await follow(loc('main a[href$="#example-week"]').first(), urls[5] + '#example-week');
+  async function incoming(step) {
+    const container = step === 9 ? loc('.tracker-comparison + details.app-sources') : loc('main');
+    if (step === 9) {
+      assert.equal(await container.evaluate((panel) => panel.open), false);
+      await act(container.locator('summary'));
+    }
+    await follow(container.locator('a[href$="#example-week"]').first(), urls[5] + '#example-week');
     await page.waitForFunction(
       () => document.querySelector('#example-week').getBoundingClientRect().top < innerHeight / 2,
     );
@@ -296,7 +301,7 @@ async function visit(browser, lang, [width, height]) {
         await landing(step, metrics);
         await page.goto(origin + url);
       }
-      if (step === 8 || step === 9) await incoming();
+      if (step === 8 || step === 9) await incoming(step);
     }
     await jump(9, 3);
     await jump(3, 6);

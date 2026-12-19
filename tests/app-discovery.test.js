@@ -27,7 +27,7 @@ for (const locale of locales) {
     const html = read(prefix.slice(1) + family);
     const section = html.match(/<section\b[^>]*>[\s\S]*?data-app-comparison-section="mindrink"[\s\S]*?<\/section>/)[0];
     // Bound the assertion to the existing fourth-app section, not earlier app descriptions.
-    const mindrink = section.slice(section.indexOf('<h2 class="section-title" data-app-comparison-section="mindrink">'));
+    const mindrink = section.slice(section.indexOf('<h2 class="section-title" id="review-mindrink" tabindex="-1" data-app-comparison-section="mindrink">'));
     assert.equal((html.match(/data-app-comparison-section=/g) || []).length, 1);
     assert.equal((mindrink.match(new RegExp('href="' + prefix + '#how-it-works"', 'g')) || []).length, 1);
     const cta = html.match(/<section class="cta">[\s\S]*?<\/section>/)[0];

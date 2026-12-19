@@ -1,0 +1,321 @@
+{
+  "en": {
+    "platform": "All four apps work on iPhone and Android.",
+    "panel": "Sources and example week",
+    "back": "Back to comparison",
+    "rows": [
+      [
+        "DrinkControl",
+        "Free to log",
+        "Log drinks and spending. On iPhone, charts for past weeks and months require Premium."
+      ],
+      [
+        "Reframe",
+        "Subscription",
+        "Daily lessons to cut back or quit. After 7 free days, the paid plan renews automatically unless you cancel."
+      ],
+      ["Try Dry", "Free", "Track drinks and alcohol-free days for a challenge or all year."],
+      ["Mindrink", "Free", "Review your week without an account. Your diary stays on your device."]
+    ],
+    "disclosure": "This article is published by Mindrink, one of the apps discussed. It is not an independent ranking.",
+    "sources": [
+      ["https://drinkcontrolapp.com/", "DrinkControl features"],
+      [
+        "https://apps.apple.com/us/app/drinkcontrol-alcohol-tracker/id456207840",
+        "Premium features on the App Store"
+      ],
+      ["https://apps.apple.com/us/app/reframe-drink-less-thrive/id1485756576", "Reframe on the App Store"],
+      ["https://play.google.com/store/apps/details?id=com.glucobit.reframe", "Reframe on Google Play"],
+      [
+        "https://alcoholchange.org.uk/help-and-support/managing-your-drinking/dry-january/support/user-guide",
+        "Alcohol Change UK’s Try Dry guide"
+      ],
+      ["/blog/why-weekly-drinking-patterns-matter.html#example-week", "See an example week in Mindrink"],
+      ["https://apps.apple.com/us/app/mindrink/id6756892721", "Mindrink on the App Store"],
+      ["https://play.google.com/store/apps/details?id=com.mindrink.app", "Mindrink on Google Play"]
+    ]
+  },
+  "de": {
+    "platform": "Alle vier Apps gibt es für iPhone und Android.",
+    "panel": "Quellen und Beispielwoche",
+    "back": "Zurück zum Vergleich",
+    "rows": [
+      [
+        "DrinkControl",
+        "Einträge kostenlos",
+        "Getränke und Ausgaben erfassen. Auf dem iPhone erfordern Diagramme früherer Wochen und Monate Premium."
+      ],
+      [
+        "Reframe",
+        "Abo",
+        "Tägliche Lektionen zum Reduzieren oder Aufhören. Nach 7 kostenlosen Tagen verlängert sich das kostenpflichtige Abo automatisch, wenn du nicht kündigst."
+      ],
+      [
+        "Try Dry",
+        "Kostenlos",
+        "Getränke und alkoholfreie Tage festhalten, für eine Challenge oder das ganze Jahr."
+      ],
+      ["Mindrink", "Kostenlos", "Wochenübersicht ohne Konto. Dein Tagebuch bleibt auf deinem Gerät."]
+    ],
+    "disclosure": "Dieser Artikel wird von Mindrink veröffentlicht, einer der besprochenen Apps. Er ist kein unabhängiges Ranking.",
+    "sources": [
+      ["https://drinkcontrolapp.com/", "Funktionen von DrinkControl"],
+      [
+        "https://apps.apple.com/us/app/drinkcontrol-alcohol-tracker/id456207840",
+        "Premium-Funktionen im App Store"
+      ],
+      ["https://apps.apple.com/us/app/reframe-drink-less-thrive/id1485756576", "Reframe im App Store"],
+      ["https://play.google.com/store/apps/details?id=com.glucobit.reframe", "Reframe bei Google Play"],
+      [
+        "https://alcoholchange.org.uk/help-and-support/managing-your-drinking/dry-january/support/user-guide",
+        "Ratgeber von Alcohol Change UK zu Try Dry"
+      ],
+      ["/de/blog/why-weekly-drinking-patterns-matter.html#example-week", "Beispielwoche in Mindrink ansehen"],
+      ["https://apps.apple.com/us/app/mindrink/id6756892721", "Mindrink im App Store"],
+      ["https://play.google.com/store/apps/details?id=com.mindrink.app", "Mindrink bei Google Play"]
+    ]
+  },
+  "es": {
+    "platform": "Las cuatro apps están disponibles para iPhone y Android.",
+    "panel": "Fuentes y semana de ejemplo",
+    "back": "Volver a la comparación",
+    "rows": [
+      [
+        "DrinkControl",
+        "Registro gratuito",
+        "Registra bebidas y gastos. En iPhone, los gráficos de semanas y meses anteriores requieren Premium."
+      ],
+      [
+        "Reframe",
+        "Suscripción",
+        "Lecciones diarias para beber menos o dejarlo. Tras 7 días gratis, la suscripción de pago se renueva automáticamente si no la cancelas."
+      ],
+      ["Try Dry", "Gratis", "Registra bebidas y días sin alcohol durante un reto o todo el año."],
+      ["Mindrink", "Gratis", "Revisa tu semana sin crear una cuenta. Tu diario se guarda en tu dispositivo."]
+    ],
+    "disclosure": "Mindrink, una de las apps presentadas, publica este artículo. No es una clasificación independiente.",
+    "sources": [
+      ["https://drinkcontrolapp.com/", "Funciones de DrinkControl"],
+      [
+        "https://apps.apple.com/us/app/drinkcontrol-alcohol-tracker/id456207840",
+        "Funciones Premium en la App Store"
+      ],
+      ["https://apps.apple.com/us/app/reframe-drink-less-thrive/id1485756576", "Reframe en la App Store"],
+      ["https://play.google.com/store/apps/details?id=com.glucobit.reframe", "Reframe en Google Play"],
+      [
+        "https://alcoholchange.org.uk/help-and-support/managing-your-drinking/dry-january/support/user-guide",
+        "Guía de Try Dry de Alcohol Change UK"
+      ],
+      [
+        "/es/blog/why-weekly-drinking-patterns-matter.html#example-week",
+        "Ver una semana de ejemplo en Mindrink"
+      ],
+      ["https://apps.apple.com/us/app/mindrink/id6756892721", "Mindrink en la App Store"],
+      ["https://play.google.com/store/apps/details?id=com.mindrink.app", "Mindrink en Google Play"]
+    ]
+  },
+  "fr": {
+    "platform": "Les quatre applications sont disponibles sur iPhone et Android.",
+    "panel": "Sources et exemple de semaine",
+    "back": "Revenir au comparatif",
+    "rows": [
+      [
+        "DrinkControl",
+        "Saisie gratuite",
+        "Notez vos verres et vos dépenses. Sur iPhone, les graphiques des semaines et mois passés nécessitent Premium."
+      ],
+      [
+        "Reframe",
+        "Abonnement",
+        "Des leçons quotidiennes pour réduire ou arrêter. Après 7 jours gratuits, l’abonnement payant se renouvelle automatiquement sauf résiliation."
+      ],
+      [
+        "Try Dry",
+        "Gratuit",
+        "Notez vos verres et vos jours sans alcool le temps d’un défi ou toute l’année."
+      ],
+      [
+        "Mindrink",
+        "Gratuit",
+        "Consultez votre semaine sans créer de compte. Votre journal reste sur votre appareil."
+      ]
+    ],
+    "disclosure": "Cet article est publié par Mindrink, l’une des applications présentées. Il ne s’agit pas d’un classement indépendant.",
+    "sources": [
+      ["https://drinkcontrolapp.com/", "Fonctionnalités de DrinkControl"],
+      [
+        "https://apps.apple.com/us/app/drinkcontrol-alcohol-tracker/id456207840",
+        "Fonctionnalités Premium sur l’App Store"
+      ],
+      ["https://apps.apple.com/us/app/reframe-drink-less-thrive/id1485756576", "Reframe sur l’App Store"],
+      ["https://play.google.com/store/apps/details?id=com.glucobit.reframe", "Reframe sur Google Play"],
+      [
+        "https://alcoholchange.org.uk/help-and-support/managing-your-drinking/dry-january/support/user-guide",
+        "Guide Try Dry d’Alcohol Change UK"
+      ],
+      [
+        "/fr/blog/why-weekly-drinking-patterns-matter.html#example-week",
+        "Voir un exemple de semaine dans Mindrink"
+      ],
+      ["https://apps.apple.com/us/app/mindrink/id6756892721", "Mindrink sur l’App Store"],
+      ["https://play.google.com/store/apps/details?id=com.mindrink.app", "Mindrink sur Google Play"]
+    ]
+  },
+  "id": {
+    "platform": "Keempat aplikasi tersedia di iPhone dan Android.",
+    "panel": "Sumber dan contoh catatan mingguan",
+    "back": "Kembali ke perbandingan",
+    "rows": [
+      [
+        "DrinkControl",
+        "Pencatatan gratis",
+        "Catat minuman dan pengeluaran. Di iPhone, grafik minggu dan bulan sebelumnya memerlukan Premium."
+      ],
+      [
+        "Reframe",
+        "Langganan",
+        "Pelajaran harian untuk mengurangi atau berhenti minum. Setelah 7 hari gratis, langganan berbayar diperpanjang otomatis jika tidak dibatalkan."
+      ],
+      ["Try Dry", "Gratis", "Catat minuman dan hari tanpa alkohol selama tantangan atau sepanjang tahun."],
+      ["Mindrink", "Gratis", "Lihat ringkasan mingguan tanpa akun. Catatan tersimpan di perangkat Anda."]
+    ],
+    "disclosure": "Artikel ini diterbitkan oleh Mindrink, salah satu aplikasi yang dibahas. Ini bukan peringkat independen.",
+    "sources": [
+      ["https://drinkcontrolapp.com/", "Fitur DrinkControl"],
+      [
+        "https://apps.apple.com/us/app/drinkcontrol-alcohol-tracker/id456207840",
+        "Fitur Premium di App Store"
+      ],
+      ["https://apps.apple.com/us/app/reframe-drink-less-thrive/id1485756576", "Reframe di App Store"],
+      ["https://play.google.com/store/apps/details?id=com.glucobit.reframe", "Reframe di Google Play"],
+      [
+        "https://alcoholchange.org.uk/help-and-support/managing-your-drinking/dry-january/support/user-guide",
+        "Panduan Try Dry dari Alcohol Change UK"
+      ],
+      [
+        "/id/blog/why-weekly-drinking-patterns-matter.html#example-week",
+        "Lihat contoh satu minggu di Mindrink"
+      ],
+      ["https://apps.apple.com/us/app/mindrink/id6756892721", "Mindrink di App Store"],
+      ["https://play.google.com/store/apps/details?id=com.mindrink.app", "Mindrink di Google Play"]
+    ]
+  },
+  "it": {
+    "platform": "Tutte e quattro le app sono disponibili per iPhone e Android.",
+    "panel": "Fonti e settimana di esempio",
+    "back": "Torna al confronto",
+    "rows": [
+      [
+        "DrinkControl",
+        "Diario gratuito",
+        "Registra bevande e spese. Su iPhone, i grafici delle settimane e dei mesi precedenti richiedono Premium."
+      ],
+      [
+        "Reframe",
+        "Abbonamento",
+        "Lezioni quotidiane per bere meno o smettere. Dopo 7 giorni gratis, l’abbonamento a pagamento si rinnova automaticamente salvo disdetta."
+      ],
+      ["Try Dry", "Gratis", "Registra bevande e giorni senza alcol durante una sfida o tutto l’anno."],
+      [
+        "Mindrink",
+        "Gratis",
+        "Rivedi la settimana senza creare un account. Il diario resta sul tuo dispositivo."
+      ]
+    ],
+    "disclosure": "Questo articolo è pubblicato da Mindrink, una delle app presentate. Non è una classifica indipendente.",
+    "sources": [
+      ["https://drinkcontrolapp.com/", "Funzioni di DrinkControl"],
+      [
+        "https://apps.apple.com/us/app/drinkcontrol-alcohol-tracker/id456207840",
+        "Funzioni Premium nell’App Store"
+      ],
+      ["https://apps.apple.com/us/app/reframe-drink-less-thrive/id1485756576", "Reframe nell’App Store"],
+      ["https://play.google.com/store/apps/details?id=com.glucobit.reframe", "Reframe su Google Play"],
+      [
+        "https://alcoholchange.org.uk/help-and-support/managing-your-drinking/dry-january/support/user-guide",
+        "Guida a Try Dry di Alcohol Change UK"
+      ],
+      [
+        "/it/blog/why-weekly-drinking-patterns-matter.html#example-week",
+        "Guarda una settimana di esempio in Mindrink"
+      ],
+      ["https://apps.apple.com/us/app/mindrink/id6756892721", "Mindrink nell’App Store"],
+      ["https://play.google.com/store/apps/details?id=com.mindrink.app", "Mindrink su Google Play"]
+    ]
+  },
+  "ja": {
+    "platform": "4つのアプリはすべてiPhoneとAndroidに対応しています。",
+    "panel": "出典と1週間の記録例",
+    "back": "比較に戻る",
+    "rows": [
+      [
+        "DrinkControl",
+        "記録は無料",
+        "飲んだ量と金額を記録。iPhoneで過去の週や月のグラフを見るにはPremiumが必要です。"
+      ],
+      [
+        "Reframe",
+        "定期購入",
+        "減酒や断酒に向けた毎日のレッスン。7日間の無料体験後は、解約しない限り有料プランが自動更新されます。"
+      ],
+      ["Try Dry", "無料", "チャレンジ中も年間を通しても、飲んだお酒と飲まなかった日を記録できます。"],
+      ["Mindrink", "無料", "アカウントを作らずに1週間を振り返れます。記録は端末内に保存されます。"]
+    ],
+    "disclosure": "この記事は、紹介するアプリの一つであるMindrinkが公開しています。独立したランキングではありません。",
+    "sources": [
+      ["https://drinkcontrolapp.com/", "DrinkControlの機能"],
+      [
+        "https://apps.apple.com/us/app/drinkcontrol-alcohol-tracker/id456207840",
+        "App StoreでPremiumの機能を見る"
+      ],
+      ["https://apps.apple.com/us/app/reframe-drink-less-thrive/id1485756576", "App StoreでReframeを見る"],
+      ["https://play.google.com/store/apps/details?id=com.glucobit.reframe", "Google PlayでReframeを見る"],
+      [
+        "https://alcoholchange.org.uk/help-and-support/managing-your-drinking/dry-january/support/user-guide",
+        "Alcohol Change UKによるTry Dryの案内"
+      ],
+      ["/ja/blog/why-weekly-drinking-patterns-matter.html#example-week", "Mindrinkの1週間の記録例を見る"],
+      ["https://apps.apple.com/us/app/mindrink/id6756892721", "App StoreでMindrinkを見る"],
+      ["https://play.google.com/store/apps/details?id=com.mindrink.app", "Google PlayでMindrinkを見る"]
+    ]
+  },
+  "pt": {
+    "platform": "Os quatro apps estão disponíveis para iPhone e Android.",
+    "panel": "Fontes e exemplo de uma semana",
+    "back": "Voltar à comparação",
+    "rows": [
+      [
+        "DrinkControl",
+        "Registro gratuito",
+        "Registre bebidas e gastos. No iPhone, os gráficos de semanas e meses anteriores exigem o Premium."
+      ],
+      [
+        "Reframe",
+        "Assinatura",
+        "Lições diárias para beber menos ou parar. Após 7 dias grátis, a assinatura paga se renova automaticamente se você não cancelar."
+      ],
+      ["Try Dry", "Grátis", "Registre bebidas e dias sem álcool durante um desafio ou o ano todo."],
+      ["Mindrink", "Grátis", "Reveja sua semana sem criar conta. Seu diário fica no aparelho."]
+    ],
+    "disclosure": "Este artigo é publicado pelo Mindrink, um dos apps apresentados. Não é uma classificação independente.",
+    "sources": [
+      ["https://drinkcontrolapp.com/", "Recursos do DrinkControl"],
+      [
+        "https://apps.apple.com/us/app/drinkcontrol-alcohol-tracker/id456207840",
+        "Recursos Premium na App Store"
+      ],
+      ["https://apps.apple.com/us/app/reframe-drink-less-thrive/id1485756576", "Reframe na App Store"],
+      ["https://play.google.com/store/apps/details?id=com.glucobit.reframe", "Reframe no Google Play"],
+      [
+        "https://alcoholchange.org.uk/help-and-support/managing-your-drinking/dry-january/support/user-guide",
+        "Guia do Try Dry da Alcohol Change UK"
+      ],
+      [
+        "/pt/blog/why-weekly-drinking-patterns-matter.html#example-week",
+        "Veja uma semana de exemplo no Mindrink"
+      ],
+      ["https://apps.apple.com/us/app/mindrink/id6756892721", "Mindrink na App Store"],
+      ["https://play.google.com/store/apps/details?id=com.mindrink.app", "Mindrink no Google Play"]
+    ]
+  }
+}

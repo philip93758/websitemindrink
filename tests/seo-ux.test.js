@@ -49,7 +49,7 @@ for (const [locale, families] of Object.entries(fixture.baseline)) {
     assert.ok(html.includes(copy.disclosure));
     assert.ok(html.includes(copy.tBest));
     assert.ok(copy.questions.every(question => html.includes(question)));
-    assert.match(html, /<h2 class="section-title">3\. Try Dry<\/h2>/);
+    assert.match(html, /<h2 class="section-title" id="review-try-dry" tabindex="-1">3\. Try Dry<\/h2>/);
     assert.match(html, /href="https:\/\/drinkcontrolapp\.com\/"/);
     assert.match(html, /href="https:\/\/www\.reframeapp\.com\/"/);
     assert.match(html, /href="https:\/\/alcoholchange\.org\.uk\/help-and-support\/managing-your-drinking\/dry-january\/support\/user-guide"/);
