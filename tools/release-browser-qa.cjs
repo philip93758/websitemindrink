@@ -103,6 +103,58 @@ async function checkNativeHomepageZoom() {
     const page = await context.newPage();
     page.setDefaultTimeout(8000);
     page.on('pageerror', e => errors.push(e.message));
+    const editions = [...locales, 'en-gb'].map(locale => ({locale, empty: false}));
+    for (const {locale, empty} of [...editions, {locale: 'en', empty: true}]) {
+      await check(`${locale}: calculator works when first-party analytics is ${empty ? 'empty' : 'blocked'}`, async () => {
+        const prefix = locale === 'en' ? '/' : `/${locale}/`;
+        const pattern = '**/scripts/analytics.js*';
+        let blocked = false;
+        await page.route(pattern, route => {
+          blocked = true;
+          return empty ? route.fulfill({ contentType: 'text/javascript', body: '' }) : route.abort('blockedbyclient');
+        });
+        try {
+          const hash = locale === 'en' ? '#example-en-wine-glass' : '';
+          await page.goto(origin + prefix + 'alcohol-unit-calculator/' + hash);
+          assert.ok(blocked);
+          assert.ok(await page.locator('#selected-drink-type option').count() > 0);
+          if (hash) {
+            assert.equal(await page.locator('#selected-volume').inputValue(), '175');
+            assert.ok(await page.locator('.serving-return').isVisible());
+          }
+          await page.locator('#selected-volume').fill('240');
+          await page.locator('#selected-abv').fill('12.5');
+          await page.locator('#total-add-row').click();
+          assert.equal(await page.locator('.total-row').count(), 1);
+          assert.equal((await page.locator('#total-grams').innerText()).replace(',', '.'), '23.7');
+        } finally {
+          await page.unroute(pattern);
+        }
+      });
+    }
+    for (const path of ['alcohol-units.html', 'alcohol-unit-calculator/', 'science/', 'science/japan-and-the-shared-cup.html']) {
+      for (const [width, height] of [[320, 568], [667, 375]]) {
+        await check(`${path} ${width}x${height}: keyboard and last language`, async () => {
+          await page.setViewportSize({width, height});
+          await page.goto(origin + '/' + path);
+          const toggle = page.locator('.menu-toggle');
+          await toggle.press('Enter');
+          await page.keyboard.press('Tab');
+          assert.ok(await page.locator('.nav a').first().evaluate(el => el === document.activeElement));
+          await page.locator('.language-toggle').click();
+          await page.keyboard.press('Escape');
+          assert.ok(await toggle.evaluate(el => el === document.activeElement));
+          assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+          assert.equal(await page.locator('.language-dropdown').evaluate(el => el.open), false);
+          await toggle.click();
+          await page.locator('.language-toggle').click();
+          const last = page.locator('.language-option').last();
+          const target = await last.evaluate(el => el.href);
+          await last.click();
+          await page.waitForURL(target);
+        });
+      }
+    }
     for (const locale of locales) {
       const prefix = locale === 'en' ? '/' : `/${locale}/`;
       for (const path of ['alcohol-unit-calculator/', 'about.html', 'blog/', 'science/', 'discover/']) {
@@ -131,8 +183,15 @@ async function checkNativeHomepageZoom() {
           await page.keyboard.press('Space');
           assert.equal(await menu.getAttribute('aria-expanded'), 'true');
           await nav.waitFor({state:'visible'});
+          await page.keyboard.press('Tab');
+          assert.ok(await nav.locator('a').first().evaluate(el => el === document.activeElement), 'Tab must enter the open menu');
           await page.keyboard.press('Shift+Tab');
-          assert.ok(await page.evaluate(() => !!document.activeElement.closest('header .nav')), 'open menu must be keyboard reachable');
+          assert.ok(await menu.evaluate(el => el === document.activeElement));
+          await page.keyboard.press('Tab');
+          await page.keyboard.press('Escape');
+          assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+          assert.ok(await menu.evaluate(el => el === document.activeElement), 'Escape must restore focus');
+          await nav.waitFor({state:'hidden'});
         } else {
           assert.ok(!(await menu.isVisible()));
           assert.ok(await nav.isVisible());

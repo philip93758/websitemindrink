@@ -80,28 +80,7 @@
                     <a href="/fr/about.html" class="footer-link">À propos</a>
                     <a href="/fr/#how-it-works" class="footer-link">Comment ça marche</a>
                 </div></div></div></footer>
-    <script>
-        const toggle = document.querySelector('.menu-toggle');
-        const nav = document.getElementById('site-nav');
-        function setMenuOpen(open) {
-            nav.classList.toggle('active', open);
-            toggle.classList.toggle('active', open);
-            toggle.setAttribute('aria-expanded', String(open));
-        }
-        toggle.addEventListener('click', () => setMenuOpen(toggle.getAttribute('aria-expanded') === 'false'));
-        document.addEventListener('click', event => {
-            if (!event.target.closest('.header-container') || event.target.closest('.nav-link')) {
-                setMenuOpen(false);
-            }
-        });
-        document.addEventListener('keydown', event => {
-            if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-                setMenuOpen(false);
-                toggle.focus();
-            }
-        });
-        document.getElementById('current-year').textContent = new Date().getFullYear();
-    </script>
+    <script type="module" src="/scripts/navigation.js?v=20261219"></script>
     <script type="module" src="/scripts/analytics.js?v=analytics-20261216"></script>
 </body>
 </html>

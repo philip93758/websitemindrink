@@ -54,4 +54,31 @@ test('analytics loader cache changes alone are not significant sitemap modificat
   assert.deepEqual([...significantPathsFromDiff(diff)], []);
   assert.deepEqual([...significantPathsFromDiff(diff + '\n-<p>Old copy</p>\n+<p>New copy</p>')], ['index.html']);
   assert.deepEqual([...significantPathsFromDiff('diff --git a/scripts/alcohol-unit-calculator.js b/scripts/alcohol-unit-calculator.js\n+const changed = true;')], ['scripts/alcohol-unit-calculator.js']);
+  const optionalImport = [
+    'diff --git a/scripts/alcohol-unit-calculator.js b/scripts/alcohol-unit-calculator.js',
+    "-  import('/scripts/analytics.js?v=old')",
+    "+  import('/scripts/analytics.js?v=new')",
+  ].join('\n');
+  assert.deepEqual([...significantPathsFromDiff(optionalImport)], []);
+  assert.deepEqual([...significantPathsFromDiff(optionalImport + '\n+  renderDraftResults(true);')], ['scripts/alcohol-unit-calculator.js']);
+});
+
+test('moving only the menu and footer scripts preserves lastmod without hiding page edits', () => {
+  const diff = [
+    'diff --git a/about.html b/about.html',
+    '-<script defer>document.getElementById(\'current-year\').textContent = new Date().getFullYear();</script>',
+    '-<!-- Mobile menu toggle -->',
+    '-<script>',
+    "-const toggle = document.querySelector('.menu-toggle');",
+    '-</script>',
+    '+<script type="module" src="/scripts/navigation.js?v=20261219"></script>',
+  ].join('\n');
+  assert.deepEqual([...significantPathsFromDiff(diff)], []);
+  for (const edit of ['-<p>Text</p>', '+<a href="/science/">Science</a>', '-<script type="application/ld+json">{}</script>']) {
+    assert.deepEqual([...significantPathsFromDiff(diff + '\n' + edit)], ['about.html']);
+  }
+  const compact = diff.replace('-<script defer>', '-</footer><script defer>')
+    .replace('+<script type=', '+</footer><script type=');
+  assert.deepEqual([...significantPathsFromDiff(compact)], []);
+  assert.deepEqual([...significantPathsFromDiff(compact.replace('+</footer>', '+<p>Updated</p></footer>'))], ['about.html']);
 });

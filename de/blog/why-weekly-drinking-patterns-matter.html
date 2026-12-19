@@ -356,14 +356,7 @@
             </div>
         </div>
     </footer>
-    <script defer>document.getElementById('current-year').textContent = new Date().getFullYear();</script>
-    <script>
-    (function(){var t=document.querySelector('.menu-toggle'),n=document.querySelector('.nav');
-    if(t&&n){function e(){var o=n.classList.toggle('active');t.classList.toggle('active');t.setAttribute('aria-expanded',o?'true':'false');}
-    t.addEventListener('click',e);t.addEventListener('touchstart',function(o){o.preventDefault();e();},{passive:false});
-    n.querySelectorAll('.nav-link').forEach(function(l){l.addEventListener('click',function(){n.classList.remove('active');t.classList.remove('active');t.setAttribute('aria-expanded','false');});});
-    document.addEventListener('click',function(o){if(n.classList.contains('active')&&!o.target.closest('.header-container')){n.classList.remove('active');t.classList.remove('active');t.setAttribute('aria-expanded','false');}});}})();
-    </script>
+    <script type="module" src="/scripts/navigation.js?v=20261219"></script>
     <script type="module" src="/scripts/analytics.js?v=analytics-20261216"></script>
 </body>
 </html>

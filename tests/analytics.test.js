@@ -275,13 +275,22 @@ test('the final event filter removes URLs, query data, free text, and calculator
   assert.equal(normalizePagePath('/path/?secret=yes#result'), '/path/');
 });
 
-test('calculator integration passes no inputs or results to analytics helpers', async () => {
+test('calculator reuses the optional page module and passes no inputs or results to analytics', async () => {
   const source = await readFile(new URL('../scripts/alcohol-unit-calculator.js', import.meta.url), 'utf8');
-  assert.match(source, /trackCalculationCompleted\(\);/);
-  assert.match(source, /trackCalculatorTotalAdded\(\);/);
-  assert.match(source, /trackAppCtaClicked\('calculator_footer'\);/);
-  assert.doesNotMatch(source, /trackCalculationCompleted\([^)]\S/);
-  assert.doesNotMatch(source, /trackCalculatorTotalAdded\([^)]\S/);
+  const moduleUrl = ANALYTICS_LOADER.match(/src="([^"]+)"/)[1];
+  assert.ok(source.includes("import('" + moduleUrl + "')"));
+  const expected = new Map([
+    ['trackCalculatorStarted', ''],
+    ['trackCalculationCompleted', ''],
+    ['trackCalculatorTotalAdded', ''],
+    ['trackAppCtaClicked', "'calculator_footer'"],
+  ]);
+  const found = new Set();
+  for (const [, name, args] of source.matchAll(/\b(track(?:Calculator\w+|CalculationCompleted|AppCtaClicked))(?:\?\.)?\(([^)]*)\)/g)) {
+    assert.equal(args, expected.get(name), name);
+    found.add(name);
+  }
+  assert.deepEqual(found, new Set(expected.keys()));
   assert.doesNotMatch(source, /identify\(|initAnalyticsConsent|calculator_single_drink_changed/);
 });
 

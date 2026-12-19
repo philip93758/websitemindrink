@@ -46,9 +46,13 @@ separately. If that authorization/access is missing, complete the approved websi
 work and report the pending private documentation handoff rather than saving it
 publicly. History removal and force-pushing require separate explicit approval.
 
+## Shared navigation
+
+Use the versioned `/scripts/navigation.js` module from an existing page for the mobile menu and footer year. Keep the localized toggle before the navigation links in new templates. Check Tab, Escape and the last language on a short screen. Calculator initialization and navigation must work even when the analytics module is unavailable.
+
 ## Sitemap `lastmod` workflow
 
-Analytics-loader cache-version changes alone are excluded from `lastmod`, both in the working tree and in committed history. They do not represent refreshed indexed content.
+The sitemap updater ignores analytics cache-version changes and the migration from inline menu scripts to the shared navigation loader. These rules apply to both working changes and committed history. Changes to page content and link destinations still count.
 
 `sitemap.xml` is committed static output. Keep its per-URL `<lastmod>` values synchronized with significant source changes:
 

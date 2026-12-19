@@ -6,12 +6,6 @@ import {
   validateCalculatorDraft,
 } from '/shared/alcohol/formulas.js?v=calculator-20261209';
 import {
-  trackAppCtaClicked,
-  trackCalculationCompleted,
-  trackCalculatorStarted,
-  trackCalculatorTotalAdded,
-} from '/scripts/analytics.js?v=analytics-20261216';
-import {
   ETHANOL_DENSITY_G_PER_ML,
   GLOBAL_STANDARD_DRINK_GRAMS,
   CALCULATOR_REFERENCE_GRAMS_BY_LOCALE,
@@ -19,6 +13,10 @@ import {
   MAX_QUANTITY,
   MAX_VOLUME_ML,
 } from '/shared/alcohol/constants.js?v=calculator-20261012it';
+
+// The page also loads this module for its own tracking. A blocker or a
+// failed request must leave the calculator usable without any tracking.
+let analytics;
 
 const EDITOR_FIELDS = [
   { field: 'volumeMl', id: 'selected-volume', max: MAX_VOLUME_ML },
@@ -534,7 +532,7 @@ function renderSavedDrinks() {
 }
 
 function updateDraft(updater, syncFields = false) {
-  trackCalculatorStarted();
+  analytics?.trackCalculatorStarted?.();
   updater(calculatorState.draftDrink);
   // Preserve the active editor's raw text and caret while typing, including
   // intermediate decimal values. Preset changes explicitly replace fields.
@@ -548,11 +546,11 @@ function trackCompletedDraft() {
   const signature = JSON.stringify(calculatorState.draftDrink);
   if (signature === calculatorState.lastCompletedDraftSignature) return;
   calculatorState.lastCompletedDraftSignature = signature;
-  trackCalculationCompleted();
+  analytics?.trackCalculationCompleted?.();
 }
 
 function addDraftToTotal() {
-  trackCalculatorStarted();
+  analytics?.trackCalculatorStarted?.();
   if (!canAddDraft()) {
     renderDraftResults();
     return;
@@ -564,7 +562,7 @@ function addDraftToTotal() {
   });
   renderSavedDrinks();
   trackCompletedDraft();
-  trackCalculatorTotalAdded();
+  analytics?.trackCalculatorTotalAdded?.();
 }
 
 function pasteStrength(event) {
@@ -666,7 +664,7 @@ function setupCTAEvent() {
   const ctaBtn = document.querySelector('.answer-cta a, .answer-cta button');
   if (ctaBtn) {
     ctaBtn.addEventListener('click', () => {
-      trackAppCtaClicked('calculator_footer');
+      analytics?.trackAppCtaClicked?.('calculator_footer');
     });
   }
 }
@@ -715,6 +713,9 @@ function restoreEditor(event) {
 }
 
 function initCalculator() {
+  import('/scripts/analytics.js?v=analytics-20261216')
+    .then(module => { analytics = module; })
+    .catch(() => { /* Optional. Keep calculations local when unavailable. */ });
   setupEditorEvents();
   loadServingExample();
   window.addEventListener('pageshow', restoreEditor, { once: true });

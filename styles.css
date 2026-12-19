@@ -271,8 +271,8 @@ body {
         transform: translateY(-100%);
         opacity: 0;
         visibility: hidden;
-        -webkit-transition: all 0.3s ease;
-        transition: all 0.3s ease;
+        /* Visibility must change synchronously for Tab immediately after Enter. */
+        transition: transform 0.3s ease, opacity 0.3s ease;
         z-index: 1001;
         gap: 0;
         border-bottom: 1px solid rgba(26, 26, 26, 0.1);
@@ -285,10 +285,7 @@ body {
         transform: translateY(0);
         opacity: 1;
         visibility: visible;
-    }
-
-    /* Let readers reach every language when the expanded menu exceeds the viewport. */
-    :is(.science-page, .history-japan-page) .nav.active {
+        /* Keep the last language reachable even on short landscape screens. */
         max-height: calc(100vh - 61px);
         max-height: calc(100dvh - 61px);
         overflow-y: auto;

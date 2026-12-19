@@ -77,25 +77,52 @@ export function sourcesForPage(pagePath) {
   return sources;
 }
 
-// A cache-version change to the analytics loader does not change indexed content.
-// Apply the same rule to working changes and history, so committing a loader
-// refresh does not later give every page a misleading new modification date.
+// Replacing the inline menu and footer year with one shared loader does not
+// refresh every article. Only ignore a complete script-only replacement.
+function navigationLoaderOnly(removed, added) {
+  if (added.length !== 1) return false;
+  const loader = /<script type="module" src="\/scripts\/navigation\.js\?v=[^"]+"><\/script>$/;
+  const match = added[0].match(loader);
+  if (!match) return false;
+  // Some compact guides put the closing footer tags on the loader line.
+  const prefix = added[0].slice(0, match.index);
+  const old = removed.join('\n');
+  if (!old.startsWith(prefix)) return false;
+  const before = old.slice(prefix.length);
+  if (before.search(loader) === 0 || /^<script src="\/scripts\/homepage\.js\?v=[^"]+" defer><\/script>$/.test(before)) return true;
+  const menu = before.replace(/<!-- (?:Auto-fill current year in footer|Mobile menu toggle) -->/g, '')
+    .replace(/<script defer>\s*document\.getElementById\('current-year'\)\.textContent\s*=\s*new Date\(\)\.getFullYear\(\);\s*<\/script>/, '').trim();
+  return /^<script>[^<]*document\.querySelector\('\.menu-toggle'\)[^<]*<\/script>$/.test(menu);
+}
+
+// Apply the same loader rules to working changes and committed history.
 export function significantPathsFromDiff(diff) {
   const paths = new Set();
   let path;
+  let added = [], removed = [];
+  function finishFile() {
+    if (!path || !(added.length || removed.length)) return;
+    if (!path.endsWith('.html') || !navigationLoaderOnly(removed, added)) paths.add(path);
+  }
   for (const line of diff.split(/\r?\n/)) {
     if (line.startsWith('diff --git ')) {
+      finishFile();
       path = line.match(/ b\/(.+)$/)?.[1];
+      added = [];
+      removed = [];
     } else if (path && /^[+-]/.test(line) && !/^(---|\+\+\+)/.test(line)) {
       const content = line.slice(1).trim();
       const analyticsLoader = /^<script type="module" src="\/scripts\/analytics\.js\?v=[^"]+"><\/script>$/.test(content);
       const calculatorLoader = path.endsWith(CALCULATOR_PAGE_SUFFIX)
         && /^(?:<script type="module" src="|<link rel="preload" href=")\/scripts\/alcohol-unit-calculator\.js\?v=[^"]+"(?:><\/script>| as="script">)$/.test(content);
       const calculatorAnalytics = path === 'scripts/alcohol-unit-calculator.js'
-        && /^(?:.*from '\/scripts\/analytics(?:-cta)?\.js\?v=[^']+';|trackAppCtaViewed,|observeCtaExposure\(ctaBtn, .*;)$/.test(content);
-      if (content && !calculatorLoader && !calculatorAnalytics && !(path.endsWith('.html') && analyticsLoader)) paths.add(path);
+        && /^(?:.*from '\/scripts\/analytics(?:-cta)?\.js\?v=[^']+';|import\('\/scripts\/analytics\.js\?v=[^']+'\)|trackAppCtaViewed,|observeCtaExposure\(ctaBtn, .*;)$/.test(content);
+      if (content && !calculatorLoader && !calculatorAnalytics && !(path.endsWith('.html') && analyticsLoader)) {
+        (line[0] === '+' ? added : removed).push(content);
+      }
     }
   }
+  finishFile();
   return paths;
 }
 
