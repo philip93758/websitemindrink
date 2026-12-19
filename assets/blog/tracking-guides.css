@@ -145,9 +145,14 @@ main .app-sources a { display: flex; padding-block: 6px; font-size: 1rem; }
 
 .diary-example-layout {
     display: grid;
-    grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(21rem, 60%));
     gap: 2rem;
     align-items: start;
+}
+
+.diary-example-layout > div {
+    container-type: inline-size;
+    overflow-wrap: anywhere;
 }
 
 .diary-example img {
@@ -164,7 +169,7 @@ main .app-sources a { display: flex; padding-block: 6px; font-size: 1rem; }
 
 .diary-days > div {
     display: grid;
-    grid-template-columns: 4.25rem 1fr;
+    grid-template-columns: 4.25rem minmax(0, 1fr);
     gap: 0.5rem;
     padding-block: 0.5rem;
     border-top: 1px solid #d5d9de;
@@ -179,12 +184,27 @@ main .app-sources a { display: flex; padding-block: 6px; font-size: 1rem; }
     line-height: 1.6;
 }
 
-@media (max-width: 40rem) {
-    .diary-example-layout {
-        grid-template-columns: 1fr;
+@container (max-width: 15rem) {
+    .diary-days > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.12rem;
+        padding-block: 0.52rem;
+    }
+}
+
+@supports not (container-type: inline-size) {
+    .diary-days > div {
+        display: flex;
+        flex-wrap: wrap;
     }
 
+    .diary-days dt { flex: 0 0 4.25rem; }
+    .diary-days dd { flex: 1 1 10.25rem; }
+}
+
+@media (max-width: 40rem) {
     .diary-example-layout {
+        grid-template-columns: minmax(0, 1fr);
         gap: 1.25rem;
     }
 

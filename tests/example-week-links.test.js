@@ -21,6 +21,13 @@ for (const locale of ['en', 'fr', 'de', 'es', 'pt', 'it', 'id', 'ja']) {
     assert.equal([...target.matchAll(/\bid="example-week"/g)].length, 1);
     const example = target.match(/<section class="diary-example" aria-labelledby="example-week">([\s\S]*?)<\/section>/)[1];
     assert.match(example, /<h3[^>]*id="example-week"/);
+    assert.match(example, /<figure>\s*<figcaption>[^]*?<\/figcaption>\s*<div class="diary-example-layout">\s*<div>\s*<h4>[^<]+<\/h4>\s*<dl class="diary-days">[^]*?<\/dl>\s*<\/div>\s*<img /);
+    const days = [...example.matchAll(/<div><dt>[^<]+<\/dt><dd>([^<]+)<\/dd><\/div>/g)].map(m => m[1]);
+    assert.equal(days.length, 7);
+    assert.deepEqual(days, [days[0], days[1], days[2], days[0], days[4], days[2], days[0]]);
+    assert.notEqual(days[0], days[2]);
+    assert.match(days[1], /2/);
+    assert.match(days[4], /4/);
     assert.match(example, /<img[^>]*src="\/assets\/blog\/mindrink-example-week\.png"/);
   });
 }
