@@ -14,10 +14,25 @@ const expectations = {
 };
 
 for (const [language, phrases] of Object.entries(expectations)) {
+    test(`${language}: About links to localized product pages and focusable disclosures`, () => {
+        const root = language === 'en' ? '/' : `/${language}/`;
+        const html = readFileSync(new URL(`..${root}about.html`, import.meta.url), 'utf8');
+        const opening = html.split('<main>')[1].split('</section>')[0];
+        const sections = ['contact', 'privacy', 'terms'];
+        const links = [...opening.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)];
+        assert.deepEqual(links.map(match => match[1]), [
+            `${root}#how-it-works`, `${root}methodology.html`, `${root}blog/`,
+            ...sections.map(id => `#${id}`),
+        ]);
+        for (const id of sections) {
+            assert.match(html, new RegExp(`<section [^>]*id="${id}" tabindex="-1">`));
+        }
+    });
+
     test(`${language}: About privacy summary matches the policy`, () => {
         const path = language === 'en' ? '../about.html' : `../${language}/about.html`;
         const html = readFileSync(new URL(path, import.meta.url), 'utf8');
-        const privacy = html.match(/<section class="philosophy" id="privacy">([\s\S]*?)<\/section>/)?.[1];
+        const privacy = html.match(/<section [^>]*id="privacy"[^>]*>([\s\S]*?)<\/section>/)?.[1];
         assert.ok(privacy, `${language}: privacy section missing`);
         for (const phrase of phrases) assert.ok(privacy.includes(phrase), `${language}: missing ${phrase}`);
         const policyPath = language === 'en' ? '/privacy.html' : `/${language}/privacy.html`;

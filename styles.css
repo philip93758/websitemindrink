@@ -1184,6 +1184,82 @@ body.best-apps-page main .cta {
     }
 }
 
+/* About page introduction and in-page navigation */
+body.about-page main .philosophy:first-of-type {
+    padding-block: clamp(28px, 5vw, 60px);
+}
+
+body.about-page main h1.section-title {
+    margin-bottom: 18px;
+}
+
+.about-intro {
+    max-width: 595px;
+    margin: auto;
+    color: #28231f;
+    text-align: center;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+}
+
+.about-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0 20px;
+    margin: 12px auto 0;
+    max-width: 680px;
+}
+
+.about-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    color: #33251b;
+    text-decoration: underline #995112;
+    text-underline-offset: 0.24em;
+    text-align: center;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.about-links a:focus-visible {
+    outline: 3px solid #934500;
+    outline-offset: 1px;
+}
+
+.about-shortcuts {
+    max-width: fit-content;
+    border-top: 1px solid #f4cba3;
+    padding: 6px 6px 0;
+    gap: 0 14px;
+    font-size: 0.9375rem;
+}
+
+.about-page main section[id] {
+    scroll-margin-top: 88px;
+}
+
+.about-page main section:focus-visible {
+    outline: 2px solid #86420d;
+    outline-offset: -4px;
+}
+
+@media (max-width: 600px) {
+    .about-links {
+        gap: 0 14px;
+    }
+
+    .about-shortcuts {
+        gap: 0 10px;
+        padding-inline: 0;
+    }
+}
+
 /* Answer pages: full-width strips on mobile, matching blog cards */
 @media (max-width: 767px) {
     body.answer-page .answer-hero {
