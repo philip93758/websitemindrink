@@ -175,7 +175,7 @@ async function drinks({ page, width, edition, locale, row, shot, fieldWords }) {
   assert.equal(await equivalent.innerText(), title + ' · ' + simple);
   const weekly = page.locator('#total-totals [data-calculator-guide="weekly_patterns"]');
   const units = page.locator('.drink-context [data-calculator-guide="drink_units"]');
-  assert.equal(await weekly.getAttribute('href'), prefix(locale) + 'blog/why-weekly-drinking-patterns-matter.html');
+  assert.equal(await weekly.getAttribute('href'), prefix(locale) + 'blog/why-weekly-drinking-patterns-matter.html#example-week');
   assert.equal(await units.getAttribute('href'), prefix(locale) + 'blog/what-counts-as-a-drink-alcohol-units.html');
   await noClipping(page);
   const y = el => el.evaluate(e => e.getBoundingClientRect().top + scrollY);
@@ -232,7 +232,9 @@ async function home({ page, width, locale, captured, origin, row, shot }) {
   const root = prefix(locale);
   const [, , weekName, calcName] = labels[locale];
   const week = link(page.locator('.home-analysis-copy'), weekName);
-  const calc = link(page.locator('.home-logging-copy'), calcName);
+  const calc = link(page.locator(width < 768 ? '.home-hero-text' : '.home-logging-copy'), calcName);
+  assert.equal(await link(page.locator('main'), calcName).count(), 1);
+  if (width < 768) assert.ok(await onScreen(calc));
   const resource = page.locator('#resources a[href$="/alcohol-unit-calculator/"]');
   assert.equal(await resource.getAttribute('href'), root + 'alcohol-unit-calculator/');
   Object.assign(row, await page.evaluate(() => {
@@ -242,7 +244,7 @@ async function home({ page, width, locale, captured, origin, row, shot }) {
     };
     return {
       hero: box(document.querySelector('#home')),
-      first: box(document.querySelector('a[href$="/alcohol-unit-calculator/"]')),
+      first: box([...document.querySelectorAll('a[href$="/alcohol-unit-calculator/"]')].find(a => a.offsetWidth)),
       stores: [...document.querySelectorAll('a[href*="apps.apple.com"],a[href*="play.google.com"]')].map(e => [e.closest('section')?.className, e.href]),
       order: [...document.querySelectorAll('main section')].map(e => e.id),
     };
@@ -262,13 +264,13 @@ async function home({ page, width, locale, captured, origin, row, shot }) {
     assert.equal(await anchor.getAttribute('target'), null);
     const placement = await anchor.evaluate(a => {
       const r = a.getBoundingClientRect();
-      return { y: r.top + scrollY, height: r.height, intro: a.previousElementSibling.matches('.home-section-intro'),
+      return { y: r.top + scrollY, height: r.height, intro: a.previousElementSibling.matches('.home-section-intro, .home-hero-facts'),
         decoration: getComputedStyle(a).textDecorationLine };
     });
     assert(placement.height >= 44 && placement.intro && placement.decoration === 'underline');
     await anchor.evaluate(e => window.scrollTo(0, e.parentElement.getBoundingClientRect().top + scrollY - 100));
     if (output) {
-      await anchor.evaluate(a => Promise.all([...a.closest('.home-analysis-row, .home-logging-row').querySelectorAll('img')].map(img => img.decode())));
+      await anchor.evaluate(a => Promise.all([...a.closest('.home-hero, .home-analysis-row, .home-logging-row').querySelectorAll('img')].map(img => img.decode())));
       await shot(stage);
     }
     await anchor.focus();

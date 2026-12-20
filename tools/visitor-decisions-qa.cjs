@@ -151,7 +151,7 @@ async function run(setup, lang, width) {
           await article.waitForLoadState();
           assert.equal(
             article.url(),
-            origin + (lang === 'en-gb' ? '' : prefix) + '/blog/why-weekly-drinking-patterns-matter.html',
+            origin + (lang === 'en-gb' ? '' : prefix) + '/blog/why-weekly-drinking-patterns-matter.html#example-week',
           );
           assert.equal(await article.evaluate(() => window.opener), null);
           await article.close();

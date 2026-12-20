@@ -27,6 +27,9 @@ test('store badges preserve the existing event selector and placement contract',
     for (const id of ['home', 'download']) {
         const fragment = section(id);
         const anchors = [...fragment.matchAll(/<a\b[^>]*>/g)].map(match => match[0]);
+        if (id === 'home') {
+            assert.equal(anchors.pop(), '<a class="home-context-link" href="/alcohol-unit-calculator/">');
+        }
         assert.equal(anchors.length, 2);
         assert.ok(anchors.every(anchor => /class="btn home-store-link/.test(anchor) && /target="_blank"/.test(anchor) && /rel="noopener noreferrer"/.test(anchor) && /aria-label=/.test(anchor)));
         assert.equal(anchors.filter(anchor => anchor.includes('id6756892721')).length, 1);

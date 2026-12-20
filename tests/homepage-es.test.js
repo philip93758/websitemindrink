@@ -43,6 +43,9 @@ test('Spanish metadata, structured data, images and store links remain consisten
     for (const file of ['app-main-analytics-varied', 'app-drink-entry']) assert.ok(html.includes(`src="/assets/homepage/${file}.png"`));
     for (const id of ['home', 'download']) {
         const anchors = [...section(id).matchAll(/<a\b[^>]*>/g)].map(match => match[0]);
+        if (id === 'home') {
+            assert.equal(anchors.pop(), '<a class="home-context-link" href="/es/alcohol-unit-calculator/">');
+        }
         assert.equal(anchors.length, 2);
         assert.ok(anchors.every(anchor => /class="btn home-store-link/.test(anchor) && /rel="noopener noreferrer"/.test(anchor)));
     }

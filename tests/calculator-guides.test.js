@@ -19,7 +19,8 @@ for (const locale of [...locales, 'en-gb']) {
     assert.ok(order.every((pos, i) => pos > (i ? order[i - 1] : 0)), 'Saved and single-drink guides must follow their results');
     for (const [guide, slug] of [['drink_units', 'what-counts-as-a-drink-alcohol-units'], ['weekly_patterns', 'why-weekly-drinking-patterns-matter']]) {
       assert.equal(html.split(`data-calculator-guide="${guide}"`).length - 1, 1);
-      assert.ok(html.includes(`href="${prefix}blog/${slug}.html" data-calculator-guide="${guide}"`));
+      const target = guide === 'weekly_patterns' ? '#example-week' : '';
+      assert.ok(html.includes(`href="${prefix}blog/${slug}.html${target}" data-calculator-guide="${guide}"`));
     }
     const guide = read(prefix.slice(1) + 'blog/what-counts-as-a-drink-alcohol-units.html');
     const links = guide.match(/<\/dl>\s*<p class="guide-links">([\s\S]*?)<\/p>/)[1];

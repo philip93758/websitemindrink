@@ -100,8 +100,11 @@ const fieldWords = {
           await page.waitForLoadState();
           assert.equal(new URL(page.url()).pathname, prefix + 'blog/why-weekly-drinking-patterns-matter.html');
           const beforeJump = actions();
-          await page.locator('.guide-jump').click();
           assert.equal(new URL(page.url()).hash, '#example-week');
+          await page.waitForFunction(() => {
+            const rect = document.getElementById('example-week').getBoundingClientRect();
+            return rect.top >= document.querySelector('header').getBoundingClientRect().bottom && rect.bottom <= innerHeight;
+          });
           assert.equal(actions(), beforeJump);
           await page.locator('.guide-menu summary').click();
           await page.locator('.guide-menu a').last().click();

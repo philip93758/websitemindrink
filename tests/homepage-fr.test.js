@@ -72,6 +72,9 @@ test('French homepage reuses current artwork, full phone captures and both measu
     assert.match(html, /aria-controls="main-nav"/);
     for (const id of ['home', 'download']) {
         const anchors = [...section(id).matchAll(/<a\b[^>]*>/g)].map(match => match[0]);
+        if (id === 'home') {
+            assert.equal(anchors.pop(), '<a class="home-context-link" href="/fr/alcohol-unit-calculator/">');
+        }
         assert.equal(anchors.length, 2);
         assert.ok(anchors.every(anchor => /class="btn home-store-link/.test(anchor) && /target="_blank"/.test(anchor) && /rel="noopener noreferrer"/.test(anchor) && /aria-label=/.test(anchor)));
         assert.equal(anchors.filter(anchor => anchor.includes('id6756892721')).length, 1);

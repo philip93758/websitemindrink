@@ -121,6 +121,7 @@ body.home-page {
 .home-page .home-footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--home-line); color: var(--text-light); }
 .home-page .home-footer-bottom small { font-size: 12px; }
 @media (min-width: 768px) {
+    .home-page .home-hero-text .home-context-link { display: none; }
     .home-page .home-product {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -173,12 +174,19 @@ body.home-page {
     .home-page .home-questions, .home-page .home-resource-links { column-gap: 40px; }
     .home-page .home-story-layout { gap: 48px; }
 }
+@media (min-width: 768px) and (max-width: 1023px) {
+    .home-page .home-product { padding-block: 24px; }
+    .home-page .home-product h2, .home-page .home-product h3 { font-size: 26px; }
+    .home-page .home-product .home-section-intro { margin-top: 10px; font-size: 16px; line-height: 1.5; }
+}
 @media (min-width: 768px) and (max-width: 900px) {
     .home-page .home-product { gap: 48px; padding-inline: 24px; }
     .home-page .home-analysis-copy, .home-page .home-logging-copy { min-height: 184px; }
     .home-page .home-story-layout { gap: 40px; }
 }
 @media (max-width: 767px) {
+    .home-page .home-logging-copy .home-context-link { display: none; }
+    .home-page .home-hero-text .home-context-link { margin-top: 0; }
     .home-page .header-container { min-height: 62px; }
     .home-page .logo-text { font-size: 20px; }
     .home-page .menu-toggle { width: 44px; height: 62px; padding: 20px 10px; }
@@ -195,13 +203,17 @@ body.home-page {
 @media (max-width: 600px) {
     .home-page .home-container, .home-page .header-container { width: calc(100% - 40px); }
     .home-page .home-hero-copy { max-width: 320px; }
-    .home-page .home-hero .home-store-links { margin-top: 12px; }
+    .home-page .home-hero-text { padding-top: 12px; }
+    .home-page .home-hero .home-store-links { margin-top: 6px; }
+    /* Trim the transparent top of the square image without shrinking the pair. */
+    .home-page .home-hero-artwork { height: 200px; margin-top: 0; }
+    .home-page .home-hero-artwork img { object-fit: cover; }
     .home-page .home-store-links { gap: 0; }
     .home-page .home-store-link.btn { height: 58px; }
     .home-page .home-store-link.home-apple { width: 151px; }
     .home-page .home-apple img { width: 142px; height: auto; }
     .home-page .home-store-link.home-google, .home-page .home-google img { width: 170px; }
-    .home-page .home-hero-facts { margin-top: 8px; font-size: 12px; gap: 6px 10px; }
+    .home-page .home-hero-facts { margin-top: 2px; font-size: 12px; gap: 6px 10px; }
     .home-page .home-hero-facts li + li::before { margin-right: 10px; }
     .home-page .home-section { padding: 48px 0; }
     .home-page .home-product { padding-top: 28px; }
@@ -223,6 +235,12 @@ body.home-page {
     .home-page .home-footer-top { gap: 18px; }
     .home-page .home-footer-top nav { column-gap: 24px; row-gap: 6px; }
     .home-page .home-footer-bottom { gap: 10px; }
+}
+@media (max-width: 390px) {
+    .home-page .home-product { padding-top: 18px; }
+    .home-page .home-analysis-copy .home-section-intro { margin-top: 6px; line-height: 1.5; }
+    .home-page .home-analysis-copy .home-context-link { margin-top: 0; }
+    .home-page .home-analysis-row { row-gap: 6px; }
 }
 @media (max-width: 359px) {
     .home-page .home-container, .home-page .header-container { width: calc(100% - 32px); }
