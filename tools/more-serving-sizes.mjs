@@ -19,6 +19,19 @@ const labels = {
   ja: ['ほかの量の例', '一覧を見る', '新しいタブで一覧を開く'],
   pt: ['Outras porções', 'Ver a tabela completa', 'Abrir a tabela num novo separador'],
 };
+
+const bottleAndPour = {
+  'en-gb': 'At 40% ABV, a 70 cL (700 mL) bottle of whisky contains 28 UK units. A 25 mL pour contains 1 UK unit. To calculate your glass, enter the amount you poured.',
+  'en': 'A 70 cL (700 mL) bottle of whisky at 40% ABV contains 22.1 units of 10 g each. A 25 mL pour contains 0.8 units. To calculate your glass, enter the amount you poured.',
+  'de': 'Eine Flasche Whisky mit 40 % vol und 70 cL (700 mL) enthält 22,1 Einheiten à 10 g Alkohol. Bei 20 mL im Glas sind es 0,6 Einheiten. Gib für dein Glas die Menge ein, die du eingeschenkt hast.',
+  'es': 'Una botella de vino de 75 cL (750 mL) al 13 % contiene 7,7 unidades de 10 g de alcohol. Una copa de 125 mL contiene 1,3 unidades. Para calcular el alcohol de tu copa, introduce la cantidad que te has servido.',
+  'fr': 'Une bouteille de 75 cL (750 mL) de vin à 13 % contient 7,7 unités de 10 g d’alcool. Un verre de 125 mL en contient 1,3. Pour faire le calcul, indiquez la quantité de vin versée dans votre verre.',
+  'id': 'Sebotol wiski 70 cL (700 mL) dengan kadar alkohol 40% mengandung 22,1 unit alkohol (10 g per unit). Jika kamu menuang 30 mL, isinya 0,9 unit. Masukkan jumlah yang kamu tuang ke dalam gelas.',
+  'it': 'Una bottiglia da 75 cL (750 mL) di vino al 13% contiene 6,4 unità alcoliche (UA) da 12 g. Un calice da 125 mL ne contiene 1,1. Per il calcolo, inserisci la quantità di vino che hai versato nel calice.',
+  'ja': 'アルコール度数15%の日本酒の場合、四合瓶1本（720 mL）に含まれる純アルコールは85.2 g（約8.5ドリンク）、グラスに注いだ90 mLには10.7 g（約1.1ドリンク）です。1ドリンクは純アルコール10 gです。 計算するときは、実際にグラスに注いだ量を入力してください。',
+  'pt': 'Uma garrafa de 75 cL (750 mL) de vinho com 13% de álcool contém 7,7 unidades de 10 g de álcool. Um copo de 125 mL contém 1,3 unidades. Para fazer o cálculo, indique a quantidade de vinho que serviu no copo.',
+};
+
 export const editions = Object.keys(labels);
 const prefix = (lang) => (lang === 'en' ? '' : lang + '/');
 const calculator = (lang) => prefix(lang) + 'alcohol-unit-calculator/index.html';
@@ -95,6 +108,7 @@ export function panel(lang, html) {
     ...rows,
     '                            </tbody>',
     '                        </table>',
+    '                        <p class="bottle-and-pour">' + bottleAndPour[lang] + '</p>',
     '                        <a href="/' +
       guide +
       '#drink-examples" target="_blank" rel="noopener" aria-label="' +

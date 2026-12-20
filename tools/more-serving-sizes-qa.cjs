@@ -128,7 +128,8 @@ async function inspect(p, lang) {
       (await link.textContent()).split('↗')[0].trim() + ' — ',
     ),
   );
-  if (lang === 'en-gb') assert.ok(await d.locator('p').isVisible());
+  assert.ok(await d.locator('.bottle-and-pour').isVisible());
+  if (lang === 'en-gb') assert.ok(await d.locator('a + p').isVisible());
 }
 async function visit(p, lang, keyboard, js = true, shot) {
   const link = p.locator('.more-servings a');

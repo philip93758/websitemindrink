@@ -240,6 +240,25 @@
 .more-servings a span { display: inline-block; }
 .answer-block .more-servings p { margin: 0; padding: 0 14px 14px; }
 
+.more-servings p.bottle-and-pour {
+    margin: 14px;
+    padding: 12px 14px;
+    background: var(--soft-amber-bg);
+    color: #241e19;
+    border-radius: 8px;
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+    .more-servings p.bottle-and-pour {
+        margin: 12px;
+        padding: 12px;
+    }
+}
+
 .more-servings :is(summary, a) {
     scroll-margin-top: 96px;
 }
