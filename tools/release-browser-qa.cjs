@@ -235,7 +235,7 @@ async function checkNativeHomepageZoom() {
         await page.goto(origin + prefix + 'alcohol-unit-calculator/');
         await page.waitForFunction(() => document.querySelector('#selected-global').textContent.replace(',', '.') === '2.0');
         if (locale === 'it') assert.equal(await page.locator('#selected-italian').textContent(), '1,6');
-        else assert.equal(await page.locator('#selected-uk-units').textContent(), '2.5');
+        else assert.equal(await page.locator('#selected-uk-units').textContent(), ['en','ja'].includes(locale) ? '2.5' : '2,5');
         const abv = page.locator('#selected-abv');
         for (const value of ['4.5','0.5','12.5']) {
           await abv.fill(''); await abv.pressSequentially(value);

@@ -9,17 +9,16 @@ const root = resolve(import.meta.dirname, '..');
 const read = file => readFileSync(resolve(root, file), 'utf8');
 const digest = data => createHash('sha256').update(data).digest('hex');
 const route = lang => (lang === 'en' ? '/' : `/${lang}/`) + 'science/';
-// Independently hashed from each source after removing section markers,
-// trimming lines and joining nonempty lines with a blank line.
+// Normalized article text including localized source notes and original publication titles.
 const hashes = {
   en: 'c1dd63af89f785a2e13e5691756f7723a01e880fa068d3103b7f7550afa6118c',
-  fr: '7efb822b7ca83e3cd9e50ab4b06b1abe4ef6d51d8fe77de9217f77877b090c2a',
-  de: '15115c6902b7989b5f2058666cc63d22375a85e256378ea4e1b20d33e0f490f7',
-  es: '4b0c9f75e3e80ed7c092098dfb7cc6219067d1b4a091506e5e89d7eda74fda23',
-  pt: 'c443d7593b6f060f28d76d5769489262c68133067be2d0932bc118a1648d1f96',
-  it: '0bf8304e2b31082c964f8361038001d22239dd244242a5c8fedd82ec27427e7b',
-  ja: 'f9394e0521966ef253002edad6f882b5edf93f55a5a6be310e96b55eebc160e9',
-  id: 'b9639373031071be07cc4250bb186a3e38d3b2cc822faf3645062d922bcbf5c2',
+  fr: '6f8b681fec5dae8262193f6860bef4a3b7c7dedc14adc1d929862f3e6e82f6dc',
+  de: 'a3b69aebc1d04fb5699983dbcbd0a5171f9b394d7e65714065ee806110bcabd8',
+  es: '5ccef98dcb1c1293176a8a36a841dba227b0dc0a859fb50b1543cac38db2b6ce',
+  pt: '6adf89e4f31740229c4ecf7f2db65bf19cd574bf7a790efbc7491dee0488c4d2',
+  it: '8ece446f3adf3a9fee1e3ef77cb6b7b93de116a5db368c3fc9d9680c6c402c10',
+  ja: '74f224b8e8af52e5a06012309357617743c3c830faa07a602d34e6c360a61cfd',
+  id: '469997936277fe870e618b26c4eb84ec02f679ff13304732cbc452771c1aefe1',
 };
 
 function markdown(html) {

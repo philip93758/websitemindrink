@@ -56,7 +56,7 @@
       "Is my drinking history stored in the cloud?",
       "Is private alcohol tracking possible?",
       "How accurate are the limits?",
-      "Can I export or delete my data?",
+      "How do I move, recover or delete my diary?",
       "Is Mindrink recommending that I stop drinking?",
       "Does Mindrink work for all types of drinks?"
     ],
@@ -132,7 +132,7 @@
       "Wird mein Trinkverlauf in der Cloud gespeichert?",
       "Kann ich meinen Alkoholkonsum privat erfassen?",
       "Wie genau sind die Limits?",
-      "Kann ich meine Daten exportieren oder löschen?",
+      "Wie kann ich mein Tagebuch übertragen, wiederherstellen oder löschen?",
       "Empfiehlt Mindrink, dass ich aufhören soll zu trinken?",
       "Funktioniert Mindrink für alle Arten von Getränken?"
     ],
@@ -208,7 +208,7 @@
       "¿Mi historial de consumo se guarda en la nube?",
       "¿Puedo llevar un registro privado de mi consumo de alcohol?",
       "¿Qué tan precisos son los límites?",
-      "¿Puedo exportar o borrar mis datos?",
+      "¿Cómo puedo trasladar, recuperar o borrar mi diario?",
       "¿Mindrink recomienda que deje de beber?",
       "¿Funciona Mindrink para todo tipo de bebidas?"
     ],
@@ -284,7 +284,7 @@
       "Mon historique de consommation est-il stocké dans le cloud ?",
       "Puis-je suivre ma consommation d’alcool en privé ?",
       "Les limites sont-elles fiables ?",
-      "Puis-je exporter ou supprimer mes données ?",
+      "Comment transférer, récupérer ou supprimer mon journal ?",
       "Mindrink recommande-t-elle d’arrêter de boire ?",
       "Mindrink fonctionne-t-elle pour tous les types de boissons ?"
     ],
@@ -360,7 +360,7 @@
       "Apakah riwayat konsumsi saya disimpan di cloud?",
       "Apakah saya bisa mencatat konsumsi alkohol secara privat?",
       "Seberapa akurat batasannya?",
-      "Apakah saya bisa mengekspor atau menghapus data saya?",
+      "Bagaimana cara memindahkan, memulihkan, atau menghapus catatan saya?",
       "Apakah Mindrink menyarankan saya berhenti minum?",
       "Apakah Mindrink bisa digunakan untuk semua jenis minuman?"
     ],
@@ -436,7 +436,7 @@
       "I miei dati sulle consumazioni sono archiviati nel cloud?",
       "Posso tenere un registro privato del mio consumo di alcol?",
       "Quanto sono affidabili i limiti mostrati?",
-      "Posso esportare o eliminare i miei dati?",
+      "Come posso trasferire, recuperare o eliminare il diario?",
       "Mindrink mi sta consigliando di smettere di bere?",
       "Mindrink funziona per tutti i tipi di bevande?"
     ],
@@ -512,7 +512,7 @@
       "飲酒データはクラウドに保存されますか？",
       "飲酒記録を非公開でつけられますか？",
       "表示される上限値はどのくらい正確ですか？",
-      "データのエクスポートや削除はできますか？",
+      "記録を移行、復元、削除するには？",
       "Mindrinkはお酒をやめることを勧めていますか？",
       "Mindrinkはすべての種類のお酒に対応していますか？"
     ],
@@ -588,7 +588,7 @@
       "Meu histórico de consumo fica na nuvem?",
       "Posso registrar meu consumo de álcool de forma privada?",
       "Quão precisos são os limites?",
-      "Posso exportar ou apagar meus dados?",
+      "Como posso transferir, recuperar ou apagar meu diário?",
       "O Mindrink recomenda que eu pare de beber?",
       "O Mindrink funciona para todos os tipos de bebidas?"
     ],

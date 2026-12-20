@@ -6,7 +6,7 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8'
 const hrefs = html => [...html.matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
 const settings = {
   fr: 'Gestion des données', de: 'Datenverwaltung', es: 'Gestión de datos',
-  pt: 'Gestão de dados', it: 'Gestione dati', id: 'Pengelolaan Data', ja: 'データ管理',
+  pt: 'Gestão de dados', it: 'Gestione dati', id: 'Data Management (pengelolaan data)', ja: 'データ管理',
 };
 
 for (const [locale, settingsLabel] of Object.entries(settings)) {
@@ -27,9 +27,12 @@ for (const [locale, settingsLabel] of Object.entries(settings)) {
     assert.deepEqual(hrefs(privacy), [`/${prefix}privacy.html`]);
 
     const faq = html.match(/<section id="faq"[^>]*>([\s\S]*?)<\/section>/)[1];
-    const entries = [...faq.matchAll(/<details><summary>([^<]+)<\/summary><p>([^<]+)<\/p><\/details>/g)];
+    const entries = [...faq.matchAll(/<details><summary>([^<]+)<\/summary><p(?: [^>]*)?>([^<]+)<\/p><\/details>/g)];
     assert.equal(entries.length, 5);
     const [, name, answer] = entries[1];
+    assert.ok(entries[1][0].includes('<p id="transfer-diary" tabindex="-1"'));
+    const mainFaq = read(prefix + 'faq.html');
+    assert.ok(mainFaq.includes('href="/' + prefix + 'private-alcohol-tracking.html#transfer-diary"'));
     assert.match(answer, /Mindrink/);
     assert.match(answer, /CSV/);
     const schema = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]

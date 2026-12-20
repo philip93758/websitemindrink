@@ -21,7 +21,7 @@ const privacyQuestions = {
   de: ["Wird mein Trinkverlauf in der Cloud gespeichert?", "Kann ich meinen Alkoholkonsum privat erfassen?", "Datenverwaltung", "Datenschutzerklärung"],
   es: ["¿Mi historial de consumo se guarda en la nube?", "¿Puedo llevar un registro privado de mi consumo de alcohol?", "Gestión de datos", "política de privacidad"],
   pt: ["Meu histórico de consumo fica na nuvem?", "Posso registrar meu consumo de álcool de forma privada?", "Gestão de dados", "política de privacidade"],
-  id: ["Apakah riwayat konsumsi saya disimpan di cloud?", "Apakah saya bisa mencatat konsumsi alkohol secara privat?", "Pengelolaan Data", "Kebijakan privasi"],
+  id: ["Apakah riwayat konsumsi saya disimpan di cloud?", "Apakah saya bisa mencatat konsumsi alkohol secara privat?", "Data Management (pengelolaan data)", "Kebijakan privasi"],
   it: ["I miei dati sulle consumazioni sono archiviati nel cloud?", "Posso tenere un registro privato del mio consumo di alcol?", "Gestione dati", "informativa sulla privacy"],
   ja: ["飲酒データはクラウドに保存されますか？", "飲酒記録を非公開でつけられますか？", "データ管理", "プライバシーポリシー"],
 };

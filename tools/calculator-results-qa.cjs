@@ -89,7 +89,7 @@ async function run(setup, lang, [width, height], mode) {
     for (const [id, n] of Object.entries({ volume: v, abv: a, quantity: q }))
       await l('#selected-' + id).fill(String(n));
   };
-  const pretty = (n) => n.toFixed(1).replace('.', lang === 'it' ? ',' : '.');
+  const pretty = (n) => n.toFixed(1).replace('.', ['de', 'es', 'fr', 'id', 'it', 'pt'].includes(lang) ? ',' : '.');
   const check = async (state, ml, total = null) => {
     const values = await p.evaluate(() =>
       ['', 'total-'].map((prefix) => {

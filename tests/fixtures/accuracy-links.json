@@ -156,7 +156,7 @@
         "<h3 class=\"feature-title\">WHO — Global Status Report on Alcohol and Health</h3>",
         "<h3 class=\"feature-title\">Lancet (2018) — Risk Thresholds for Alcohol Consumption</h3>"
       ],
-      "structureHash": "61b80d2c049bc8dbdff84150bd80dbca287f032da88d84248f131d67ee5c49fc",
+      "structureHash": "cd3b50b6b750dff78a7b50782fbf8d8a40e079ab63578d3146fef7a5a7b47fae",
       "links": [
         "/",
         "/discover/",
@@ -434,7 +434,7 @@
         "<h3 class=\"feature-title\">WHO — Globaler Statusbericht zu Alkohol und Gesundheit</h3>",
         "<h3 class=\"feature-title\">Lancet (2018) — Risikoschwellenwerte für Alkoholkonsum</h3>"
       ],
-      "structureHash": "35e40de543bff8d6a81a21efec380499607a4cedfb9e00e675b7063d541f9c41",
+      "structureHash": "1cacd5ca0baa2ad1e32cf324789a43c6e27793f59402221fff92ff44baa1c913",
       "links": [
         "/de/",
         "/de/discover/",
@@ -700,7 +700,7 @@
         "<h3 class=\"feature-title\">OMS — Global Status Report on Alcohol and Health</h3>",
         "<h3 class=\"feature-title\">Lancet (2018) — Seuils de risque pour la consommation d’alcool</h3>"
       ],
-      "structureHash": "cd4214c7f4c447e36e4fb95186bb0ed418803614f5bb3ea07b612f3f841be266",
+      "structureHash": "0be58b883d2c4b9e48ad1a4ae80899521f027bb2634193a876049c3c9efeb052",
       "links": [
         "/fr/",
         "/fr/discover/",
@@ -961,7 +961,7 @@
         "<h3 class=\"feature-title\">OMS — Informe mundial sobre el estado del alcohol y la salud</h3>",
         "<h3 class=\"feature-title\">Lancet (2018) — Umbrales de Riesgo para el Consumo de Alcohol</h3>"
       ],
-      "structureHash": "b65b641ae862f2e4a5056d6f2705451d805f443c89198c66fbadee322de05d3b",
+      "structureHash": "1df78f32316d86d7311dd308ad39fbaba08e3f6a9a5a02724a7f4d8987a3e691",
       "links": [
         "/es/",
         "/es/discover/",
@@ -1224,7 +1224,7 @@
         "<h3 class=\"feature-title\">OMS — Relatório global sobre álcool e saúde</h3>",
         "<h3 class=\"feature-title\">Lancet (2018) — Limiares de risco para consumo de álcool</h3>"
       ],
-      "structureHash": "f095765cc84a37e140dd486a34837d6a130e3593f05ce584866fa35dba388dd0",
+      "structureHash": "80bc174d57df4209a6e406ac74c2305ace865ece08b05e61cf6d2f04227ffd9c",
       "links": [
         "/pt/",
         "/pt/discover/",
@@ -1494,7 +1494,7 @@
         "<h3 class=\"feature-title\">OMS — Global Status Report on Alcohol and Health</h3>",
         "<h3 class=\"feature-title\">Lancet (2018) — Soglie di rischio per il consumo di alcol</h3>"
       ],
-      "structureHash": "bdfb218501cd779f0730d0648b7e891b514bee37d43792977c8403f37a5ba1af",
+      "structureHash": "5047e1541640bd48b24ff6debd3440d096e9b83203cf3c3cd10f0fd14fcb8e6e",
       "links": [
         "/it/",
         "/it/discover/",
@@ -1773,7 +1773,7 @@
         "<h3 class=\"feature-title\">WHO — Global Status Report on Alcohol and Health</h3>",
         "<h3 class=\"feature-title\">Lancet (2018) — アルコール消費のリスク閾値</h3>"
       ],
-      "structureHash": "468aa989c5284d2355d5f23bdd6be351d08007089454ced113ff6af57ae0bf2f",
+      "structureHash": "2ad347c18d2290d087d4ffb133412c4cd624866f8fadec3abf4f256f4ea2ebce",
       "links": [
         "/ja/",
         "/ja/discover/",
@@ -2034,7 +2034,7 @@
         "<h3 class=\"feature-title\">WHO — Laporan status global tentang alkohol dan kesehatan</h3>",
         "<h3 class=\"feature-title\">Lancet (2018) — Ambang batas risiko untuk konsumsi alkohol</h3>"
       ],
-      "structureHash": "4049d72271036c6eae29937781d39ff8d6d92af86b948fd934afebd768df6976",
+      "structureHash": "f8b9dbac5a460e6d9f2b3a77cf904bd6181612d0fc529fba53cb8ccc17620515",
       "links": [
         "/id/",
         "/id/discover/",

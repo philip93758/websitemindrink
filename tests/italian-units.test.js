@@ -68,7 +68,12 @@ test('Italian calculator keeps both app and Italian units without adding result 
 });
 
 test('Italian renderer displays both references from raw quantities and clears both when incomplete', () => {
-  const fields = Object.fromEntries(['selected-global','selected-italian','selected-us','selected-grams','selected-calories'].map(id => [id, {textContent:''}]));
+  const fields = Object.fromEntries(['selected-global','selected-italian','selected-us','selected-grams','selected-calories'].map(id => [id, {
+    textContent: '',
+    attributes: new Map(),
+    setAttribute(key, value) { this.attributes.set(key, value); },
+    removeAttribute(key) { this.attributes.delete(key); },
+  }]));
   const context = vm.createContext({...formulas, ...constants, ...drinks,
     trackCalculatorStarted() {},
     document:{documentElement:{lang:'it'},readyState:'loading',addEventListener(){},getElementById:id => fields[id] || null},
@@ -83,6 +88,9 @@ test('Italian renderer displays both references from raw quantities and clears b
   assert.equal(fields['selected-global'].textContent, '2,0');
   assert.equal(fields['selected-italian'].textContent, '1,6');
   context.api.updateDraft(draft => {draft.volumeMl=null;});
+  for (const id of ['selected-global', 'selected-italian']) {
+    assert.equal(fields[id].attributes.has('aria-label'), false);
+  }
   assert.equal(fields['selected-global'].textContent, '');
   assert.equal(fields['selected-italian'].textContent, '');
 });

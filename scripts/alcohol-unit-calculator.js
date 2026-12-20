@@ -212,10 +212,15 @@ const calculatorState = {
   lastCompletedDraftSignature: null,
 };
 
+// Localize the displayed string only. Saved inputs retain their original precision.
+function localDecimal(value) {
+  const text = String(value);
+  return ['de', 'es', 'fr', 'id', 'it', 'pt'].includes(language) ? text.replace('.', ',') : text;
+}
+
 function formatNumber(value, decimals = 1) {
   if (value === null || value === undefined) return '';
-  const formatted = value.toFixed(decimals);
-  return document.documentElement.lang === 'it' ? formatted.replace('.', ',') : formatted;
+  return localDecimal(value.toFixed(decimals));
 }
 
 function formatCalories(value) {
@@ -388,8 +393,8 @@ function renderTotalRows() {
     detail.className = 'drink-list-detail';
     detail.textContent = t(copy.rowDetail, {
       quantity: row.quantity ?? '-',
-      volume: row.volumeMl ?? '-',
-      abv: row.abvPercent ?? '-',
+      volume: localDecimal(row.volumeMl ?? '-'),
+      abv: localDecimal(row.abvPercent ?? '-'),
     });
 
     const units = document.createElement('span');

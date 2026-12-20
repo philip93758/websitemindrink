@@ -125,11 +125,11 @@ async function journey(page, edition) {
   }
   assert.ok(await field('quantity').evaluate(el => el === document.activeElement));
   await geometry(page, 'typed');
-  const italian = edition === 'it';
+  const comma = ['de', 'es', 'fr', 'id', 'it', 'pt'].includes(edition);
   const expected = { global: '2.5', us: '1.8', grams: '24.7', calories: '173',
-    ...(italian ? { italian: '2.1' } : { 'uk-units': '3.1' }) };
+    ...(edition === 'it' ? { italian: '2.1' } : { 'uk-units': '3.1' }) };
   for (const [id, value] of Object.entries(expected)) {
-    assert.equal(await field(id).textContent(), italian ? value.replace('.', ',') : value);
+    assert.equal(await field(id).textContent(), comma ? value.replace('.', ',') : value);
   }
   await page.keyboard.press('Tab');
   await field('quantity').focus();
@@ -138,7 +138,7 @@ async function journey(page, edition) {
   await add.tap();
   await notice();
   const saved = await total.textContent();
-  assert.equal(saved.replace(',', '.'), '24.7');
+  assert.equal(saved, comma ? '24,7' : '24.7');
   await invalidThenCorrect(saved);
   await picker.selectOption('beer');
   await add.tap();

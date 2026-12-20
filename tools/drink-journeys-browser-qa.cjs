@@ -82,7 +82,7 @@ async function grid(page) {
 async function drinks({ page, width, edition, locale, row, shot, fieldWords }) {
   const [saved, editLabel] = labels[locale];
   const field = name => page.locator('#selected-' + name);
-  const number = value => locale === 'it' ? value.replace('.', ',') : value;
+  const number = value => ['de','es','fr','id','it','pt'].includes(locale) ? value.replace('.', ',') : value;
   const total = page.locator('#total-grams');
   const status = page.locator('#total-status[role="status"][aria-atomic="true"]');
   const add = page.getByRole('button', { name: calculator[locale].add, exact: true });
@@ -298,7 +298,7 @@ async function home({ page, width, locale, captured, origin, row, shot }) {
       await page.evaluate(() => document.fonts.ready);
       assert.ok(await onScreen(page.locator('#example-week')));
     } else {
-      assert.equal(await page.locator('#selected-grams').innerText(), locale === 'it' ? '19,7' : '19.7');
+      assert.equal(await page.locator('#selected-grams').innerText(), ['de','es','fr','id','it','pt'].includes(locale) ? '19,7' : '19.7');
       assert.equal(await page.locator('#total-rows .total-row').count(), 0);
     }
     await shot(stage + '-destination');
