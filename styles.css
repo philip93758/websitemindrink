@@ -3335,7 +3335,7 @@ body.history-article-page {
    Equivalent Cards
    ============================================ */
 .calculator-results > .equivalent-container,
-.calculator-results > .results-panel-title,
+.calculator-results > .result-heading,
 .calculator-results > .total-rows {
     grid-column: 1 / -1;
 }
@@ -3345,12 +3345,59 @@ body.history-article-page {
     margin: 0;
     padding-bottom: 0;
     border-bottom: 0;
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 700;
     line-height: 1.25;
     color: var(--text-dark);
     text-transform: uppercase;
     letter-spacing: 0.04em;
+}
+
+.result-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    overflow-wrap: anywhere;
+}
+
+.unit-question,
+.unit-return {
+    color: #07545c;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.unit-question {
+    font-size: .8125rem;
+    line-height: 1.25;
+    /* Use the panel padding and grid gap for the tap target. */
+    padding-block: 20px 8px;
+    margin-block: -20px -8px;
+    scroll-margin-top: 96px;
+}
+
+.unit-return {
+    display: inline-block;
+    padding-block: 12px;
+    font-size: .9375rem;
+}
+
+.result-heading,
+#what-are-units,
+#what-are-units h2,
+.unit-return {
+    scroll-margin-top: 96px;
+}
+
+.unit-question:focus,
+.unit-return:focus,
+#what-are-units h2:focus {
+    outline: 2px solid #196067;
+    outline-offset: 2px;
+    border-radius: 4px;
 }
 
 .total-totals {
@@ -3393,7 +3440,7 @@ body.history-article-page {
 }
 
 .calculator-shell .equivalent-label {
-    font-size: 0.8125rem;
+    font-size: .9375rem;
     line-height: 1.4;
     margin: 0 0 8px;
 }
@@ -3407,33 +3454,40 @@ body.history-article-page {
 }
 
 .equivalent-container {
+    container-type: inline-size;
     padding: 4px 0 0 0;
 }
 
 .equivalent-label {
-    margin: 0 0 10px 0;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 1.25;
-    color: var(--text-light);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-size: .9375rem;
+    font-weight: 600;
+    color: var(--text-dark);
 }
 
 .equivalent-cards {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 6px;
+    align-items: stretch;
+    text-align: center;
+}
+
+.equivalent-or {
+    align-self: center;
+    font-size: .875rem;
+    font-weight: 600;
 }
 
 .equivalent-card {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 12px;
+    justify-content: center;
+    gap: 2px;
     min-width: 0;
-    padding: 12px;
-    border: 0;
+    padding: 8px 4px;
     border-radius: 12px;
+    overflow-wrap: anywhere;
 }
 
 .equivalent-card--beer {
@@ -3448,11 +3502,11 @@ body.history-article-page {
 
 .equivalent-card-icon {
     flex-shrink: 0;
-    width: 44px;
-    height: 44px;
+    width: 32px;
+    height: 30px;
     background-repeat: no-repeat;
     background-position: center;
-    background-size: 40px 40px;
+    background-size: contain;
 }
 
 .equivalent-card--beer .equivalent-card-icon {
@@ -3464,35 +3518,25 @@ body.history-article-page {
 }
 
 .equivalent-card-copy {
-    display: grid;
-    min-width: 0;
-    gap: 1px;
+    max-width: 100%;
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.equivalent-amount {
+    display: block;
+    margin-top: 5px;
 }
 
 .equivalent-card-value {
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1.1;
-    color: inherit;
+    font-size: 1.25rem;
+    line-height: 1.15;
 }
 
-.equivalent-card-title {
-    min-width: 0;
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1.25;
-    color: inherit;
-    overflow-wrap: anywhere;
-}
-
-.equivalent-card-subtitle {
-    min-width: 0;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 1.3;
-    color: inherit;
-    opacity: 0.72;
-    overflow-wrap: anywhere;
+/* Stack instead of squeezing the references at enlarged text sizes. */
+@container (max-width: 14rem) {
+    .equivalent-cards { grid-template-columns: minmax(0, 1fr); }
 }
 
 .total-actions {
@@ -3703,31 +3747,6 @@ body.history-article-page {
 
     .equivalent-container {
         padding-top: 2px;
-    }
-
-    .equivalent-cards {
-        gap: 8px;
-    }
-
-    .equivalent-card {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-        padding: 10px;
-    }
-
-    .equivalent-card-icon {
-        width: 28px;
-        height: 28px;
-        background-size: 26px 26px;
-    }
-
-    .equivalent-card-value {
-        font-size: 20px;
-    }
-
-    .equivalent-card-title {
-        font-size: 12px;
     }
 
     .drink-list-row {

@@ -7,8 +7,8 @@
     <meta name="keywords" content="alcohol unit calculator, alcohol units, standard drinks, alcohol calculator, UK units, US standard drinks, drinking calculator">
     <meta name="robots" content="index, follow">
     <title>Alcohol Unit Calculator | Standard Drinks &amp; Grams | Mindrink</title>
-    <link rel="preload" href="/styles.css?v=calculator-20261217c" as="style">
-    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261219c" as="script">
+    <link rel="preload" href="/styles.css?v=calculator-20261220" as="style">
+    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261220" as="script">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicons/favicon-256x256.png">
     <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicons/favicon-512x512.png">
     <link rel="apple-touch-icon" sizes="1024x1024" href="/assets/favicons/apple-touch-icon.png">
@@ -38,7 +38,7 @@
     <meta name="twitter:description" content="Enter drink volume and ABV to calculate pure alcohol grams and compare 10 g units, UK alcohol units, and US standard drinks.">
     <meta name="twitter:image" content="https://mindrink.me/assets/app-mindrink-way-social.jpg">
     <meta name="twitter:image:alt" content="Mindrink Alcohol Unit Calculator">
-    <link rel="stylesheet" href="/styles.css?v=calculator-20261217c">
+    <link rel="stylesheet" href="/styles.css?v=calculator-20261220">
     <script defer>
         if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
             location.replace('https:' + window.location.href.substring(window.location.protocol.length));
@@ -132,7 +132,10 @@
                         <p id="selected-calculator-status" class="calculator-status" role="status" aria-atomic="true"></p>
 
                         <div class="calculator-results selected-results">
-                            <h3 class="results-panel-title">This drink</h3>
+                            <div class="result-heading">
+                                <h3 class="results-panel-title">This drink</h3>
+                                <a class="unit-question" id="current-unit-question" href="#what-are-units">Why do units differ?</a>
+                            </div>
                             <div class="calculator-result">
                                 <span class="result-label">10 g units</span>
                                 <span class="result-value" id="selected-global"></span>
@@ -163,7 +166,10 @@
                     <div id="total-totals" class="total-totals" hidden>
                         <p class="next-drink">For a different drink, <button type="button" id="edit-drink">change the details above</button>.</p>
                         <div class="calculator-results total-results">
-                            <h3 class="results-panel-title" id="totals-heading">Your total</h3>
+                            <div class="result-heading">
+                                <h3 class="results-panel-title" id="totals-heading">Your total</h3>
+                                <a class="unit-question" id="saved-unit-question" href="#what-are-units">Why do units differ?</a>
+                            </div>
                             <div id="total-rows" class="total-rows"></div>
                             <div class="calculator-result">
                                 <span class="result-label">10 g units</span>
@@ -186,22 +192,21 @@
                                 <span class="result-value" id="total-calories"></span>
                             </div>
                             <div id="total-equivalent-container" class="equivalent-container" hidden>
-                                <p class="equivalent-label" id="total-equivalent-label"></p>
+                                <p class="equivalent-label" id="total-equivalent-label">Your total · Same amount of pure alcohol as</p>
                                 <div class="equivalent-cards">
-                                    <div class="equivalent-card equivalent-card--beer" id="total-equivalent-beer-card">
+                                    <div class="equivalent-card equivalent-card--beer" id="total-equivalent-beer-card" role="group">
                                         <span class="equivalent-card-icon" aria-hidden="true"></span>
-                                        <span class="equivalent-card-copy">
-                                            <span class="equivalent-card-value" id="total-equivalent-beer"></span>
-                                            <span class="equivalent-card-title" id="total-equivalent-beer-title"></span>
-                                            <span class="equivalent-card-subtitle" id="total-equivalent-beer-subtitle"></span>
+                                        <span class="equivalent-card-copy" aria-hidden="true">
+                                            <span class="equivalent-card-title">Beer · 5%</span>
+                                            <span class="equivalent-amount"><strong class="equivalent-card-value" id="total-equivalent-beer"></strong> × <span>500 mL</span></span>
                                         </span>
                                     </div>
-                                    <div class="equivalent-card equivalent-card--wine" id="total-equivalent-wine-card">
+                                    <span class="equivalent-or">or</span>
+                                    <div class="equivalent-card equivalent-card--wine" id="total-equivalent-wine-card" role="group">
                                         <span class="equivalent-card-icon" aria-hidden="true"></span>
-                                        <span class="equivalent-card-copy">
-                                            <span class="equivalent-card-value" id="total-equivalent-wine"></span>
-                                            <span class="equivalent-card-title" id="total-equivalent-wine-title"></span>
-                                            <span class="equivalent-card-subtitle" id="total-equivalent-wine-subtitle"></span>
+                                        <span class="equivalent-card-copy" aria-hidden="true">
+                                            <span class="equivalent-card-title">Wine · 12%</span>
+                                            <span class="equivalent-amount"><strong class="equivalent-card-value" id="total-equivalent-wine"></strong> × <span>750 mL</span></span>
                                         </span>
                                     </div>
                                 </div>
@@ -212,22 +217,21 @@
 
                     <div class="drink-context">
                         <div id="equivalent-container" class="equivalent-container" hidden>
-                            <p class="equivalent-label" id="equivalent-label"><span id="equivalent-context" hidden>This drink · </span><span id="equivalent-heading"></span></p>
+                            <p class="equivalent-label" id="equivalent-label"><span id="equivalent-context" hidden>This drink · </span><span id="equivalent-heading">Same amount of pure alcohol as</span></p>
                             <div class="equivalent-cards">
-                                <div class="equivalent-card equivalent-card--beer" id="equivalent-beer-card">
+                                <div class="equivalent-card equivalent-card--beer" id="equivalent-beer-card" role="group">
                                     <span class="equivalent-card-icon" aria-hidden="true"></span>
-                                    <span class="equivalent-card-copy">
-                                        <span class="equivalent-card-value" id="equivalent-beer"></span>
-                                        <span class="equivalent-card-title" id="equivalent-beer-title"></span>
-                                        <span class="equivalent-card-subtitle" id="equivalent-beer-subtitle"></span>
+                                    <span class="equivalent-card-copy" aria-hidden="true">
+                                        <span class="equivalent-card-title">Beer · 5%</span>
+                                        <span class="equivalent-amount"><strong class="equivalent-card-value" id="equivalent-beer"></strong> × <span>500 mL</span></span>
                                     </span>
                                 </div>
-                                <div class="equivalent-card equivalent-card--wine" id="equivalent-wine-card">
+                                <span class="equivalent-or">or</span>
+                                <div class="equivalent-card equivalent-card--wine" id="equivalent-wine-card" role="group">
                                     <span class="equivalent-card-icon" aria-hidden="true"></span>
-                                    <span class="equivalent-card-copy">
-                                        <span class="equivalent-card-value" id="equivalent-wine"></span>
-                                        <span class="equivalent-card-title" id="equivalent-wine-title"></span>
-                                        <span class="equivalent-card-subtitle" id="equivalent-wine-subtitle"></span>
+                                    <span class="equivalent-card-copy" aria-hidden="true">
+                                        <span class="equivalent-card-title">Wine · 12%</span>
+                                        <span class="equivalent-amount"><strong class="equivalent-card-value" id="equivalent-wine"></strong> × <span>750 mL</span></span>
                                     </span>
                                 </div>
                             </div>
@@ -240,7 +244,7 @@
                 <!-- What are alcohol units? -->
                 <section id="what-are-units" class="answer-block">
                     <h2>What are alcohol units?</h2>
-                    <p>Different countries use different reference sizes. This calculator keeps them separate:</p>
+                    <p>The amount of pure alcohol stays the same. A larger unit gives you a smaller count for the same drink.</p>
 
                     <ul class="answer-list">
                         <li><strong>10 g units:</strong> each unit represents 10 g of pure alcohol. This is a comparison reference, not a universal definition of a standard drink.</li>
@@ -248,6 +252,7 @@
                         <li><strong>US standard drinks:</strong> 14g of pure alcohol.</li>
                         <li><strong>Pure alcohol grams:</strong> the neutral baseline for comparing all systems.</li>
                     </ul>
+                    <a class="unit-return" href="#current-unit-question"><span aria-hidden="true">←</span> Back to my result</a>
                 </section>
 
                 <!-- Common drink examples -->
@@ -481,7 +486,7 @@
     </footer>
 
     <!-- Calculator Script (ES Module) -->
-    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261219c"></script>
+    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261220"></script>
 
     <script type="module" src="/scripts/navigation.js?v=20261219"></script>
 

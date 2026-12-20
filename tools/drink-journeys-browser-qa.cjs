@@ -124,10 +124,12 @@ async function drinks({ page, width, edition, locale, row, shot, fieldWords }) {
   await grid(page);
   assert.equal(await count(), 0);
   await page.keyboard.press('Tab');
-  await focusCheck(add);
+  await focusCheck(page.locator('#current-unit-question'));
   await page.keyboard.press('Shift+Tab');
   assert.ok(await field('quantity').evaluate(e => e === document.activeElement));
   await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await focusCheck(add);
   const beforeAdd = await page.evaluate(() => scrollY);
   await page.keyboard.press('Space');
   await checkSaved(1, '13.0');
@@ -169,7 +171,7 @@ async function drinks({ page, width, edition, locale, row, shot, fieldWords }) {
     ...(locale === 'it' ? { italian: '2.1' } : { 'uk-units': '3.2' }) })) {
     assert.equal(await page.locator('#total-' + unit).innerText(), number(value));
   }
-  const title = await page.locator('.selected-results h3').innerText();
+  const title = await page.locator('.selected-results h3').textContent();
   assert.equal(await equivalent.innerText(), title + ' · ' + simple);
   const weekly = page.locator('#total-totals [data-calculator-guide="weekly_patterns"]');
   const units = page.locator('.drink-context [data-calculator-guide="drink_units"]');

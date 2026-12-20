@@ -6,8 +6,8 @@
     <meta name="description" content="Berechne reinen Alkohol in Gramm aus Getränkemenge und Volumenprozent. Vergleiche 10-g-Einheiten, UK-Einheiten und US-Standarddrinks.">
     <meta name="robots" content="index, follow">
     <title>Alkohol in Gramm berechnen | Einheiten-Rechner | Mindrink</title>
-    <link rel="preload" href="/styles.css?v=calculator-20261217c" as="style">
-    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261219c" as="script">
+    <link rel="preload" href="/styles.css?v=calculator-20261220" as="style">
+    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261220" as="script">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicons/favicon-256x256.png">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#ffffff">
@@ -27,7 +27,7 @@
     <link rel="alternate" hreflang="it" href="https://mindrink.me/it/alcohol-unit-calculator/">
     <link rel="alternate" hreflang="ja" href="https://mindrink.me/ja/alcohol-unit-calculator/">
     <link rel="alternate" hreflang="x-default" href="https://mindrink.me/alcohol-unit-calculator/">
-    <link rel="stylesheet" href="/styles.css?v=calculator-20261217c">
+    <link rel="stylesheet" href="/styles.css?v=calculator-20261220">
     <script defer>
         if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
             location.replace('https:' + window.location.href.substring(window.location.protocol.length));
@@ -114,7 +114,10 @@
                         <p id="selected-calculator-status" class="calculator-status" role="status" aria-atomic="true"></p>
 
                         <div class="calculator-results selected-results">
-                            <h3 class="results-panel-title">Dieses Getränk</h3>
+                            <div class="result-heading">
+                                <h3 class="results-panel-title">Dieses Getränk</h3>
+                                <a class="unit-question" id="current-unit-question" href="#what-are-units">Warum andere Werte?</a>
+                            </div>
                             <div class="calculator-result">
                                 <span class="result-label">10-g-Einheiten</span>
                                 <span class="result-value" id="selected-global"></span>
@@ -145,7 +148,10 @@
                     <div id="total-totals" class="total-totals" hidden>
                         <p class="next-drink">Für ein anderes Getränk <button type="button" id="edit-drink">ändere die Angaben oben</button>.</p>
                         <div class="calculator-results total-results">
-                            <h3 class="results-panel-title" id="totals-heading">Deine Summe</h3>
+                            <div class="result-heading">
+                                <h3 class="results-panel-title" id="totals-heading">Deine Summe</h3>
+                                <a class="unit-question" id="saved-unit-question" href="#what-are-units">Warum andere Werte?</a>
+                            </div>
                             <div id="total-rows" class="total-rows"></div>
                             <div class="calculator-result">
                                 <span class="result-label">10-g-Einheiten</span>
@@ -168,22 +174,21 @@
                                 <span class="result-value" id="total-calories"></span>
                             </div>
                             <div id="total-equivalent-container" class="equivalent-container" hidden>
-                                <p class="equivalent-label" id="total-equivalent-label"></p>
+                                <p class="equivalent-label" id="total-equivalent-label">Deine Summe · So viel reiner Alkohol steckt auch in</p>
                                 <div class="equivalent-cards">
-                                    <div class="equivalent-card equivalent-card--beer" id="total-equivalent-beer-card">
+                                    <div class="equivalent-card equivalent-card--beer" id="total-equivalent-beer-card" role="group">
                                         <span class="equivalent-card-icon" aria-hidden="true"></span>
-                                        <span class="equivalent-card-copy">
-                                            <span class="equivalent-card-value" id="total-equivalent-beer"></span>
-                                            <span class="equivalent-card-title" id="total-equivalent-beer-title"></span>
-                                            <span class="equivalent-card-subtitle" id="total-equivalent-beer-subtitle"></span>
+                                        <span class="equivalent-card-copy" aria-hidden="true">
+                                            <span class="equivalent-card-title">Bier · 5 %</span>
+                                            <span class="equivalent-amount"><strong class="equivalent-card-value" id="total-equivalent-beer"></strong> × <span>500 mL</span></span>
                                         </span>
                                     </div>
-                                    <div class="equivalent-card equivalent-card--wine" id="total-equivalent-wine-card">
+                                    <span class="equivalent-or">oder</span>
+                                    <div class="equivalent-card equivalent-card--wine" id="total-equivalent-wine-card" role="group">
                                         <span class="equivalent-card-icon" aria-hidden="true"></span>
-                                        <span class="equivalent-card-copy">
-                                            <span class="equivalent-card-value" id="total-equivalent-wine"></span>
-                                            <span class="equivalent-card-title" id="total-equivalent-wine-title"></span>
-                                            <span class="equivalent-card-subtitle" id="total-equivalent-wine-subtitle"></span>
+                                        <span class="equivalent-card-copy" aria-hidden="true">
+                                            <span class="equivalent-card-title">Wein · 12 %</span>
+                                            <span class="equivalent-amount"><strong class="equivalent-card-value" id="total-equivalent-wine"></strong> × <span>750 mL</span></span>
                                         </span>
                                     </div>
                                 </div>
@@ -194,22 +199,21 @@
 
                     <div class="drink-context">
                         <div id="equivalent-container" class="equivalent-container" hidden>
-                            <p class="equivalent-label" id="equivalent-label"><span id="equivalent-context" hidden>Dieses Getränk · </span><span id="equivalent-heading"></span></p>
+                            <p class="equivalent-label" id="equivalent-label"><span id="equivalent-context" hidden>Dieses Getränk · </span><span id="equivalent-heading">So viel reiner Alkohol steckt auch in</span></p>
                             <div class="equivalent-cards">
-                                <div class="equivalent-card equivalent-card--beer" id="equivalent-beer-card">
+                                <div class="equivalent-card equivalent-card--beer" id="equivalent-beer-card" role="group">
                                     <span class="equivalent-card-icon" aria-hidden="true"></span>
-                                    <span class="equivalent-card-copy">
-                                        <span class="equivalent-card-value" id="equivalent-beer"></span>
-                                        <span class="equivalent-card-title" id="equivalent-beer-title"></span>
-                                        <span class="equivalent-card-subtitle" id="equivalent-beer-subtitle"></span>
+                                    <span class="equivalent-card-copy" aria-hidden="true">
+                                        <span class="equivalent-card-title">Bier · 5 %</span>
+                                        <span class="equivalent-amount"><strong class="equivalent-card-value" id="equivalent-beer"></strong> × <span>500 mL</span></span>
                                     </span>
                                 </div>
-                                <div class="equivalent-card equivalent-card--wine" id="equivalent-wine-card">
+                                <span class="equivalent-or">oder</span>
+                                <div class="equivalent-card equivalent-card--wine" id="equivalent-wine-card" role="group">
                                     <span class="equivalent-card-icon" aria-hidden="true"></span>
-                                    <span class="equivalent-card-copy">
-                                        <span class="equivalent-card-value" id="equivalent-wine"></span>
-                                        <span class="equivalent-card-title" id="equivalent-wine-title"></span>
-                                        <span class="equivalent-card-subtitle" id="equivalent-wine-subtitle"></span>
+                                    <span class="equivalent-card-copy" aria-hidden="true">
+                                        <span class="equivalent-card-title">Wein · 12 %</span>
+                                        <span class="equivalent-amount"><strong class="equivalent-card-value" id="equivalent-wine"></strong> × <span>750 mL</span></span>
                                     </span>
                                 </div>
                             </div>
@@ -220,15 +224,16 @@
                 </section>
 
                 <!-- What are alcohol units? -->
-                <section class="answer-block">
+                <section id="what-are-units" class="answer-block">
                     <h2>Welche Werte der Rechner anzeigt</h2>
-                    <p>Der Rechner wandelt Volumen und Alkoholgehalt in Einheiten und Gramm um. Eine kurze Definition findest du unter <a href="/de/alcohol-units.html">Was ist eine Alkoholeinheit?</a>. Dieser Rechner schätzt keine Blutalkoholkonzentration.</p>
+                    <p>Die Alkoholmenge bleibt gleich. Die Zahlen unterscheiden sich, weil jede Einheit für eine andere Menge reinen Alkohols steht. Eine kurze Definition findest du unter <a href="/de/alcohol-units.html">Was ist eine Alkoholeinheit?</a>. Dieser Rechner schätzt keine Blutalkoholkonzentration.</p>
                     <ul class="answer-list">
                         <li><strong>10-g-Einheiten:</strong> eine Einheit entspricht 10 g reinem Alkohol. Das ist eine Vergleichsgröße, keine weltweit einheitliche Definition eines Standardgetränks.</li>
                         <li><strong>UK-Einheiten:</strong> 10 ml oder etwa 8 g reiner Alkohol.</li>
                         <li><strong>US-Standarddrinks:</strong> 14 g reiner Alkohol.</li>
                         <li><strong>Reiner Alkohol in Gramm:</strong> die neutrale Basis, um alle Systeme zu vergleichen.</li>
                     </ul>
+                    <a class="unit-return" href="#current-unit-question"><span aria-hidden="true">←</span> Zurück zum Ergebnis</a>
                 </section>
 
                 <!-- Common drink examples -->
@@ -314,7 +319,7 @@
         </div>
     </footer>
 
-    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261219c"></script>
+    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261220"></script>
     <script type="module" src="/scripts/navigation.js?v=20261219"></script>
 
     <script type="module" src="/scripts/analytics.js?v=analytics-20261216"></script>

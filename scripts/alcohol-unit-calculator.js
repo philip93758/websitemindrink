@@ -52,13 +52,7 @@ const LOCALES = {
     breakdown: '{count} drinks, {standard} standard units, {uk} UK units, {calories} calories',
     addToTotal: "Add to total",
     savedPrefix: "So far",
-    equivalents: {
-      heading: 'Equivalent to',
-      beerTitle: 'Pint of beer',
-      beerSubtitle: '500ml 5%',
-      wineTitle: 'Bottle of wine',
-      wineSubtitle: '750ml 12%',
-    },
+    equivalents: { less: 'less than {number}', times: 'times' },
   },
   de: {
     drinks: { beer: 'Bier', wine: 'Wein', sparkling_wine: 'Sekt', cider: 'Cidre', spirits: 'Spirituosen', cocktail: 'Cocktail', liqueur: 'Likör', fortified_wine: 'Likörwein', custom: 'Eigene Eingabe' },
@@ -77,13 +71,7 @@ const LOCALES = {
     breakdown: '{count} Getränke, {standard} Standardeinheiten, {uk} UK-Einheiten, {calories} Kalorien',
     addToTotal: "Zur Summe hinzufügen",
     savedPrefix: "Bisher",
-    equivalents: {
-      heading: 'Entspricht',
-      beerTitle: 'Bierglas',
-      beerSubtitle: '500ml 5%',
-      wineTitle: 'Weinflasche',
-      wineSubtitle: '750ml 12%',
-    },
+    equivalents: { less: 'weniger als {number}', times: 'mal' },
   },
   fr: {
     drinks: { beer: 'Bière', wine: 'Vin', sparkling_wine: 'Vin pétillant', cider: 'Cidre', spirits: 'Spiritueux', cocktail: 'Cocktail', liqueur: 'Liqueur', fortified_wine: 'Vin fortifié', custom: 'Personnalisé' },
@@ -102,13 +90,7 @@ const LOCALES = {
     breakdown: '{count} boissons, {standard} unités standard, {uk} unités UK, {calories} calories',
     addToTotal: "Ajouter au total",
     savedPrefix: "Total",
-    equivalents: {
-      heading: 'Équivaut à',
-      beerTitle: 'Pinte de bière',
-      beerSubtitle: '500ml 5%',
-      wineTitle: 'Bouteille de vin',
-      wineSubtitle: '750ml 12%',
-    },
+    equivalents: { less: 'moins de {number}', times: 'fois' },
   },
   es: {
     drinks: { beer: 'Cerveza', wine: 'Vino', sparkling_wine: 'Espumoso', cider: 'Sidra', spirits: 'Destilados', cocktail: 'Cóctel', liqueur: 'Licor', fortified_wine: 'Vino fortificado', custom: 'Personalizado' },
@@ -127,13 +109,7 @@ const LOCALES = {
     breakdown: '{count} bebidas, {standard} unidades estándar, {uk} unidades UK, {calories} calorías',
     addToTotal: "Añadir al total",
     savedPrefix: "Total",
-    equivalents: {
-      heading: 'Equivalente a',
-      beerTitle: 'Pinta de cerveza',
-      beerSubtitle: '500ml 5%',
-      wineTitle: 'Botella de vino',
-      wineSubtitle: '750ml 12%',
-    },
+    equivalents: { less: 'menos de {number}', times: 'por' },
   },
   pt: {
     drinks: { beer: 'Cerveja', wine: 'Vinho', sparkling_wine: 'Espumante', cider: 'Cidra', spirits: 'Destilados', cocktail: 'Coquetel', liqueur: 'Licor', fortified_wine: 'Vinho fortificado', custom: 'Personalizado' },
@@ -152,13 +128,7 @@ const LOCALES = {
     breakdown: '{count} bebidas, {standard} unidades padrão, {uk} unidades UK, {calories} calorias',
     addToTotal: "Somar ao total",
     savedPrefix: "Total",
-    equivalents: {
-      heading: 'Equivalente a',
-      beerTitle: 'Copo de cerveja',
-      beerSubtitle: '500ml 5%',
-      wineTitle: 'Garrafa de vinho',
-      wineSubtitle: '750ml 12%',
-    },
+    equivalents: { less: 'menos de {number}', times: 'vezes' },
   },
   id: {
     drinks: { beer: 'Bir', wine: 'Anggur', sparkling_wine: 'Sparkling wine', cider: 'Sider', spirits: 'Minuman keras', cocktail: 'Koktail', liqueur: 'Liqueur', fortified_wine: 'Anggur fortifikasi', custom: 'Kustom' },
@@ -177,13 +147,7 @@ const LOCALES = {
     breakdown: '{count} minuman, {standard} unit standar, {uk} unit UK, {calories} kalori',
     addToTotal: "Tambahkan ke total",
     savedPrefix: "Total",
-    equivalents: {
-      heading: 'Setara dengan',
-      beerTitle: 'Gelas bir',
-      beerSubtitle: '500ml 5%',
-      wineTitle: 'Botol anggur',
-      wineSubtitle: '750ml 12%',
-    },
+    equivalents: { less: 'kurang dari {number}', times: 'kali' },
   },
   it: {
     drinks: { beer: 'Birra', wine: 'Vino', sparkling_wine: 'Spumante', cider: 'Sidro', spirits: 'Superalcolici', cocktail: 'Cocktail', liqueur: 'Liquore', fortified_wine: 'Vino fortificato', custom: 'Personalizzato' },
@@ -203,13 +167,7 @@ const LOCALES = {
     breakdown: '{count} bevande, {standard} unità Mindrink (10 g), {calories} calorie dell’alcol',
     addToTotal: "Aggiungi al totale",
     savedPrefix: "Totale",
-    equivalents: {
-      heading: 'Equivalente a',
-      beerTitle: 'Pinta di birra',
-      beerSubtitle: '500ml 5%',
-      wineTitle: 'Bottiglia di vino',
-      wineSubtitle: '750ml 12%',
-    },
+    equivalents: { less: 'meno di {number}', times: 'per' },
   },
   ja: {
     drinks: { beer: 'ビール', wine: 'ワイン', sparkling_wine: 'スパークリングワイン', cider: 'シードル', spirits: '蒸留酒', cocktail: 'カクテル', liqueur: 'リキュール', fortified_wine: '酒精強化ワイン', custom: 'その他（容量・度数を入力）' },
@@ -228,13 +186,7 @@ const LOCALES = {
     breakdown: '数量{count}、{standard}ドリンク（10 g）、{uk} UK単位、アルコール由来のカロリー{calories}',
     addToTotal: "合計に追加",
     savedPrefix: "合計",
-    equivalents: {
-      heading: '換算すると',
-      beerTitle: 'ビール500 ml分',
-      beerSubtitle: 'アルコール度数5%',
-      wineTitle: 'ワイン1本',
-      wineSubtitle: '750 ml・アルコール度数12%',
-    },
+    equivalents: { less: '{number}未満', times: 'かける' },
   },
 };
 
@@ -335,78 +287,62 @@ function unroundedAlcoholGrams({ volumeMl, abvPercent, quantity }) {
   return volumeMl * (abvPercent / 100) * ETHANOL_DENSITY_G_PER_ML * quantity;
 }
 
-function fillEquivalentCards(ids, alcoholGrams, visible) {
-  const container = document.getElementById(ids.container);
+function fillEquivalentCards(prefix, alcoholGrams) {
+  const container = document.getElementById(prefix + 'equivalent-container');
   if (!container) return;
+  container.hidden = alcoholGrams == null;
+  if (container.hidden) return;
 
-  if (!visible || alcoholGrams == null) {
-    container.hidden = true;
-    return;
+  const values = calculateEquivalents(alcoholGrams);
+  const { less, times } = copy.equivalents;
+  for (const [drink, value] of [
+    ['beer', values.beer500mlAt5Percent],
+    ['wine', values.wine750mlAt12Percent],
+  ]) {
+    const id = prefix + 'equivalent-' + drink;
+    const card = document.getElementById(id + '-card');
+    const title = card.querySelector('.equivalent-card-title').textContent;
+    const volume = card.querySelector('.equivalent-amount span').textContent;
+    // Each reference rounds independently. A true zero is still a numeric zero.
+    const small = alcoholGrams > 0 && value === 0;
+    const number = formatNumber(small ? 0.1 : value);
+    setText(id, (small ? '<' : '') + number);
+    const spoken = small ? t(less, { number }) : number;
+    card.setAttribute('aria-label', [title, spoken, times, volume].join(' '));
   }
-
-  const equiv = calculateEquivalents(alcoholGrams);
-  const equivalents = copy.equivalents;
-
-  const labelEl = document.getElementById(ids.label);
-  if (labelEl) {
-    labelEl.textContent = equivalents.heading;
-  }
-
-  const beerValueEl = document.getElementById(ids.beer);
-  const beerTitleEl = document.getElementById(ids.beerTitle);
-  const beerSubtitleEl = document.getElementById(ids.beerSubtitle);
-  const beerCard = document.getElementById(ids.beerCard);
-  if (beerValueEl && beerTitleEl && beerSubtitleEl) {
-    const beerValue = equiv.beer500mlAt5Percent !== null ? equiv.beer500mlAt5Percent.toFixed(1) : '';
-    beerValueEl.textContent = beerValue;
-    // The shared comparison is always 500 mL at 5%, even on the UK pint preset.
-    beerTitleEl.textContent = edition === 'uk' ? 'Bottle of beer' : equivalents.beerTitle;
-    beerSubtitleEl.textContent = equivalents.beerSubtitle;
-    if (beerCard) {
-      beerCard.setAttribute(
-        'aria-label',
-        `${beerValue} ${beerTitleEl.textContent}, ${beerSubtitleEl.textContent}`
-      );
-    }
-  }
-
-  const wineValueEl = document.getElementById(ids.wine);
-  const wineTitleEl = document.getElementById(ids.wineTitle);
-  const wineSubtitleEl = document.getElementById(ids.wineSubtitle);
-  const wineCard = document.getElementById(ids.wineCard);
-  if (wineValueEl && wineTitleEl && wineSubtitleEl) {
-    const wineValue = equiv.wine750mlAt12Percent !== null ? equiv.wine750mlAt12Percent.toFixed(1) : '';
-    wineValueEl.textContent = wineValue;
-    wineTitleEl.textContent = equivalents.wineTitle;
-    wineSubtitleEl.textContent = equivalents.wineSubtitle;
-    if (wineCard) {
-      wineCard.setAttribute(
-        'aria-label',
-        `${wineValue} ${wineTitleEl.textContent}, ${wineSubtitleEl.textContent}`
-      );
-    }
-  }
-
-  container.hidden = false;
 }
 
-function renderEquivalents(visible) {
-  fillEquivalentCards(
-    {
-      container: 'equivalent-container',
-      label: 'equivalent-heading',
-      beer: 'equivalent-beer',
-      beerTitle: 'equivalent-beer-title',
-      beerSubtitle: 'equivalent-beer-subtitle',
-      beerCard: 'equivalent-beer-card',
-      wine: 'equivalent-wine',
-      wineTitle: 'equivalent-wine-title',
-      wineSubtitle: 'equivalent-wine-subtitle',
-      wineCard: 'equivalent-wine-card',
-    },
-    visible ? unroundedAlcoholGrams(calculatorState.draftDrink) : null,
-    visible
-  );
+// Native fragments work without scripts. While editing, leave the incoming
+// guide fragment and history untouched and keep the origin in this document.
+function setupUnitLinks() {
+  const heading = document.querySelector('#what-are-units h2');
+  const current = document.getElementById('current-unit-question');
+  const back = document.querySelector('.unit-return');
+  let origin;
+  heading.tabIndex = -1;
+
+  function follow(link, target) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      const destination = target();
+      destination.focus({ preventScroll: true });
+      const section = destination.closest('.result-heading') || destination;
+      section.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+  }
+
+  for (const link of document.querySelectorAll('.unit-question')) {
+    follow(link, () => {
+      origin = link;
+      return heading;
+    });
+  }
+  follow(back, () => {
+    const link = origin?.getClientRects().length ? origin : current;
+    origin = null;
+    return link;
+  });
 }
 
 function renderDraftResults(syncFields = false) {
@@ -427,7 +363,7 @@ function renderDraftResults(syncFields = false) {
   setText('selected-us', formatNumber(result?.usStandardDrinks));
   setText('selected-grams', formatNumber(result?.alcoholGrams));
   setText('selected-calories', formatCalories(result?.calories));
-  renderEquivalents(valid);
+  fillEquivalentCards('', valid ? unroundedAlcoholGrams(draft) : null);
 }
 
 function renderTotalRows() {
@@ -473,19 +409,6 @@ function renderTotalRows() {
   });
 }
 
-const TOTAL_EQUIVALENT_IDS = {
-  container: 'total-equivalent-container',
-  label: 'total-equivalent-label',
-  beer: 'total-equivalent-beer',
-  beerTitle: 'total-equivalent-beer-title',
-  beerSubtitle: 'total-equivalent-beer-subtitle',
-  beerCard: 'total-equivalent-beer-card',
-  wine: 'total-equivalent-wine',
-  wineTitle: 'total-equivalent-wine-title',
-  wineSubtitle: 'total-equivalent-wine-subtitle',
-  wineCard: 'total-equivalent-wine-card',
-};
-
 function renderTotalTotals() {
   const hasRows = calculatorState.totalRows.length > 0;
   const totals = calculateTotals(calculatorState.totalRows, referenceGrams);
@@ -500,7 +423,7 @@ function renderTotalTotals() {
 
   if (!hasRows) {
     totalsContainer.hidden = true;
-    fillEquivalentCards(TOTAL_EQUIVALENT_IDS, null, false);
+    fillEquivalentCards('total-', null);
     return;
   }
 
@@ -518,12 +441,7 @@ function renderTotalTotals() {
 
   const totalGrams = calculatorState.totalRows.reduce((sum, row) => sum + unroundedAlcoholGrams(row), 0);
 
-  fillEquivalentCards(
-    TOTAL_EQUIVALENT_IDS,
-    totalGrams,
-    totals.isValid && totalGrams > 0
-  );
-
+  fillEquivalentCards('total-', totals.isValid && totalGrams > 0 ? totalGrams : null);
   totalsContainer.hidden = !totals.isValid;
 }
 
@@ -843,6 +761,7 @@ function initCalculator() {
   renderDraftResults(true);
   renderSavedDrinks();
   setupCommonExamples();
+  setupUnitLinks();
 }
 
 if (document.readyState === 'loading') {

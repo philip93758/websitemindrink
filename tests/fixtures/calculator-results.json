@@ -1,0 +1,137 @@
+{
+  "en": {
+    "current": "This drink",
+    "saved": "Your total",
+    "question": "Why do units differ?",
+    "heading": "Same amount of pure alcohol as",
+    "beer": "Beer · 5%",
+    "wine": "Wine · 12%",
+    "separator": "or",
+    "back": "Back to my result",
+    "intro": "The amount of pure alcohol stays the same. A larger unit gives you a smaller count for the same drink.",
+    "words": [
+      "less than",
+      "times"
+    ]
+  },
+  "en-gb": {
+    "current": "This drink",
+    "saved": "Your total",
+    "question": "Why do units differ?",
+    "heading": "Same amount of pure alcohol as",
+    "beer": "Beer · 5%",
+    "wine": "Wine · 12%",
+    "separator": "or",
+    "back": "Back to my result",
+    "intro": "The same drink can have different counts because units vary in size. One UK unit is 10 mL of pure alcohol, which weighs about 8 g. The NHS guide to alcohol units explains how the size and strength of a drink affect its unit count.",
+    "words": [
+      "less than",
+      "times"
+    ]
+  },
+  "de": {
+    "current": "Dieses Getränk",
+    "saved": "Deine Summe",
+    "question": "Warum andere Werte?",
+    "heading": "So viel reiner Alkohol steckt auch in",
+    "beer": "Bier · 5 %",
+    "wine": "Wein · 12 %",
+    "separator": "oder",
+    "back": "Zurück zum Ergebnis",
+    "intro": "Die Alkoholmenge bleibt gleich. Die Zahlen unterscheiden sich, weil jede Einheit für eine andere Menge reinen Alkohols steht. Eine kurze Definition findest du unter Was ist eine Alkoholeinheit?. Dieser Rechner schätzt keine Blutalkoholkonzentration.",
+    "words": [
+      "weniger als",
+      "mal"
+    ]
+  },
+  "es": {
+    "current": "Esta bebida",
+    "saved": "Tu total",
+    "question": "¿Por qué varían?",
+    "heading": "La misma cantidad de alcohol puro que en",
+    "beer": "Cerveza · 5 %",
+    "wine": "Vino · 12 %",
+    "separator": "o",
+    "back": "Volver al resultado",
+    "intro": "La cantidad de alcohol puro es la misma. Las cifras cambian porque cada unidad representa una cantidad distinta de alcohol. En España y en varios países se habla de UBE (unidad de bebida estándar), pero la cantidad de alcohol por UBE no es la misma en todos los mercados. La referencia de 10 g sirve para comparar, no como definición universal. Esto no estima la concentración de alcohol en sangre.",
+    "words": [
+      "menos de",
+      "por"
+    ]
+  },
+  "fr": {
+    "current": "Cette boisson",
+    "saved": "Votre total",
+    "question": "Pourquoi ces écarts ?",
+    "heading": "Autant d’alcool pur que dans",
+    "beer": "Bière · 5 %",
+    "wine": "Vin · 12 %",
+    "separator": "ou",
+    "back": "Revenir au résultat",
+    "intro": "La quantité d’alcool pur reste la même. Les chiffres varient parce que les unités ne représentent pas toutes la même quantité d’alcool.",
+    "words": [
+      "moins de",
+      "fois"
+    ]
+  },
+  "id": {
+    "current": "Minuman ini",
+    "saved": "Total Anda",
+    "question": "Mengapa berbeda?",
+    "heading": "Jumlah alkohol murninya sama dengan",
+    "beer": "Bir · 5%",
+    "wine": "Wine · 12%",
+    "separator": "atau",
+    "back": "Kembali ke hasil",
+    "intro": "Jumlah alkohol murni tetap sama. Angkanya berbeda karena tiap satuan mewakili jumlah alkohol murni yang berbeda.",
+    "words": [
+      "kurang dari",
+      "kali"
+    ]
+  },
+  "it": {
+    "current": "Questa bevanda",
+    "saved": "Il tuo totale",
+    "question": "Perché valori diversi?",
+    "heading": "La stessa quantità di alcol puro di",
+    "beer": "Birra · 5%",
+    "wine": "Vino · 12%",
+    "separator": "o",
+    "back": "Torna al risultato",
+    "intro": "La quantità di alcol puro resta la stessa. I valori cambiano perché le unità di misura fanno riferimento a quantità diverse di alcol.",
+    "words": [
+      "meno di",
+      "per"
+    ]
+  },
+  "ja": {
+    "current": "入力した数量の結果",
+    "saved": "合計",
+    "question": "数値が違う理由",
+    "heading": "純アルコール量が同じになる目安",
+    "beer": "ビール · 5%",
+    "wine": "ワイン · 12%",
+    "separator": "または",
+    "back": "計算結果に戻る",
+    "intro": "飲み物に含まれる純アルコール量は同じです。単位ごとに基準となる純アルコール量が異なるため、表示される数値も変わります。",
+    "words": [
+      "未満",
+      "かける"
+    ]
+  },
+  "pt": {
+    "current": "Esta bebida",
+    "saved": "Seu total",
+    "question": "Por que varia?",
+    "heading": "A mesma quantidade de álcool puro que em",
+    "beer": "Cerveja · 5%",
+    "wine": "Vinho · 12%",
+    "separator": "ou",
+    "back": "Voltar ao resultado",
+    "intro": "A quantidade de álcool puro é a mesma. Os valores mudam porque cada unidade corresponde a uma quantidade diferente de álcool puro. No Brasil fala-se em doses padrão e em Portugal em unidades; as referências não são iguais. Não estima a alcoolemia.",
+    "words": [
+      "menos de",
+      "vezes"
+    ]
+  }
+}
