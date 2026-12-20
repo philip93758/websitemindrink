@@ -33,7 +33,8 @@ const fieldWords = {
     await mobileChecks({ check, setup, editions, origin });
     for (const edition of editions) for (const width of [390, 1280]) {
       await check(`${edition}/${width}: result links, exposure, click delivery and locale navigation`, async () => {
-        const { context, page, captured } = await setup({ width, height: 844 });
+        const { context, page: calculator, captured } = await setup({ width, height: 844 });
+        let page = calculator;
         try {
           const locale = edition.split('-')[0];
           const prefix = locale === 'en' ? '/' : `/${locale}/`;
@@ -66,7 +67,12 @@ const fieldWords = {
             await page.screenshot({ path: join(process.env.MINDRINK_QA_SCREENSHOT_DIR, `guide-${edition}-${width}.png`) });
           }
           const calculatorId = captured.find(e => e.event === 'site_page_viewed').properties.distinct_id;
+          const opened = context.waitForEvent('page');
           await units.click();
+          page = await opened;
+          await page.waitForLoadState();
+          assert.equal(await page.evaluate(() => window.opener), null);
+          assert.equal(calculator.url(), origin + path);
           assert.equal(new URL(page.url()).pathname, prefix + 'blog/what-counts-as-a-drink-alcohol-units.html');
           assert.equal(await page.locator('html').getAttribute('lang'), locale);
           assert.ok(captured.some(e => e.event === 'internal_navigation_clicked' && e.properties.from_page_path === path && e.properties.to_page_path === prefix + 'blog/what-counts-as-a-drink-alcohol-units.html'));

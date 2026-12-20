@@ -163,6 +163,7 @@
             padding: 6px 0 !important;
         }
     </style>
+    <link rel="stylesheet" href="/assets/methodology-limits.css">
 </head>
 <body class="article-page methodology-page">
     <!-- Sticky Header -->
@@ -279,7 +280,7 @@
                     </li>
                     <li style="padding: 12px 0;">
                         <strong>🔴 Red — High risk</strong><br>
-                        Binge drinking which is harmfull for health
+                        Red means the daily or weekly high threshold has been reached.
                     </li>
                 </ul>
                 <p class="small-muted" style="margin-top: 24px;">
@@ -296,7 +297,8 @@
             <p class="feature-text" style="text-align: center; margin-bottom: 24px;">
                 (All values in units; 1 unit = 10 g)
             </p>
-            <div class="table-wrapper">
+            <p class="feature-text">The source column shows what informed each tier. Mindrink chose the Strict limits of 2 units a day and 5 a week, not Canada. Australia’s 4 a day and 10 a week and Ireland’s 17 or 11 a week use 10 g units.</p>
+            <div class="table-wrapper limit-table" style="--label1:'Tier';--label2:'Sex';--label3:'Daily ≤ (blue)';--label4:'Daily binge ≥ (red)';--label5:'Weekly ≤ (blue)';--label6:'Weekly high ≥ (red)';--label7:'Monthly ≤ (≈)';--label8:'Monthly high ≥ (≈)';--label9:'Source'">
                 <table class="methodology-table">
                     <thead>
                         <tr>
@@ -390,10 +392,9 @@
             <h2 class="section-title">4. Official Public-Health Sources We Use</h2>
             
             <div class="feature">
-                <h3 class="feature-title">A. Values Taken Directly From Official Public-Health Sources</h3>
+                <h3 class="feature-title">A. Published guidance and Mindrink’s choices</h3>
                 <p class="feature-text" style="margin-bottom: 16px;">
-                    These are the guideline components Mindrink uses exactly as published, with one harmonisation step:<br>
-                    everything is converted into Mindrink units = 10 g ethanol so different national systems can be compared directly.
+                    Mindrink converts other measures to 10 g units for comparison. The daily and weekly red thresholds and monthly estimates are Mindrink’s own, not national guidelines.
                 </p>
                 <p class="feature-text">
                     Below are the original values, the logical conversions, and why each source is part of Mindrink's model.
@@ -436,7 +437,7 @@
                 <p class="feature-text" style="margin-top: 8px;">
                     Moderate-risk band (3–6 drinks/week):<br>
                     3 drinks = 40.35 g → 4.0 units<br>
-                    6 drinks = 80.7 g → 8.0 units
+                    6 drinks = 80.7 g → 8.07 ≈ 8.1 units
                 </p>
                 <p class="feature-text" style="margin-top: 16px;">
                     So Canada's modelling translates into:

@@ -1,0 +1,49 @@
+/* Keep the original table and its column headers available to assistive technology. */
+.limit-table { container-type: inline-size; }
+@container (max-width: 46rem) {
+  .limit-table .methodology-table,
+  .limit-table tbody { display: block; }
+  .limit-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .limit-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-bottom: 1px solid #ccc;
+  }
+  .limit-table .methodology-table td {
+    font-size: 1rem !important;
+    padding: .5rem .25rem;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+    font-weight: 600;
+  }
+  .limit-table td:nth-child(-n+2) { background: var(--navy-outline); color: white; }
+  .limit-table td:last-child { grid-column: 1 / -1; }
+  .limit-table:lang(ja) td::before {
+    line-break: anywhere;
+    padding-inline: .5rem;
+  }
+  .limit-table .table-cell-blue { color: #15509c; }
+  .limit-table .table-cell-red { color: #a11b28; }
+  .limit-table td::before {
+    display: block;
+    font-size: .875rem;
+    font-weight: 400;
+    content: var(--column);
+    content: var(--column) / "";
+  }
+  .limit-table td:nth-child(1) { --column: var(--label1); }
+  .limit-table td:nth-child(2) { --column: var(--label2); }
+  .limit-table td:nth-child(3) { --column: var(--label3); }
+  .limit-table td:nth-child(4) { --column: var(--label4); }
+  .limit-table td:nth-child(5) { --column: var(--label5); }
+  .limit-table td:nth-child(6) { --column: var(--label6); }
+  .limit-table td:nth-child(7) { --column: var(--label7); }
+  .limit-table td:nth-child(8) { --column: var(--label8); }
+  .limit-table td:nth-child(9) { --column: var(--label9); }
+}

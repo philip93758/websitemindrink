@@ -139,8 +139,10 @@ async function main() {
     await page.goto(origin + '/alcohol-unit-calculator/', { referer: 'https://www.google.com/' });
     await wait(() => views().length);
     await page.clock.runFor(6000);
-    await page.locator('[data-calculator-guide="drink_units"]').evaluate(link => link.click());
-    await page.waitForURL(origin + '/blog/what-counts-as-a-drink-alcohol-units.html');
+    // The serving guide now opens separately. Use the same-tab weekly guide for the clock test.
+    await page.locator('#total-add-row').evaluate(button => button.click());
+    await page.locator('[data-calculator-guide="weekly_patterns"]').evaluate(link => link.click());
+    await page.waitForURL(origin + '/blog/why-weekly-drinking-patterns-matter.html');
     await wait(() => views().length === 2);
     assert.deepEqual(views().map(e => e.properties.arrival_source), ['google', 'internal']);
     assert.notEqual(views()[0].properties.distinct_id, views()[1].properties.distinct_id);

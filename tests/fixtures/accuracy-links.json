@@ -127,7 +127,8 @@
         "<meta name=\"twitter:description\" content=\"Learn how Mindrink calculates alcohol units, tracks drinking patterns, and provides personalized guidance. Our transparent methodology for mindful drinking.\">",
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"Mindrink app helping you enjoy drinking mindfully\">",
-        "<link rel=\"stylesheet\" href=\"/styles.css\">"
+        "<link rel=\"stylesheet\" href=\"/styles.css\">",
+        "<link rel=\"stylesheet\" href=\"/assets/methodology-limits.css\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">⭐ Mindrink Methodology: How We Define Alcohol Limits, Units, and Risk Levels</h1>",
@@ -135,7 +136,7 @@
         "<h2 class=\"section-title\">2. Meaning of the colours</h2>",
         "<h2 class=\"section-title\">3. Full table of limits</h2>",
         "<h2 class=\"section-title\">4. Official Public-Health Sources We Use</h2>",
-        "<h3 class=\"feature-title\">A. Values Taken Directly From Official Public-Health Sources</h3>",
+        "<h3 class=\"feature-title\">A. Published guidance and Mindrink’s choices</h3>",
         "<h3 class=\"feature-title\">1. Strict level — Canada (CCSA 2023)</h3>",
         "<h3 class=\"feature-title\">2. Balanced level — Australia (NHMRC 2020)</h3>",
         "<h3 class=\"feature-title\">3. Relaxed level — Ireland HSE</h3>",
@@ -155,7 +156,7 @@
         "<h3 class=\"feature-title\">WHO — Global Status Report on Alcohol and Health</h3>",
         "<h3 class=\"feature-title\">Lancet (2018) — Risk Thresholds for Alcohol Consumption</h3>"
       ],
-      "structureHash": "23572cfb8c6dbc702c71679ca71a6c89515fa063e74fe0df85f4efaa75201dff",
+      "structureHash": "61b80d2c049bc8dbdff84150bd80dbca287f032da88d84248f131d67ee5c49fc",
       "links": [
         "/",
         "/discover/",
@@ -404,7 +405,8 @@
         "<meta name=\"twitter:description\" content=\"Erfahre, wie Mindrink Alkoholeinheiten berechnet, Trinkmuster verfolgt und Orientierung bietet.\">",
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"Mindrink App – bewusst trinken und genießen\">",
-        "<link rel=\"stylesheet\" href=\"/styles.css\">"
+        "<link rel=\"stylesheet\" href=\"/styles.css\">",
+        "<link rel=\"stylesheet\" href=\"/assets/methodology-limits.css\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">⭐ Mindrink-Methodik: Wie wir Alkoholgrenzwerte, Einheiten und Risikostufen definieren</h1>",
@@ -412,7 +414,7 @@
         "<h2 class=\"section-title\">2. Bedeutung der Farben</h2>",
         "<h2 class=\"section-title\">3. Vollständige Tabelle der Grenzwerte</h2>",
         "<h2 class=\"section-title\">4. Offizielle öffentliche Gesundheitsquellen, die wir verwenden</h2>",
-        "<h3 class=\"feature-title\">A. Werte, die direkt aus offiziellen öffentlichen Gesundheitsquellen stammen</h3>",
+        "<h3 class=\"feature-title\">A. Offizielle Empfehlungen und Entscheidungen von Mindrink</h3>",
         "<h3 class=\"feature-title\">1. Striktes Niveau — Kanada (CCSA 2023)</h3>",
         "<h3 class=\"feature-title\">2. Ausgewogenes Niveau — Australien (NHMRC 2020)</h3>",
         "<h3 class=\"feature-title\">3. Entspanntes Niveau — Irland HSE</h3>",
@@ -432,7 +434,7 @@
         "<h3 class=\"feature-title\">WHO — Globaler Statusbericht zu Alkohol und Gesundheit</h3>",
         "<h3 class=\"feature-title\">Lancet (2018) — Risikoschwellenwerte für Alkoholkonsum</h3>"
       ],
-      "structureHash": "14809f6b84afb2625f24d482978c3e9fef0227be6d7040a3832b265fb5daaf2d",
+      "structureHash": "35e40de543bff8d6a81a21efec380499607a4cedfb9e00e675b7063d541f9c41",
       "links": [
         "/de/",
         "/de/discover/",
@@ -669,7 +671,8 @@
         "<meta name=\"twitter:description\" content=\"Découvrez comment Mindrink calcule les unités d’alcool, analyse les habitudes et explique sa méthode transparente pour boire plus consciemment.\">",
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"Mindrink app helping you enjoy drinking mindfully\">",
-        "<link rel=\"stylesheet\" href=\"/styles.css\">"
+        "<link rel=\"stylesheet\" href=\"/styles.css\">",
+        "<link rel=\"stylesheet\" href=\"/assets/methodology-limits.css\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">⭐ Méthodologie Mindrink : comment nous définissons les limites d’alcool, les unités et les niveaux de risque</h1>",
@@ -677,7 +680,7 @@
         "<h2 class=\"section-title\">2. Signification des couleurs</h2>",
         "<h2 class=\"section-title\">3. Tableau complet des limites</h2>",
         "<h2 class=\"section-title\">4. Sources officielles de santé publique utilisées</h2>",
-        "<h3 class=\"feature-title\">A. Valeurs tirées directement des sources officielles</h3>",
+        "<h3 class=\"feature-title\">A. Recommandations officielles et choix de Mindrink</h3>",
         "<h3 class=\"feature-title\">1. Niveau Strict — Canada (CCSA 2023)</h3>",
         "<h3 class=\"feature-title\">2. Niveau Équilibré — Australie (NHMRC 2020)</h3>",
         "<h3 class=\"feature-title\">3. Niveau Souple — Irlande (HSE)</h3>",
@@ -697,7 +700,7 @@
         "<h3 class=\"feature-title\">OMS — Global Status Report on Alcohol and Health</h3>",
         "<h3 class=\"feature-title\">Lancet (2018) — Seuils de risque pour la consommation d’alcool</h3>"
       ],
-      "structureHash": "8c963d90b5492d5f52dc9f2da21052fa14cae2a31f0ba32665ac633b2c38a959",
+      "structureHash": "cd4214c7f4c447e36e4fb95186bb0ed418803614f5bb3ea07b612f3f841be266",
       "links": [
         "/fr/",
         "/fr/discover/",
@@ -929,7 +932,8 @@
         "<meta name=\"twitter:description\" content=\"Descubre cómo Mindrink calcula unidades de alcohol, interpreta patrones de consumo y usa una metodología transparente para beber con consciencia.\">",
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"Mindrink te ayuda a disfrutar de un consumo consciente de alcohol\">",
-        "<link rel=\"stylesheet\" href=\"/styles.css\">"
+        "<link rel=\"stylesheet\" href=\"/styles.css\">",
+        "<link rel=\"stylesheet\" href=\"/assets/methodology-limits.css\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">⭐ Metodología de Mindrink: Cómo Definimos los Límites de Alcohol, Unidades y Niveles de Riesgo</h1>",
@@ -937,7 +941,7 @@
         "<h2 class=\"section-title\">2. Significado de los colores</h2>",
         "<h2 class=\"section-title\">3. Tabla completa de límites</h2>",
         "<h2 class=\"section-title\">4. Fuentes oficiales de salud pública que utilizamos</h2>",
-        "<h3 class=\"feature-title\">A. Valores tomados directamente de fuentes oficiales de salud pública</h3>",
+        "<h3 class=\"feature-title\">A. Recomendaciones oficiales y criterios de Mindrink</h3>",
         "<h3 class=\"feature-title\">1. Nivel Estricto — Canadá (CCSA 2023)</h3>",
         "<h3 class=\"feature-title\">2. Nivel Equilibrado — Australia (NHMRC 2020)</h3>",
         "<h3 class=\"feature-title\">3. Nivel Relajado — Irlanda HSE</h3>",
@@ -957,7 +961,7 @@
         "<h3 class=\"feature-title\">OMS — Informe mundial sobre el estado del alcohol y la salud</h3>",
         "<h3 class=\"feature-title\">Lancet (2018) — Umbrales de Riesgo para el Consumo de Alcohol</h3>"
       ],
-      "structureHash": "1bca31a0e86fe1feae19b564bd4fcde6c28c50473333f9db3c48fed454c3180e",
+      "structureHash": "b65b641ae862f2e4a5056d6f2705451d805f443c89198c66fbadee322de05d3b",
       "links": [
         "/es/",
         "/es/discover/",
@@ -1191,7 +1195,8 @@
         "<meta name=\"twitter:description\" content=\"Saiba como o Mindrink calcula unidades de álcool, interpreta padrões de consumo e usa uma metodologia transparente para beber com consciência.\">",
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"O Mindrink ajuda você a curtir uma relação mais consciente com o álcool\">",
-        "<link rel=\"stylesheet\" href=\"/styles.css\">"
+        "<link rel=\"stylesheet\" href=\"/styles.css\">",
+        "<link rel=\"stylesheet\" href=\"/assets/methodology-limits.css\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">⭐ Metodologia Mindrink: como definimos limites de álcool, unidades e níveis de risco</h1>",
@@ -1199,7 +1204,7 @@
         "<h2 class=\"section-title\">2. Significado das cores</h2>",
         "<h2 class=\"section-title\">3. Tabela completa de limites</h2>",
         "<h2 class=\"section-title\">4. Fontes oficiais de saúde pública que utilizamos</h2>",
-        "<h3 class=\"feature-title\">A. Valores retirados diretamente de fontes oficiais de saúde pública</h3>",
+        "<h3 class=\"feature-title\">A. Recomendações oficiais e escolhas do Mindrink</h3>",
         "<h3 class=\"feature-title\">1. Nível Rigoroso — Canadá (CCSA 2023)</h3>",
         "<h3 class=\"feature-title\">2. Nível Equilibrado — Austrália (NHMRC 2020)</h3>",
         "<h3 class=\"feature-title\">3. Nível Relaxado — Irlanda HSE</h3>",
@@ -1219,7 +1224,7 @@
         "<h3 class=\"feature-title\">OMS — Relatório global sobre álcool e saúde</h3>",
         "<h3 class=\"feature-title\">Lancet (2018) — Limiares de risco para consumo de álcool</h3>"
       ],
-      "structureHash": "53aa15747b5a6f281865ed0cb17723572ffbb3f8f853c3c207d0e1e4bc0f6432",
+      "structureHash": "f095765cc84a37e140dd486a34837d6a130e3593f05ce584866fa35dba388dd0",
       "links": [
         "/pt/",
         "/pt/discover/",
@@ -1460,7 +1465,8 @@
         "<meta name=\"twitter:description\" content=\"Scopri come Mindrink calcola le unità alcoliche, interpreta le abitudini e usa una metodologia trasparente per bere con più consapevolezza.\">",
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"Mindrink app helping you enjoy drinking mindfully\">",
-        "<link rel=\"stylesheet\" href=\"/styles.css?v=qa-20260913a\">"
+        "<link rel=\"stylesheet\" href=\"/styles.css?v=qa-20260913a\">",
+        "<link rel=\"stylesheet\" href=\"/assets/methodology-limits.css\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">⭐ Metodologia Mindrink: come definiamo limiti, unità alcoliche e livelli di rischio</h1>",
@@ -1468,7 +1474,7 @@
         "<h2 class=\"section-title\">2. Significato dei colori</h2>",
         "<h2 class=\"section-title\">3. Tabella completa dei limiti</h2>",
         "<h2 class=\"section-title\">4. Fonti ufficiali di salute pubblica utilizzate</h2>",
-        "<h3 class=\"feature-title\">A. Valori presi direttamente dalle fonti ufficiali di salute pubblica</h3>",
+        "<h3 class=\"feature-title\">A. Linee guida ufficiali e scelte di Mindrink</h3>",
         "<h3 class=\"feature-title\">1. Livello Rigoroso — Canada (CCSA 2023)</h3>",
         "<h3 class=\"feature-title\">2. Livello Equilibrato — Australia (NHMRC 2020)</h3>",
         "<h3 class=\"feature-title\">3. Livello Rilassato — Irlanda (HSE)</h3>",
@@ -1488,7 +1494,7 @@
         "<h3 class=\"feature-title\">OMS — Global Status Report on Alcohol and Health</h3>",
         "<h3 class=\"feature-title\">Lancet (2018) — Soglie di rischio per il consumo di alcol</h3>"
       ],
-      "structureHash": "e91be4ad80a7828dc9a03aeb6313fc3dd5c7a2955718b63554766bbbc9f70650",
+      "structureHash": "bdfb218501cd779f0730d0648b7e891b514bee37d43792977c8403f37a5ba1af",
       "links": [
         "/it/",
         "/it/discover/",
@@ -1738,7 +1744,8 @@
         "<meta name=\"twitter:description\" content=\"Mindrinkの純アルコール量（g）と10 gドリンクの計算方法、アプリの上限値とその根拠を説明します。日本で従来使われてきた単位（約20 g）との違い、公式資料の係数0.8とMindrinkの0.789による計算の違いも確認できます。\">",
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"Mindrinkアプリでお酒との付き合い方をサポート\">",
-        "<link rel=\"stylesheet\" href=\"/styles.css?v=qa-20260913a\">"
+        "<link rel=\"stylesheet\" href=\"/styles.css?v=qa-20260913a\">",
+        "<link rel=\"stylesheet\" href=\"/assets/methodology-limits.css\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">⭐ Mindrinkの算出方法：上限値、純アルコール量、リスクレベルの考え方</h1>",
@@ -1746,7 +1753,7 @@
         "<h2 class=\"section-title\">2. 色の意味</h2>",
         "<h2 class=\"section-title\">3. 上限値の一覧表</h2>",
         "<h2 class=\"section-title\">4. 使用している公衆衛生の公式ガイドライン</h2>",
-        "<h3 class=\"feature-title\">A. 公式の公衆衛生ガイドラインから直接採用した値</h3>",
+        "<h3 class=\"feature-title\">A. 公的な指針とMindrink独自の基準</h3>",
         "<h3 class=\"feature-title\">1. 厳格レベル — カナダ（CCSA 2023）</h3>",
         "<h3 class=\"feature-title\">2. バランスレベル — オーストラリア（NHMRC 2020）</h3>",
         "<h3 class=\"feature-title\">3. ゆるやかレベル — アイルランド（HSE）</h3>",
@@ -1766,7 +1773,7 @@
         "<h3 class=\"feature-title\">WHO — Global Status Report on Alcohol and Health</h3>",
         "<h3 class=\"feature-title\">Lancet (2018) — アルコール消費のリスク閾値</h3>"
       ],
-      "structureHash": "47647699116451249b4464a4c50ead94b181b15201551a821d0670be3fd552ed",
+      "structureHash": "468aa989c5284d2355d5f23bdd6be351d08007089454ced113ff6af57ae0bf2f",
       "links": [
         "/ja/",
         "/ja/discover/",
@@ -1998,7 +2005,8 @@
         "<meta name=\"twitter:description\" content=\"Pelajari cara Mindrink menghitung unit alkohol, membaca pola konsumsi, dan memberi panduan transparan untuk minum dengan lebih sadar.\">",
         "<meta name=\"twitter:image\" content=\"https://mindrink.me/assets/app-mindrink-way-social.jpg\">",
         "<meta name=\"twitter:image:alt\" content=\"Mindrink membantu kamu menikmati minuman dengan lebih sadar\">",
-        "<link rel=\"stylesheet\" href=\"/styles.css\">"
+        "<link rel=\"stylesheet\" href=\"/styles.css\">",
+        "<link rel=\"stylesheet\" href=\"/assets/methodology-limits.css\">"
       ],
       "headings": [
         "<h1 class=\"page-title\">⭐ Metodologi Mindrink: bagaimana kami mendefinisikan batas alkohol, unit, dan tingkat risiko</h1>",
@@ -2006,7 +2014,7 @@
         "<h2 class=\"section-title\">2. Arti warna-warna</h2>",
         "<h2 class=\"section-title\">3. Tabel lengkap batas</h2>",
         "<h2 class=\"section-title\">4. Sumber Kesehatan Masyarakat Resmi yang Kami Gunakan</h2>",
-        "<h3 class=\"feature-title\">A. Nilai yang diambil langsung dari sumber kesehatan masyarakat resmi</h3>",
+        "<h3 class=\"feature-title\">A. Pedoman resmi dan pilihan Mindrink</h3>",
         "<h3 class=\"feature-title\">1. Tingkat Strict — Kanada (CCSA 2023)</h3>",
         "<h3 class=\"feature-title\">2. Tingkat Balanced — Australia (NHMRC 2020)</h3>",
         "<h3 class=\"feature-title\">3. Tingkat Relaxed — Irlandia HSE</h3>",
@@ -2026,7 +2034,7 @@
         "<h3 class=\"feature-title\">WHO — Laporan status global tentang alkohol dan kesehatan</h3>",
         "<h3 class=\"feature-title\">Lancet (2018) — Ambang batas risiko untuk konsumsi alkohol</h3>"
       ],
-      "structureHash": "a1808a7404efae6a27bd29be41e1a5da357d5721f1a3c40a26b103147d811540",
+      "structureHash": "4049d72271036c6eae29937781d39ff8d6d92af86b948fd934afebd768df6976",
       "links": [
         "/id/",
         "/id/discover/",
