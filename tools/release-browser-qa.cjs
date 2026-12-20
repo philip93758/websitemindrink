@@ -58,9 +58,14 @@ async function checkCalculatorGuides(page, locale) {
   await page.goto(calculator);
   await page.locator('#total-add-row').click();
   const weekly = path + 'why-weekly-drinking-patterns-matter.html';
+  const popup = page.waitForEvent('popup');
   await page.locator('main a[href="' + weekly + '"]').click();
-  assert.equal(page.url(), origin + weekly);
-  assert.equal(await page.locator('html').getAttribute('lang'), locale);
+  const guide = await popup;
+  await guide.waitForLoadState();
+  assert.equal(guide.url(), origin + weekly);
+  assert.equal(await guide.locator('html').getAttribute('lang'), locale);
+  await guide.close();
+  assert.equal(await page.locator('.total-row').count(), 1);
   await page.goto(calculator);
 }
 

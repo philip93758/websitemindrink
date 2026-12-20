@@ -45,6 +45,8 @@ const LOCALES = {
     },
     totalEmpty: "No drinks added yet.",
     totalOptional: 'Optional: add the drink above to estimate a total.',
+    rounding: 'Totals use unrounded values.',
+    partial: 'Enter the volume you drank. For half of 500 mL, enter 250 mL and quantity 1.',
     rowDetail: '{quantity} x {volume}ml at {abv}%',
     standardUnits: "10 g units",
     remove: 'Remove',
@@ -64,6 +66,8 @@ const LOCALES = {
     },
     totalEmpty: "Noch keine Getränke hinzugefügt.",
     totalOptional: 'Freiwillig: Füge das Getränk oben hinzu, um eine Gesamtsumme zu schätzen.',
+    rounding: 'Die Summe wird vor dem Runden berechnet.',
+    partial: 'Gib die getrunkene Menge ein. Für die Hälfte von 500 ml: 250 ml und Anzahl 1.',
     rowDetail: '{quantity} x {volume} ml bei {abv}%',
     standardUnits: "10-g-Einheiten",
     remove: 'Entfernen',
@@ -83,6 +87,8 @@ const LOCALES = {
     },
     totalEmpty: "Aucune boisson ajoutée pour le moment.",
     totalOptional: 'Facultatif : ajoutez la boisson ci-dessus pour estimer un total.',
+    rounding: 'Le total est calculé avant arrondi.',
+    partial: 'Indiquez le volume bu. Pour la moitié de 500 ml, saisissez 250 ml et une quantité de 1.',
     rowDetail: '{quantity} x {volume} ml à {abv}%',
     standardUnits: "Unités de 10 g",
     remove: 'Supprimer',
@@ -102,6 +108,8 @@ const LOCALES = {
     },
     totalEmpty: "Aún no has añadido bebidas.",
     totalOptional: 'Voluntario: añade la bebida de arriba para estimar un total.',
+    rounding: 'El total se calcula antes de redondear.',
+    partial: 'Indica el volumen que bebiste. Para la mitad de 500 ml, introduce 250 ml y una cantidad de 1.',
     rowDetail: '{quantity} x {volume} ml al {abv}%',
     standardUnits: "Unidades de 10 g",
     remove: 'Eliminar',
@@ -121,6 +129,8 @@ const LOCALES = {
     },
     totalEmpty: "Nenhuma bebida adicionada ainda.",
     totalOptional: 'Voluntário: adicione a bebida acima para estimar um total.',
+    rounding: 'O total é calculado antes do arredondamento.',
+    partial: 'Indica o volume que bebeste. Para metade de 500 ml, introduz 250 ml e 1 na quantidade.',
     rowDetail: '{quantity} x {volume} ml a {abv}%',
     standardUnits: "Unidades de 10 g",
     remove: 'Remover',
@@ -140,6 +150,8 @@ const LOCALES = {
     },
     totalEmpty: "Belum ada minuman yang ditambahkan.",
     totalOptional: 'Sukarela: tambahkan minuman di atas untuk memperkirakan total.',
+    rounding: 'Total dihitung sebelum pembulatan.',
+    partial: 'Masukkan volume yang diminum. Untuk setengah dari 500 ml, isi volume 250 ml dan jumlah 1.',
     rowDetail: '{quantity} x {volume} ml pada {abv}%',
     standardUnits: "Unit 10 g",
     remove: 'Hapus',
@@ -159,6 +171,8 @@ const LOCALES = {
     },
     totalEmpty: "Nessuna bevanda aggiunta.",
     totalOptional: 'Facoltativo: aggiungi la bevanda sopra per stimare un totale.',
+    rounding: 'Il totale si calcola prima di arrotondare.',
+    partial: 'Indica il volume bevuto. Per metà di 500 ml, inserisci 250 ml e quantità 1.',
     rowDetail: '{quantity} x {volume} ml al {abv}%',
     standardUnits: "Unità Mindrink (10 g)",
     italianUnits: 'UA italiane (12 g)',
@@ -179,6 +193,8 @@ const LOCALES = {
     },
     totalEmpty: "まだ飲み物が追加されていません。",
     totalOptional: '必要に応じて、上の飲み物を追加すると合計を確認できます。',
+    rounding: '合計は四捨五入する前の値で計算します。',
+    partial: '飲んだ量を入力してください。500 mlの半分なら、容量は250 ml、数量は1です。',
     rowDetail: '{volume} ml・{abv}% × {quantity}',
     standardUnits: "ドリンク（10 g）",
     remove: '削除',
@@ -228,11 +244,33 @@ function formatCalories(value) {
   return Math.round(value).toString();
 }
 
-function formatUnitSummary(result) {
-  if (edition === 'uk') return `${formatNumber(result.ukUnits)} UK units`;
-  const mindrink = `${formatNumber(result.globalStandardDrinks)} ${copy.standardUnits}`;
+function unitNumber(value, positive, spoken = false) {
+  if (!positive || value !== 0) return formatNumber(value);
+  const number = formatNumber(0.1);
+  return spoken ? t(copy.equivalents.less, { number }) : '<' + number;
+}
+
+function renderUnit(element, visible, spoken) {
+  if (!element) return;
+  element.textContent = visible;
+  if (visible !== spoken) {
+    element.setAttribute('role', 'img');
+    element.setAttribute('aria-label', spoken);
+  } else {
+    element.removeAttribute('role');
+    element.removeAttribute('aria-label');
+  }
+}
+
+function setUnit(id, value, positive) {
+  renderUnit(document.getElementById(id), unitNumber(value, positive), unitNumber(value, positive, true));
+}
+
+function formatUnitSummary(result, positive, spoken) {
+  if (edition === 'uk') return `${unitNumber(result.ukUnits, positive, spoken)} UK units`;
+  const mindrink = `${unitNumber(result.globalStandardDrinks, positive, spoken)} ${copy.standardUnits}`;
   return copy.italianUnits
-    ? `${mindrink} · ${formatNumber(result.referenceUnits)} ${copy.italianUnits}`
+    ? `${mindrink} · ${unitNumber(result.referenceUnits, positive, spoken)} ${copy.italianUnits}`
     : mindrink;
 }
 
@@ -255,7 +293,10 @@ function renderValidation(issues) {
     const error = document.getElementById(`${id}-error`);
     if (!input || !error) continue;
 
-    const message = issues[field] ? t(copy.validation[field][issues[field]], { max: max.toLocaleString(language) }) : '';
+    const quantity = calculatorState.draftDrink.quantity;
+    const partial = field === 'quantity' && quantity > 0 && quantity <= max && !Number.isInteger(quantity);
+    const message = partial ? copy.partial : issues[field]
+      ? t(copy.validation[field][issues[field]], { max: max.toLocaleString(language) }) : '';
     if (error.textContent !== message) error.textContent = message;
     error.hidden = !message;
     if (message) {
@@ -362,16 +403,17 @@ function renderDraftResults(syncFields = false) {
   const addButton = document.getElementById('total-add-row');
   if (addButton) addButton.disabled = !valid;
 
-  setText('selected-uk-units', formatNumber(result?.ukUnits));
-  setText('selected-global', formatNumber(result?.globalStandardDrinks));
-  setText('selected-italian', formatNumber(result?.referenceUnits));
-  setText('selected-us', formatNumber(result?.usStandardDrinks));
+  const draftGrams = valid ? unroundedAlcoholGrams(draft) : null;
+  setUnit('selected-uk-units', result?.ukUnits, draftGrams > 0);
+  setUnit('selected-global', result?.globalStandardDrinks, draftGrams > 0);
+  setUnit('selected-italian', result?.referenceUnits, draftGrams > 0);
+  setUnit('selected-us', result?.usStandardDrinks, draftGrams > 0);
   setText('selected-grams', formatNumber(result?.alcoholGrams));
   setText('selected-calories', formatCalories(result?.calories));
-  fillEquivalentCards('', valid ? unroundedAlcoholGrams(draft) : null);
+  fillEquivalentCards('', draftGrams);
 }
 
-function renderTotalRows() {
+function renderTotalRows(totals) {
   const container = document.getElementById('total-rows');
   if (!container) return;
 
@@ -380,6 +422,8 @@ function renderTotalRows() {
   container.innerHTML = '';
   if (!hasRows) return;
 
+  let displayedTenths = 0;
+  let italianTenths = 0;
   calculatorState.totalRows.forEach((row) => {
     const result = calculateDrinkResult(row, referenceGrams);
     const item = document.createElement('div');
@@ -399,9 +443,14 @@ function renderTotalRows() {
 
     const units = document.createElement('span');
     units.className = 'drink-list-units';
-    units.textContent = result.isValid
-      ? formatUnitSummary(result)
-      : copy.incomplete;
+    const positive = unroundedAlcoholGrams(row) > 0;
+    displayedTenths += Math.round(10 * (edition === 'uk' ? result.ukUnits : result.globalStandardDrinks));
+    italianTenths += Math.round(10 * result.referenceUnits);
+    if (result.isValid) {
+      renderUnit(units, formatUnitSummary(result, positive, false), formatUnitSummary(result, positive, true));
+    } else {
+      units.textContent = copy.incomplete;
+    }
 
     const remove = document.createElement('button');
     remove.type = 'button';
@@ -412,11 +461,18 @@ function renderTotalRows() {
     item.append(name, detail, units, remove);
     container.appendChild(item);
   });
+  const primary = edition === 'uk' ? totals.totalUkUnits : totals.totalGlobalStandardDrinks;
+  if (totals.isValid && (displayedTenths !== Math.round(primary * 10) ||
+      (language === 'it' && italianTenths !== Math.round(totals.totalReferenceUnits * 10)))) {
+    const note = document.createElement('p');
+    note.className = 'calculator-guide rounding-note';
+    note.textContent = copy.rounding;
+    container.appendChild(note);
+  }
 }
 
-function renderTotalTotals() {
+function renderTotalTotals(totals) {
   const hasRows = calculatorState.totalRows.length > 0;
-  const totals = calculateTotals(calculatorState.totalRows, referenceGrams);
   const grams = formatNumber(totals.totalAlcoholGrams);
   const summary = hasRows && totals.isValid ? `${copy.savedPrefix} ${grams} g` : '';
   setText('saved-amount', summary);
@@ -432,11 +488,12 @@ function renderTotalTotals() {
     return;
   }
 
+  const totalGrams = calculatorState.totalRows.reduce((sum, row) => sum + unroundedAlcoholGrams(row), 0);
   if (totals.isValid) {
-    setText('total-global', formatNumber(totals.totalGlobalStandardDrinks));
-    setText('total-italian', formatNumber(totals.totalReferenceUnits));
-    setText('total-uk-units', formatNumber(totals.totalUkUnits));
-    setText('total-us', formatNumber(totals.totalUsStandardDrinks));
+    setUnit('total-global', totals.totalGlobalStandardDrinks, totalGrams > 0);
+    setUnit('total-italian', totals.totalReferenceUnits, totalGrams > 0);
+    setUnit('total-uk-units', totals.totalUkUnits, totalGrams > 0);
+    setUnit('total-us', totals.totalUsStandardDrinks, totalGrams > 0);
     setText('total-grams', grams);
     setText('total-calories', formatCalories(totals.totalCalories));
   } else {
@@ -444,15 +501,14 @@ function renderTotalTotals() {
       .forEach((id) => setText(id, ''));
   }
 
-  const totalGrams = calculatorState.totalRows.reduce((sum, row) => sum + unroundedAlcoholGrams(row), 0);
-
   fillEquivalentCards('total-', totals.isValid && totalGrams > 0 ? totalGrams : null);
   totalsContainer.hidden = !totals.isValid;
 }
 
 function renderSavedDrinks() {
-  renderTotalRows();
-  renderTotalTotals();
+  const totals = calculateTotals(calculatorState.totalRows, referenceGrams);
+  renderTotalRows(totals);
+  renderTotalTotals(totals);
 }
 
 function updateDraft(updater, syncFields = false) {

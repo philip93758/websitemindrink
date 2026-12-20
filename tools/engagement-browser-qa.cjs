@@ -139,9 +139,9 @@ async function main() {
     await page.goto(origin + '/alcohol-unit-calculator/', { referer: 'https://www.google.com/' });
     await wait(() => views().length);
     await page.clock.runFor(6000);
-    // The serving guide now opens separately. Use the same-tab weekly guide for the clock test.
     await page.locator('#total-add-row').evaluate(button => button.click());
-    await page.locator('[data-calculator-guide="weekly_patterns"]').evaluate(link => link.click());
+    // Keep this referrer check on the page with the installed test clock.
+    await page.goto(origin + '/blog/why-weekly-drinking-patterns-matter.html', { referer: page.url() });
     await page.waitForURL(origin + '/blog/why-weekly-drinking-patterns-matter.html');
     await wait(() => views().length === 2);
     assert.deepEqual(views().map(e => e.properties.arrival_source), ['google', 'internal']);

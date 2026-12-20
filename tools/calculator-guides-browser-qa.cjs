@@ -94,7 +94,10 @@ const fieldWords = {
           assert.equal(new URL(page.url()).pathname, prefix + 'blog/what-counts-as-a-drink-alcohol-units.html');
           await page.goto(origin + path);
           await page.locator('#total-add-row').click();
+          const weeklyPopup = page.waitForEvent('popup');
           await page.locator('[data-calculator-guide="weekly_patterns"]').click();
+          page = await weeklyPopup;
+          await page.waitForLoadState();
           assert.equal(new URL(page.url()).pathname, prefix + 'blog/why-weekly-drinking-patterns-matter.html');
           const beforeJump = actions();
           await page.locator('.guide-jump').click();
@@ -223,7 +226,7 @@ const fieldWords = {
             assert.equal(await input.getAttribute('aria-describedby'), null);
             assert.equal(await status.textContent(), '');
             if (name === 'quantity') {
-              const whole = await checkError(name, '1.5', word);
+              const whole = await checkError(name, '1.5', /500\s*ml.*250\s*ml.*1/i);
               assert.notEqual(whole, below);
               await checkError(name, '0', word);
             }

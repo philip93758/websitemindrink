@@ -7,7 +7,7 @@
     <meta name="robots" content="index, follow">
     <title>Calculateur d'unités d'alcool | Mindrink</title>
     <link rel="preload" href="/styles.css?v=calculator-20261220" as="style">
-    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261220b" as="script">
+    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261220c" as="script">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicons/favicon-256x256.png">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#ffffff">
@@ -146,7 +146,7 @@
                     </div>
 
                     <div id="total-totals" class="total-totals" hidden>
-                        <p class="next-drink">Pour une autre boisson, <button type="button" id="edit-drink">modifiez les valeurs ci-dessus</button>.</p>
+                        <p class="next-drink">Pour une autre boisson, <button type="button" id="edit-drink">modifiez les valeurs ci-dessus<span aria-hidden="true">.</span></button></p>
                         <div class="calculator-results total-results">
                             <div class="result-heading">
                                 <h3 class="results-panel-title" id="totals-heading">Votre total</h3>
@@ -194,7 +194,7 @@
                                 </div>
                             </div>
                         </div>
-                        <p class="calculator-guide">La répartition des boissons dans la semaine compte aussi. <a href="/fr/blog/why-weekly-drinking-patterns-matter.html" data-calculator-guide="weekly_patterns">Comprendre les habitudes de consommation sur une semaine</a>.</p>
+                        <p class="calculator-guide">La répartition des boissons dans la semaine compte aussi. <a href="/fr/blog/why-weekly-drinking-patterns-matter.html" data-calculator-guide="weekly_patterns" target="_blank" rel="noopener">Comprendre les habitudes de consommation sur une semaine. <span aria-hidden="true">↗</span><span class="guide-tab-note"> (s’ouvre dans un nouvel onglet)</span></a></p>
                     </div>
 
                     <div class="drink-context">
@@ -318,7 +318,7 @@
         </div>
     </footer>
 
-    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261220b"></script>
+    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261220c"></script>
     <script type="module" src="/scripts/navigation.js?v=20261219"></script>
 
     <script type="module" src="/scripts/analytics.js?v=analytics-20261216"></script>
