@@ -3693,6 +3693,12 @@ body.history-article-page {
 }
 
 @media (min-width: 768px) {
+    /* Reserve both lines before keyboard focus scrolls the button into view.
+       Includes vertical padding, border and the gap above the saved amount. */
+    .total-btn-add {
+        min-height: calc(26px + 2.4rem);
+    }
+
     .selected-results {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
@@ -3769,6 +3775,12 @@ body.history-article-page {
 
     .calculator-field label {
         line-height: 1.3;
+    }
+
+    /* Reserve the full width of Japanese parentheses when wrapping the unit. */
+    .calculator-field label:lang(ja) {
+        text-spacing-trim: space-all;
+        text-wrap: balance;
     }
 
     .calculator-input {

@@ -150,7 +150,7 @@ async function drinks({ page, width, edition, locale, row, shot, fieldWords }) {
   await field('volume').fill('0');
   assert.ok(await add.isDisabled());
   assert.match(await field('volume-error').innerText(), fieldWords[locale][0]);
-  assert.equal(await field('volume').getAttribute('aria-describedby'), 'selected-volume-error');
+  assert.equal(await field('volume').getAttribute('aria-describedby'), 'selected-volume-error volume-hint');
   await add.dispatchEvent('click');
   await checkSaved(1, '13.0');
   assert.equal(await page.locator('#total-rows').innerText(), beer);

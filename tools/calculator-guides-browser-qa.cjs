@@ -1,5 +1,6 @@
 // Local browser regression checks. Every request is fulfilled from this repository
 // or an in-memory analytics stub; no production events or server are used.
+const { checkReadingTab } = require('./reading-tab.cjs');
 const { chromium } = require(process.env.MINDRINK_PLAYWRIGHT_MODULE || 'playwright');
 const assert = require('node:assert/strict');
 const mobileChecks = require('./calculator-mobile-qa.cjs');
@@ -144,8 +145,8 @@ const fieldWords = {
             await page.locator('#selected-volume').fill('213');
             await page.locator('#total-add-row').click();
             if (source === guide) {
-              await page.locator('.serving-return').click();
-              await page.waitForURL(origin + prefix + guide + selector);
+              const back = page.locator('.serving-return');
+              await checkReadingTab(page, back, origin + prefix + guide + selector, () => back.click());
             }
             if (mode === 'normal') {
               if (source === guide) {

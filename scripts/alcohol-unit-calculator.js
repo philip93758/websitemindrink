@@ -520,7 +520,22 @@ function renderSavedDrinks() {
   renderTotalTotals(totals);
 }
 
+// A guide can recreate its initial serving, but not subsequent edits or saved
+// rows. Keep this document alive once the reader starts their own calculation.
+let readingNotice;
+function protectReadingLinks() {
+  if (!readingNotice) return;
+  for (const link of document.querySelectorAll('.serving-return:not([hidden]), #what-are-units p a[href]')) {
+    if (link.target || link.pathname === location.pathname) continue;
+    link.target = '_blank';
+    link.relList.add('noopener');
+    link.append(readingNotice.cloneNode(true));
+  }
+  readingNotice = null;
+}
+
 function updateDraft(updater, syncFields = false) {
+  protectReadingLinks();
   analytics?.trackCalculatorStarted?.();
   calculatorState.protectDraft = true;
   updater(calculatorState.draftDrink);
@@ -547,6 +562,7 @@ function addDraftToTotal() {
   }
 
   calculatorState.protectDraft = false;
+  protectReadingLinks();
   calculatorState.totalRows.push({
     id: generateRowId(),
     ...calculatorState.draftDrink,
@@ -807,6 +823,7 @@ function restoreEditor(event) {
     || EDITOR_FIELDS.some(({ field, id }) => document.getElementById(id).valueAsNumber !== draft[field]);
   if (!restored && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') return;
   calculatorState.protectDraft = true;
+  protectReadingLinks();
   if (picker.value !== 'serving') {
     draft.drinkType = picker.value;
     delete draft.servingLabel;
@@ -866,6 +883,7 @@ function initCalculator() {
     .catch(() => { /* Optional. Keep calculations local when unavailable. */ });
   setupEditorEvents();
   loadServingExample();
+  readingNotice = document.querySelector('.calculator-guide .guide-tab-note');
   window.addEventListener('pageshow', restoreEditor, { once: true });
   setupListEvents();
   setupCTAEvent();

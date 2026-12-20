@@ -1,4 +1,5 @@
 // Real browser journeys with loopback-only requests. Optional report directory is outside public assets.
+const { checkReadingTab } = require('./reading-tab.cjs');
 const { chromium } = require(process.env.MINDRINK_PLAYWRIGHT_MODULE || 'playwright');
 const fs = require('node:fs'),
   path = require('node:path');
@@ -227,17 +228,17 @@ async function run(browser, lang, [width, height]) {
         assert.equal(await abv.inputValue(), '4.5');
         await page.goBack();
       }
-      await act(back);
-      await page.waitForURL(table + hash);
-      assert.ok(
-        await link.evaluate(
-          (e) =>
-            e === document.activeElement &&
-            e.getBoundingClientRect().top >=
-              document.querySelector('header').getBoundingClientRect().bottom &&
-            e.getBoundingClientRect().bottom <= innerHeight,
-        ),
-      );
+      if (i === (lang === 'ja' ? 1 : 2) || (await back.getAttribute('target')) === '_blank') {
+        await checkReadingTab(page, back, table + hash, () => act(back));
+        await page.goBack();
+      } else {
+        await act(back);
+        await page.waitForURL(table + hash);
+        assert.ok(await link.evaluate((e) =>
+          e === document.activeElement &&
+          e.getBoundingClientRect().top >= document.querySelector('header').getBoundingClientRect().bottom &&
+          e.getBoundingClientRect().bottom <= innerHeight));
+      }
       status.examples++;
     }
     if (width === 390) await historyChecks();

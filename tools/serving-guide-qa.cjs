@@ -1,4 +1,5 @@
 // Optional external baseline and paired captures via SERVING_GUIDE_REPORT.
+const { checkReadingTab } = require('./reading-tab.cjs');
 const { chromium } = require(process.env.MINDRINK_PLAYWRIGHT_MODULE || 'playwright');
 const { calculatorSetup, origin } = require('./calculator-qa-context.cjs');
 const { servings, locales } = require('../tests/fixtures/servings.cjs');
@@ -289,11 +290,14 @@ async function adjust(p, lang, entry, mobile, key) {
   if (key) await capture(p, key + '-international');
   await p.fill('#selected-abv', String(abv + 1));
   assert.equal(await number('grams'), rounded(((ml * (abv + 1)) / 100) * 0.789));
-  await hit(p, '.serving-return', mobile);
-  await p.waitForURL(guide(lang) + hash);
-  await p.evaluate(() => document.fonts.ready);
-  const returned = await focused(p, hash);
-  assert.equal(await row.evaluate((e) => e.closest('tr').outerHTML), markup);
+  let returned;
+  await checkReadingTab(p, p.locator('.serving-return'), guide(lang) + hash,
+    () => hit(p, '.serving-return', mobile), async (tab) => {
+      await tab.evaluate(() => document.fonts.ready);
+      returned = await focused(tab, hash);
+      assert.equal(await tab.locator(hash).evaluate((e) => e.closest('tr').outerHTML), markup);
+    });
+  await p.goBack();
   return { hash, table, returned };
 }
 async function candidate(p, lang, key, mode, mobile, data, info) {

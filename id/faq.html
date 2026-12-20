@@ -111,7 +111,7 @@
         }
     </script>
     <link rel="stylesheet" href="/styles.css">
-    <link rel="stylesheet" href="/assets/reading-paths.css?v=20261219">
+    <link rel="stylesheet" href="/assets/reading-paths.css?v=20261220">
 </head>
 <body>
     <!-- Sticky Header -->
@@ -170,31 +170,31 @@
             </a>
             <h2>Menggunakan Mindrink</h2>
             <div class="faq-questions">
-                <details class="feature">
+                <details class="feature" id="cloud-storage">
                     <summary>Apakah riwayat konsumsi saya disimpan di cloud?</summary>
                     <p class="feature-text">Riwayat konsumsi alkoholmu tetap tersimpan di perangkatmu. Jika kamu mengekspor cadangan, kamu bisa memilih sendiri tempat menyimpannya. Secara default, Mindrink mengumpulkan data penggunaan aplikasi dalam jumlah terbatas. Kamu bisa menonaktifkan pengumpulan data penggunaan ini di menu Data Management (pengelolaan data). <a href="/id/privacy.html" class="footer-link">Kebijakan privasi</a> kami menjelaskan cara kami menganalisis penggunaan aplikasi dan menangani laporan aplikasi yang berhenti tiba-tiba secara terpisah.</p>
                 </details>
-                <details class="feature">
+                <details class="feature" id="private-tracking">
                     <summary>Apakah saya bisa mencatat konsumsi alkohol secara privat?</summary>
                     <p class="feature-text">Ya. Dengan Mindrink, kamu bisa mencatat minuman beralkohol di iPhone atau Android tanpa membuat akun. Catatan minumanmu tetap tersimpan di perangkatmu.</p>
                     <p class="feature-text"><a href="/id/private-alcohol-tracking.html" class="footer-link">Catatan pribadi tanpa akun</a></p>
                 </details>
-                <details class="feature">
+                <details class="feature" id="limits">
                     <summary>Seberapa akurat batasannya?</summary>
                     <p class="feature-text">Di pengaturan profil, pilih salah satu dari tiga tingkat panduan untuk menentukan batas mingguan. Kamu tidak bisa memasukkan angka sendiri. Target hari tanpa alkohol terpisah. Batasan didasarkan pada pedoman kesehatan publik dan disederhanakan agar jelas. Ini adalah rekomendasi umum, bukan resep pribadi. Setiap tubuh dan situasi berbeda. Untuk penjelasan lebih rinci, lihat <a href="/id/methodology.html" class="footer-link">metodologi</a> kami.</p>
                 </details>
-                <details class="feature">
+                <details class="feature" id="diary-recovery">
                     <summary>Bagaimana cara memindahkan, memulihkan, atau menghapus catatan saya?</summary>
                     <p class="feature-text">Untuk memindahkan catatanmu, ekspor cadangan Mindrink dari ponsel lama lalu impor file itu di ponsel baru. <a href="/id/private-alcohol-tracking.html#transfer-diary" class="footer-link">Lihat langkah-langkah memindahkan catatan ke ponsel baru</a></p>
                     <p class="feature-text">Jika ponsel hilang, impor cadangan yang tersimpan di tempat lain untuk memulihkan catatan di dalamnya. Tanpa ponsel lama atau cadangan, Mindrink tidak bisa memulihkan catatanmu. File CSV digunakan untuk analisis, bukan untuk memulihkan data.</p>
                     <p class="feature-text">Untuk menghapus data, gunakan opsi Delete All Data di aplikasi atau uninstall aplikasi untuk menghapus semua data lokal.</p>
                     <p class="feature-text">Beralih dari DrinkControl? Lihat cara <a href="/id/import-drinkcontrol-to-mindrink.html">mengimpor diari ke Mindrink</a>.</p>
                 </details>
-                <details class="feature">
+                <details class="feature" id="drinking-goals">
                     <summary>Apakah Mindrink menyarankan saya berhenti minum?</summary>
                     <p class="feature-text">Tidak. Mindrink dirancang untuk kesadaran dan keseimbangan, bukan pantang alkohol. Kami percaya berhenti total tidak selalu menjadi jawabannya—kesadaran, pelacakan, dan kebiasaan kecil bisa membawa perubahan. Transparansi memberi kendali, dan kendali memberi kebebasan. Baca selengkapnya soal <a href="/id/blog/am-i-drinking-too-much-without-judgment.html" class="footer-link">merefleksikan kebiasaan minummu</a>.</p>
                 </details>
-                <details class="feature">
+                <details class="feature" id="drink-types">
                     <summary>Apakah Mindrink bisa digunakan untuk semua jenis minuman?</summary>
                     <p class="feature-text">Ya. Mindrink menghitung unit berdasarkan volume dan ABV (kadar alkohol), jadi bisa untuk bir, anggur, minuman keras, koktail, dan minuman beralkohol lainnya. Kamu hanya perlu memasukkan volume dan persentase alkohol. Lihat <a href="/id/blog/what-counts-as-a-drink-alcohol-units.html" class="footer-link">panduan kami tentang apa yang dihitung sebagai satu gelas</a> untuk contoh.</p>
                 </details>
@@ -246,6 +246,7 @@
         </div>
     </footer>
 
+    <script type="module" src="/scripts/reading-continuity.js?v=20261220"></script>
     <script type="module" src="/scripts/navigation.js?v=20261219"></script>
     <script type="module" src="/scripts/analytics.js?v=analytics-20261216"></script>
 </body>

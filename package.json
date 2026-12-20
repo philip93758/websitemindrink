@@ -25,6 +25,7 @@
     "test:calculator-continuity": "node tools/calculator-continuity-qa.cjs",
     "test:calculator-discovery": "node tools/calculator-discovery-qa.cjs",
     "test:reading-paths": "node tools/reading-paths-qa.cjs",
+    "test:reading-continuity": "node tools/reading-continuity-qa.cjs",
     "test:example-week": "node tools/example-week-qa.cjs",
     "test:history-navigation": "node tools/history-navigation.mjs && node tools/history-navigation-qa.cjs",
     "test:calculator-examples": "node tools/calculator-examples-qa.cjs",

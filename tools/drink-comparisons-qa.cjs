@@ -1,3 +1,4 @@
+const { checkReadingTab } = require('./reading-tab.cjs');
 const fs = require('node:fs'),
   path = require('node:path'),
   assert = require('node:assert/strict');
@@ -227,18 +228,9 @@ async function run(b, lang, [width, height]) {
       }
       assert.equal(p.url(), calc + hash);
       assert.equal(await back.evaluate((a) => a.href), url + hash);
-      await act(back);
-      await p.waitForURL(url + hash);
-      assert.ok(
-        await link.evaluate(
-          (a) =>
-            a === document.activeElement &&
-            a.getBoundingClientRect().top >=
-              document.querySelector('header').getBoundingClientRect().bottom &&
-            a.getBoundingClientRect().bottom <= innerHeight &&
-            parseFloat(getComputedStyle(a).outlineWidth) >= 2,
-        ),
-      );
+      await checkReadingTab(p, back, url + hash, () => act(back), async (tab) => {
+        assert.ok(await tab.locator(hash).evaluate((a) => parseFloat(getComputedStyle(a).outlineWidth) >= 2));
+      });
       result.journeys++;
     } catch (e) {
       failures.push([key, i, e.stack.slice(0, 600)]);
@@ -301,9 +293,10 @@ async function controls(b, lang, url, calc, result) {
       await tab.evaluate(() => {
         window.__testRestored = true;
       });
-      await tab.locator('.serving-return').click();
-      await tab.waitForURL(url + hash);
-      assert.ok(await tab.locator(hash).evaluate((e) => e === document.activeElement));
+      const back = tab.locator('.serving-return');
+      await checkReadingTab(tab, back, url + hash, () => back.click());
+      // Separately exercise native same-tab history after an independent navigation.
+      await tab.goto(url + hash);
       await tab.goBack();
       const restored = await tab.evaluate(() => !!window.__testRestored);
       result.restored.push(restored);

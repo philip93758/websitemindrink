@@ -118,7 +118,7 @@
         }
     </script>
     <link rel="stylesheet" href="/styles.css?v=qa-20260913a">
-    <link rel="stylesheet" href="/assets/reading-paths.css?v=20261219">
+    <link rel="stylesheet" href="/assets/reading-paths.css?v=20261220">
 </head>
 <body>
     <!-- Sticky Header -->
@@ -177,31 +177,31 @@
             </a>
             <h2>Usare Mindrink</h2>
             <div class="faq-questions">
-                <details class="feature">
+                <details class="feature" id="cloud-storage">
                     <summary>I miei dati sulle consumazioni sono archiviati nel cloud?</summary>
                     <p class="feature-text">Il tuo storico del consumo di alcol rimane sul tuo dispositivo. Se esporti un backup, scegli tu dove salvarlo. Per impostazione predefinita, Mindrink raccoglie una quantità limitata di dati sull’uso dell’app. Puoi disattivare questa raccolta in «Gestione dati». La nostra <a href="/it/privacy.html" class="footer-link">informativa sulla privacy</a> spiega come analizziamo l’uso dell’app e come vengono segnalati separatamente gli arresti anomali.</p>
                 </details>
-                <details class="feature">
+                <details class="feature" id="private-tracking">
                     <summary>Posso tenere un registro privato del mio consumo di alcol?</summary>
                     <p class="feature-text">Sì. Con Mindrink puoi registrare quello che bevi su iPhone o Android senza creare un account. Le registrazioni di ciò che bevi rimangono sul tuo dispositivo.</p>
                     <p class="feature-text"><a href="/it/private-alcohol-tracking.html" class="footer-link">Diario privato senza account</a></p>
                 </details>
-                <details class="feature">
+                <details class="feature" id="limits">
                     <summary>Quanto sono affidabili i limiti mostrati?</summary>
                     <p class="feature-text">In Impostazioni → Profilo e limiti, scegli Rigoroso, Equilibrato o Flessibile. Il limite settimanale dipende da questa scelta. Non puoi inserire un valore personalizzato. Gli obiettivi per i giorni senza alcol sono separati. I limiti si basano su linee guida di salute pubblica, semplificate per chiarezza. Sono indicazioni generali, non prescrizioni personali. Ogni corpo e ogni situazione sono diversi. Per una spiegazione dettagliata, consulta la nostra <a href="/it/methodology.html" class="footer-link">metodologia</a>.</p>
                 </details>
-                <details class="feature">
+                <details class="feature" id="diary-recovery">
                     <summary>Come posso trasferire, recuperare o eliminare il diario?</summary>
                     <p class="feature-text">Per trasferire il diario, esporta un backup di Mindrink dal vecchio telefono e importalo su quello nuovo. <a href="/it/private-alcohol-tracking.html#transfer-diary" class="footer-link">Come trasferire il diario passo per passo</a></p>
                     <p class="feature-text">Se hai perso il telefono, importa un backup salvato altrove per recuperare le voci che contiene. Senza telefono né backup, Mindrink non può recuperare il diario. Il CSV serve per analizzare i dati, non per ripristinarli.</p>
                     <p class="feature-text">Per eliminare i dati, usa l'opzione Elimina dati nell'app o disinstalla l'app per cancellare tutti i dati locali.</p>
                     <p class="feature-text">Provieni da DrinkControl? Scopri come <a href="/it/import-drinkcontrol-to-mindrink.html">importare il diario in Mindrink</a>.</p>
                 </details>
-                <details class="feature">
+                <details class="feature" id="drinking-goals">
                     <summary>Mindrink mi sta consigliando di smettere di bere?</summary>
                     <p class="feature-text">No. Mindrink è progettato per la consapevolezza e l'equilibrio, non per l'astinenza. Crediamo che l'astinenza totale non sia sempre la risposta — la consapevolezza, il monitoraggio e le piccole abitudini possono fare la differenza. La trasparenza porta controllo, e il controllo porta libertà. Scopri di più su come <a href="/it/blog/am-i-drinking-too-much-without-judgment.html" class="footer-link">riflettere sulle tue abitudini</a>.</p>
                 </details>
-                <details class="feature">
+                <details class="feature" id="drink-types">
                     <summary>Mindrink funziona per tutti i tipi di bevande?</summary>
                     <p class="feature-text">Sì. Mindrink calcola le unità in base al volume e alla gradazione alcolica (ABV), quindi funziona per birra, vino, superalcolici, cocktail e qualsiasi altra bevanda alcolica. Basta inserire il volume e la percentuale di alcol. Consulta la nostra <a href="/it/blog/what-counts-as-a-drink-alcohol-units.html" class="footer-link">guida su cosa conta come un drink</a> per degli esempi.</p>
                 </details>
@@ -253,6 +253,7 @@
         </div>
     </footer>
 
+    <script type="module" src="/scripts/reading-continuity.js?v=20261220"></script>
     <script type="module" src="/scripts/navigation.js?v=20261219"></script>
     <script type="module" src="/scripts/analytics.js?v=analytics-20261216"></script>
 </body>

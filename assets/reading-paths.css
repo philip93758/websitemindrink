@@ -23,6 +23,10 @@
     text-underline-offset: 3px;
     font-weight: 600;
 }
+.faq-questions details[id] {
+    scroll-margin-top: 88px;
+}
+
 .answer-next,
 .discover-shortcuts a,
 .faq-questions summary {

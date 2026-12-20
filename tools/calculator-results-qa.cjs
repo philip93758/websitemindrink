@@ -1,4 +1,5 @@
 // Run from the repository after npm run build. Optional captures go outside the site.
+const { checkReadingTab } = require('./reading-tab.cjs');
 const { chromium } = require(process.env.MINDRINK_PLAYWRIGHT_MODULE || 'playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs'),
@@ -232,8 +233,7 @@ async function run(setup, lang, [width, height], mode) {
           .first()
           .evaluate((e) => e === document.activeElement),
       );
-      await act('.serving-return');
-      await p.waitForURL(base + hash);
+      await checkReadingTab(p, l('.serving-return'), base + hash, () => act('.serving-return'));
       return;
     }
     await open();

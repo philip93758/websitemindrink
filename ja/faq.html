@@ -118,7 +118,7 @@
         }
     </script>
     <link rel="stylesheet" href="/styles.css">
-    <link rel="stylesheet" href="/assets/reading-paths.css?v=20261219">
+    <link rel="stylesheet" href="/assets/reading-paths.css?v=20261220">
 </head>
 <body>
     <!-- Sticky Header -->
@@ -177,31 +177,31 @@
             </a>
             <h2>Mindrinkの使い方</h2>
             <div class="faq-questions">
-                <details class="feature">
+                <details class="feature" id="cloud-storage">
                     <summary>飲酒データはクラウドに保存されますか？</summary>
                     <p class="feature-text">飲酒記録はお使いの端末に保存されます。バックアップをエクスポートする場合は、保存先を自分で選べます。Mindrinkは初期設定で、アプリの利用状況に関する限られたデータを収集します。利用状況のデータ収集は「データ管理」でオフにできます。利用状況データの収集と、これとは別に行われるクラッシュ報告については、<a href="/ja/privacy.html" class="footer-link">プライバシーポリシー</a>をご覧ください。</p>
                 </details>
-                <details class="feature">
+                <details class="feature" id="private-tracking">
                     <summary>飲酒記録を非公開でつけられますか？</summary>
                     <p class="feature-text">はい。Mindrinkなら、アカウントを作らずにiPhoneやAndroidで飲酒を記録できます。記録はお使いの端末に保存されます。</p>
                     <p class="feature-text"><a href="/ja/private-alcohol-tracking.html" class="footer-link">アカウントなしで非公開の記録をつける</a></p>
                 </details>
-                <details class="feature">
+                <details class="feature" id="limits">
                     <summary>表示される上限値はどのくらい正確ですか？</summary>
                     <p class="feature-text">「設定」→「プロフィールと目安」で「厳しめ」「バランス」「ゆるやか」から選びます。選択に応じて週の目安が決まり、数値を直接入力することはできません。休肝日の目標は別です。上限値は公衆衛生ガイドラインに基づき、わかりやすく簡略化したものです。一般的な目安であり、個人に合わせたアドバイスではありません。体質や状況は人それぞれ異なります。詳しくは<a href="/ja/methodology.html" class="footer-link">算出方法</a>のページをご覧ください。</p>
                 </details>
-                <details class="feature">
+                <details class="feature" id="diary-recovery">
                     <summary>記録を移行、復元、削除するには？</summary>
                     <p class="feature-text">機種変更の際は、古い端末でMindrinkのバックアップを書き出し、新しい端末で読み込みます。 <a href="/ja/private-alcohol-tracking.html#transfer-diary" class="footer-link">新しい端末に記録を移す手順</a></p>
                     <p class="feature-text">端末を紛失した場合も、別の場所に保存したバックアップを読み込めば、その中の記録を復元できます。端末もバックアップもない場合、Mindrinkでは記録を復元できません。CSVは分析用で、復元には使えません。</p>
                     <p class="feature-text">データを削除するには、アプリ内の「データを削除」をタップするか、アプリをアンインストールしてすべてのローカルデータを消去してください。</p>
                     <p class="feature-text">DrinkControlから移行する場合は、<a href="/ja/import-drinkcontrol-to-mindrink.html">日記をMindrinkにインポートする方法</a>をご確認ください。</p>
                 </details>
-                <details class="feature">
+                <details class="feature" id="drinking-goals">
                     <summary>Mindrinkはお酒をやめることを勧めていますか？</summary>
                     <p class="feature-text">いいえ。Mindrinkは気づきとバランスを大切にしたアプリであり、禁酒を勧めるものではありません。完全にお酒をやめることが唯一の答えではないと考えています。気づき、記録、小さな習慣の積み重ねが、大きな変化につながります。自分の飲酒量が見えることでコントロールしやすくなり、それが自由な選択につながります。<a href="/ja/blog/am-i-drinking-too-much-without-judgment.html" class="footer-link">自分の習慣を振り返る方法</a>もご覧ください。</p>
                 </details>
-                <details class="feature">
+                <details class="feature" id="drink-types">
                     <summary>Mindrinkはすべての種類のお酒に対応していますか？</summary>
                     <p class="feature-text">はい。Mindrinkは容量とアルコール度数（ABV）に基づいて計算するため、ビール、ワイン、日本酒、焼酎、ハイボール、カクテルなど、あらゆるアルコール飲料に対応しています。容量とアルコール度数を入力するだけです。具体的な例は<a href="/ja/blog/what-counts-as-a-drink-alcohol-units.html" class="footer-link">「1杯とは何か」のガイド</a>をご覧ください。</p>
                 </details>
@@ -253,6 +253,7 @@
         </div>
     </footer>
 
+    <script type="module" src="/scripts/reading-continuity.js?v=20261220"></script>
     <script type="module" src="/scripts/navigation.js?v=20261219"></script>
     <script type="module" src="/scripts/analytics.js?v=analytics-20261216"></script>
 </body>
