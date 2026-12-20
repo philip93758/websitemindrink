@@ -91,7 +91,9 @@ async function journey(page, edition) {
         const error = field(name + '-error');
         const bad = names.includes(name);
         assert.equal(await field(name).getAttribute('aria-invalid'), bad ? 'true' : null);
-        assert.equal(await field(name).getAttribute('aria-describedby'), bad ? 'selected-' + name + '-error' : null);
+        const description = bad ? ['selected-' + name + '-error'] : [];
+        if (name === 'volume') description.push('volume-hint');
+        assert.equal(await field(name).getAttribute('aria-describedby'), description.join(' ') || null);
         assert.equal(await error.isVisible(), bad);
         if (bad) messages.push(await error.textContent());
       }

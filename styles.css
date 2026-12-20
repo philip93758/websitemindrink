@@ -1629,6 +1629,17 @@ body.answer-page main {
     background-color: var(--white);
 }
 
+.volume-hint {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 5px;
+    margin-top: -6px;
+    color: #261f19;
+    font-size: max(14px, 0.875rem);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
 .selected-results {
     background-color: rgba(244, 162, 97, 0.12);
 }

@@ -7,8 +7,8 @@
     <meta name="keywords" content="UK alcohol unit calculator, UK units, pints, wine, spirits">
     <meta name="robots" content="index, follow">
     <title>UK Alcohol Unit Calculator | Mindrink</title>
-    <link rel="preload" href="/styles.css?v=calculator-20261220" as="style">
-    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261220d" as="script">
+    <link rel="preload" href="/styles.css?v=calculator-20261220e" as="style">
+    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261220e" as="script">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicons/favicon-256x256.png">
     <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicons/favicon-512x512.png">
     <link rel="apple-touch-icon" sizes="1024x1024" href="/assets/favicons/apple-touch-icon.png">
@@ -38,7 +38,7 @@
     <meta name="twitter:description" content="Calculate UK alcohol units from drink size and ABV. Compare pints, glasses of wine and spirits, and add drinks to see your total.">
     <meta name="twitter:image" content="https://mindrink.me/assets/app-mindrink-way-social.jpg">
     <meta name="twitter:image:alt" content="Mindrink Alcohol Unit Calculator">
-    <link rel="stylesheet" href="/styles.css?v=calculator-20261220">
+    <link rel="stylesheet" href="/styles.css?v=calculator-20261220e">
     <script defer>
         if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
             location.replace('https:' + window.location.href.substring(window.location.protocol.length));
@@ -108,7 +108,7 @@
                             </div>
                             <div class="calculator-field">
                                 <label for="selected-volume">Volume (mL)</label>
-                                <input type="number" id="selected-volume" class="calculator-input" inputmode="decimal" min="0" max="5000" step="any" value="568">
+                                <input type="number" id="selected-volume" aria-describedby="volume-hint" class="calculator-input" inputmode="decimal" min="0" max="5000" step="any" value="568">
                             </div>
                             <div class="calculator-field">
                                 <label for="selected-abv">Alcohol strength (ABV %)</label>
@@ -120,6 +120,10 @@
                             </div>
                         </div>
 
+                        <div class="volume-hint" id="volume-hint">
+                            <span>70 cL = 700 mL</span>
+                            <span>· 0.5 L = 500 mL</span>
+                        </div>
                         <p id="selected-calculator-status" class="calculator-status" role="status" aria-atomic="true"></p>
 
                         <div class="calculator-results selected-results">
@@ -432,7 +436,7 @@
     </footer>
 
     <!-- Calculator Script (ES Module) -->
-    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261220d"></script>
+    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261220e"></script>
 
     <script type="module" src="/scripts/navigation.js?v=20261219"></script>
 

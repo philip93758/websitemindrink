@@ -201,7 +201,8 @@ const fieldWords = {
             const message = page.locator(`#selected-${name}-error`);
             assert.ok(await add.isDisabled());
             assert.equal(await input.getAttribute('aria-invalid'), 'true');
-            assert.equal(await input.getAttribute('aria-describedby'), `selected-${name}-error`);
+            assert.equal(await input.getAttribute('aria-describedby'),
+              name === 'volume' ? 'selected-volume-error volume-hint' : 'selected-' + name + '-error');
             assert.ok(await message.isVisible());
             const text = await message.innerText();
             assert.match(text, word);
@@ -226,7 +227,7 @@ const fieldWords = {
             await input.fill(max);
             assert.ok(await add.isEnabled(), 'upper boundary must be valid');
             assert.equal(await input.getAttribute('aria-invalid'), null);
-            assert.equal(await input.getAttribute('aria-describedby'), null);
+            assert.equal(await input.getAttribute('aria-describedby'), name === 'volume' ? 'volume-hint' : null);
             assert.equal(await status.textContent(), '');
             if (name === 'quantity') {
               const whole = await checkError(name, '1.5', /500\s*ml.*250\s*ml.*1/i);

@@ -6,8 +6,8 @@
     <meta name="description" content="Masukkan volume dan kadar alkohol minuman untuk menghitung gram alkohol murni, lalu bandingkan unit 10 g, unit Inggris, dan minuman standar AS.">
     <meta name="robots" content="index, follow">
     <title>Kalkulator unit alkohol | Mindrink</title>
-    <link rel="preload" href="/styles.css?v=calculator-20261220" as="style">
-    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261220d" as="script">
+    <link rel="preload" href="/styles.css?v=calculator-20261220e" as="style">
+    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261220e" as="script">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicons/favicon-256x256.png">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#ffffff">
@@ -27,7 +27,7 @@
     <link rel="alternate" hreflang="it" href="https://mindrink.me/it/alcohol-unit-calculator/">
     <link rel="alternate" hreflang="ja" href="https://mindrink.me/ja/alcohol-unit-calculator/">
     <link rel="alternate" hreflang="x-default" href="https://mindrink.me/alcohol-unit-calculator/">
-    <link rel="stylesheet" href="/styles.css?v=calculator-20261220">
+    <link rel="stylesheet" href="/styles.css?v=calculator-20261220e">
     <script defer>
         if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
             location.replace('https:' + window.location.href.substring(window.location.protocol.length));
@@ -96,7 +96,7 @@
                             </div>
                             <div class="calculator-field">
                                 <label for="selected-volume">Volume (ml)</label>
-                                <input type="number" id="selected-volume" class="calculator-input" inputmode="decimal" min="0" max="5000" step="any" value="500">
+                                <input type="number" id="selected-volume" aria-describedby="volume-hint" class="calculator-input" inputmode="decimal" min="0" max="5000" step="any" value="500">
                             </div>
                             <div class="calculator-field">
                                 <label for="selected-abv">Kadar alkohol (% ABV)</label>
@@ -108,6 +108,10 @@
                             </div>
                         </div>
 
+                        <div class="volume-hint" id="volume-hint">
+                            <span>70 cL = 700 mL</span>
+                            <span>· 0,5 L = 500 mL</span>
+                        </div>
                         <p id="selected-calculator-status" class="calculator-status" role="status" aria-atomic="true"></p>
 
                         <div class="calculator-results selected-results">
@@ -312,7 +316,7 @@
         </div>
     </footer>
 
-    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261220d"></script>
+    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261220e"></script>
     <script type="module" src="/scripts/navigation.js?v=20261219"></script>
 
     <script type="module" src="/scripts/analytics.js?v=analytics-20261216"></script>

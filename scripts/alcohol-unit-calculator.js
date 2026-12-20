@@ -309,12 +309,13 @@ function renderValidation(issues) {
     error.hidden = !message;
     if (message) {
       input.setAttribute('aria-invalid', 'true');
-      input.setAttribute('aria-describedby', error.id);
       messages.push(message);
     } else {
       input.removeAttribute('aria-invalid');
-      input.removeAttribute('aria-describedby');
     }
+    const description = [message && error.id, field === 'volumeMl' && 'volume-hint'].filter(Boolean).join(' ');
+    if (description) input.setAttribute('aria-describedby', description);
+    else input.removeAttribute('aria-describedby');
   }
 
   const status = document.getElementById('selected-calculator-status');

@@ -8,6 +8,19 @@ const locales = ['en', 'de', 'fr', 'es', 'pt', 'id', 'it', 'ja'];
 
 for (const locale of [...locales, 'en-gb']) {
   const prefix = locale.startsWith('en') ? '/' : `/${locale}/`;
+  test(locale + ': the volume hint is localized and present without JavaScript', () => {
+    const html = read((locale === 'en' ? '' : locale + '/') + 'alcohol-unit-calculator/index.html');
+    assert.match(html, /<input [^>]*id="selected-volume"[^>]*aria-describedby="volume-hint"/);
+    const hints = [...html.matchAll(/<div [^>]*id="volume-hint">([^]*?)<\/div>/g)];
+    assert.equal(hints.length, 1);
+    const cl = ['fr', 'es', 'it', 'pt'].includes(locale) ? 75 : 70;
+    const half = ['en', 'en-gb', 'ja'].includes(locale) ? '0.5' : '0,5';
+    const text = hints[0][1].replace(/<[^>]+>/g, '').trim().replace(/\s+/g, ' ');
+    assert.equal(text, cl + ' cL = ' + cl * 10 + ' mL · ' + half + ' L = 500 mL');
+    assert.ok(hints[0].index > html.indexOf('id="selected-quantity"'));
+    assert.ok(hints[0].index < html.indexOf('id="selected-calculator-status"'));
+  });
+
   test(`${locale}: guides stay beside the matching results and link to local articles`, () => {
     const calculator = locale === 'en-gb' ? 'en-gb/' : prefix.slice(1);
     const html = read(calculator + 'alcohol-unit-calculator/index.html');
