@@ -37,6 +37,33 @@ async function serveFiles(context, missing) {
   });
 }
 
+async function checkCalculatorGuides(page, locale) {
+  const calculator = page.url();
+  const path = '/' + locale + '/blog/';
+  const serving = path + 'what-counts-as-a-drink-alcohol-units.html';
+  const [article] = await Promise.all([
+    page.waitForEvent('popup', { timeout: 8000 }),
+    page.locator('main a[href="' + serving + '"]').click(),
+  ]);
+  try {
+    await article.waitForLoadState();
+    assert.equal(article.url(), origin + serving);
+    assert.equal(await article.locator('html').getAttribute('lang'), locale);
+    assert.equal(await article.evaluate(() => window.opener), null);
+    assert.equal(page.url(), calculator);
+  } finally {
+    await article.close();
+    await page.bringToFront();
+  }
+  await page.goto(calculator);
+  await page.locator('#total-add-row').click();
+  const weekly = path + 'why-weekly-drinking-patterns-matter.html';
+  await page.locator('main a[href="' + weekly + '"]').click();
+  assert.equal(page.url(), origin + weekly);
+  assert.equal(await page.locator('html').getAttribute('lang'), locale);
+  await page.goto(calculator);
+}
+
 async function checkNativeHomepageZoom() {
   // Native tab zoom needs a disposable profile and a permission-free extension.
   const extension = mkdtempSync(join(tmpdir(), 'homepage-zoom-qa-'));
@@ -422,13 +449,7 @@ async function checkNativeHomepageZoom() {
           await page.screenshot({path:join(process.env.MINDRINK_QA_SCREENSHOT_DIR, `calculator-${width}.png`), fullPage:true});
         }
         assert.equal(await page.locator('.answer-cta a').getAttribute('href'), '/it/');
-        for (const slug of ['what-counts-as-a-drink-alcohol-units.html','why-weekly-drinking-patterns-matter.html']) {
-          if (slug.startsWith('why-')) await page.locator('#total-add-row').click();
-          await page.locator(`main a[href="/it/blog/${slug}"]`).click();
-          assert.equal(new URL(page.url()).pathname, `/it/blog/${slug}`);
-          assert.equal(await page.locator('html').getAttribute('lang'), 'it');
-          await page.goto(origin+'/it/alcohol-unit-calculator/');
-        }
+        await checkCalculatorGuides(page, 'it');
       });
       for (const path of ['methodology.html','alcohol-units.html','blog/what-counts-as-a-drink-alcohol-units.html']) {
         await check(`it/${path}/${width}: source links and page reflow`, async () => {
@@ -508,13 +529,7 @@ async function checkNativeHomepageZoom() {
           await page.screenshot({path:join(process.env.MINDRINK_QA_SCREENSHOT_DIR, `ja-calculator-${width}.png`),fullPage:true});
         }
         assert.equal(await page.locator('.answer-cta a').getAttribute('href'), '/ja/');
-        for (const slug of ['what-counts-as-a-drink-alcohol-units.html','why-weekly-drinking-patterns-matter.html']) {
-          if (slug.startsWith('why-')) await page.locator('#total-add-row').click();
-          await page.locator(`main a[href="/ja/blog/${slug}"]`).click();
-          assert.equal(new URL(page.url()).pathname, `/ja/blog/${slug}`);
-          assert.equal(await page.locator('html').getAttribute('lang'), 'ja');
-          await page.goto(origin+'/ja/alcohol-unit-calculator/');
-        }
+        await checkCalculatorGuides(page, 'ja');
       });
       for (const path of ['methodology.html','alcohol-units.html','blog/what-counts-as-a-drink-alcohol-units.html']) {
         await check(`ja/${path}/${width}: official references, localized calculator link and text reflow`, async () => {
