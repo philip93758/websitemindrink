@@ -92,3 +92,73 @@ table.serving-table {
     .serving-table thead th { font-size: .75rem; }
     .serving-table tbody th span, .serving-table a { font-size: .8125rem; }
 }
+
+/* Serving guides share the calculator's table styles. Keep the compact
+   opening and long translated labels local to the guide pages. */
+.serving-guide .answer-hero { padding-block: 30px 16px; }
+.serving-guide .answer-content { padding-top: 16px; }
+.serving-guide .breadcrumb { margin-bottom: 10px; }
+.serving-guide .answer-hero h1 {
+    font-size: clamp(1.65rem, 4vw, 2.4rem);
+    line-height: 1.17;
+    text-wrap: balance;
+}
+.serving-guide :is(h1, h2, .answer-block p) {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+.serving-guide #drink-examples {
+    margin-bottom: 6px;
+    font-size: 1.28rem;
+}
+.serving-guide .serving-lead {
+    font-size: 1rem;
+    line-height: 1.45;
+    margin: 0;
+    color: #253c44;
+}
+.serving-guide .serving-help { margin-top: 0; }
+.serving-compare, .serving-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    max-width: 100%;
+    color: #195d63;
+    font-size: .92rem;
+    font-weight: 600;
+    line-height: 1.32;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+.serving-back { margin-top: 10px; }
+.serving-guide :is(#short-answer, #conversion, #explanation, #unit-definitions, .serving-compare, .serving-back) {
+    scroll-margin-top: 88px;
+}
+.serving-guide :is(.serving-compare, .serving-back, #unit-definitions):focus {
+    outline: 2px solid #166460;
+    outline-offset: 3px;
+}
+.serving-guide .serving-table a {
+    min-width: clamp(55px, 4.6rem, 78px);
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.serving-guide .serving-table thead th { text-wrap: balance; }
+.serving-guide .serving-table tr > :first-child { width: 43%; }
+
+@media (max-width: 600px) {
+    body.serving-guide .answer-hero { padding-block: 20px 14px; }
+    body.serving-guide .answer-content { padding-top: 10px; }
+    .serving-guide #short-answer { padding: 16px 14px; }
+}
+@media (max-width: 380px) {
+    .serving-guide .serving-table tr > :first-child { width: 40%; }
+}
+@media (max-width: 350px) {
+    body.serving-guide .answer-hero { padding-block: 14px 10px; }
+    .serving-guide .breadcrumb { margin-bottom: 6px; }
+    .serving-guide #short-answer { padding-top: 12px; }
+    .serving-guide #drink-examples { font-size: 1.15rem; }
+}

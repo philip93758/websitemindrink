@@ -15,6 +15,8 @@ const normalized = text => text.replace(/\s+/g, ' ').trim();
 const stableMetadata = tags => tags.map(tag => tag
   .replace(/(\/styles\.css)\?[^" ]+/g, '$1')
   .replace(/(<meta property="article:modified_time" content=")[^"]+"/, '$1MODIFIED"'));
+// The explanatory paragraph follows the serving lookup on these guides.
+const guideIntro = html => html.match(/<section id="short-answer"[\s\S]*?<\/section>\s*(<section class="answer-block">[\s\S]*?<\/section>)/)[1];
 const paragraphs = html => [...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(match => normalized(match[1]));
 const faqs = html => [...html.matchAll(/<details[^>]*>[\s\S]*?<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>[\s\S]*?<\/details>/g)]
   .map(match => ({ name: match[1], text: match[2] }));
@@ -60,7 +62,7 @@ for (const [locale, copy] of Object.entries(fixture.locales)) {
     for (const path of [methodPath, answerPath, guidePath]) {
       assert.ok(main(read(path)).includes(`href="${calculator}"`), path);
     }
-    const answer = read(answerPath).match(/<section id="short-answer"[\s\S]*?<\/section>/)[0];
+    const answer = guideIntro(read(answerPath));
     assert.equal(answer.split(`href="${calculator}"`).length - 1, 1);
     const methodContext = paragraphs(main(read(methodPath))).find(p => p.includes(`${prefix}blog/what-counts-as-a-drink-alcohol-units.html`));
     assert.equal(methodContext.split(`href="${calculator}"`).length - 1, 1);
@@ -101,7 +103,7 @@ test('French worked examples state the percentage conversion and correct US drin
 test('DE, FR and ID introductory examples name the same quantities and results as their tables', () => {
   for (const locale of ['de', 'fr', 'id']) {
     const html = read(`${locale}/alcohol-units.html`);
-    const intro = html.match(/<section id="short-answer"[\s\S]*?<\/section>/)[0];
+    const intro = guideIntro(html);
     assert.match(intro, /330 ml/);
     assert.match(intro, /250 ml/);
     assert.match(intro, /13\s*%/);
