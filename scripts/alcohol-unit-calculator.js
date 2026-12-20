@@ -46,6 +46,7 @@ const LOCALES = {
     totalEmpty: "No drinks added yet.",
     totalOptional: 'Optional: add the drink above to estimate a total.',
     rounding: 'Totals use unrounded values.',
+    languageNote: 'Other languages open in a new tab. Your calculation stays here.',
     partial: 'Enter the volume you drank. For half of 500 mL, enter 250 mL and quantity 1.',
     rowDetail: '{quantity} x {volume}ml at {abv}%',
     standardUnits: "10 g units",
@@ -67,6 +68,7 @@ const LOCALES = {
     totalEmpty: "Noch keine Getränke hinzugefügt.",
     totalOptional: 'Freiwillig: Füge das Getränk oben hinzu, um eine Gesamtsumme zu schätzen.',
     rounding: 'Die Summe wird vor dem Runden berechnet.',
+    languageNote: 'Andere Sprachen öffnen sich in einem neuen Tab. Deine Berechnung bleibt hier.',
     partial: 'Gib die getrunkene Menge ein. Für die Hälfte von 500 ml: 250 ml und Anzahl 1.',
     rowDetail: '{quantity} x {volume} ml bei {abv}%',
     standardUnits: "10-g-Einheiten",
@@ -88,6 +90,7 @@ const LOCALES = {
     totalEmpty: "Aucune boisson ajoutée pour le moment.",
     totalOptional: 'Facultatif : ajoutez la boisson ci-dessus pour estimer un total.',
     rounding: 'Le total est calculé avant arrondi.',
+    languageNote: 'Les autres langues s’ouvrent dans un nouvel onglet. Votre calcul reste ici.',
     partial: 'Indiquez le volume bu. Pour la moitié de 500 ml, saisissez 250 ml et une quantité de 1.',
     rowDetail: '{quantity} x {volume} ml à {abv}%',
     standardUnits: "Unités de 10 g",
@@ -109,6 +112,7 @@ const LOCALES = {
     totalEmpty: "Aún no has añadido bebidas.",
     totalOptional: 'Voluntario: añade la bebida de arriba para estimar un total.',
     rounding: 'El total se calcula antes de redondear.',
+    languageNote: 'Los demás idiomas se abren en otra pestaña. Tu cálculo se queda aquí.',
     partial: 'Indica el volumen que bebiste. Para la mitad de 500 ml, introduce 250 ml y una cantidad de 1.',
     rowDetail: '{quantity} x {volume} ml al {abv}%',
     standardUnits: "Unidades de 10 g",
@@ -130,6 +134,7 @@ const LOCALES = {
     totalEmpty: "Nenhuma bebida adicionada ainda.",
     totalOptional: 'Voluntário: adicione a bebida acima para estimar um total.',
     rounding: 'O total é calculado antes do arredondamento.',
+    languageNote: 'Outros idiomas abrem em uma nova aba. Seu cálculo fica aqui.',
     partial: 'Indica o volume que bebeste. Para metade de 500 ml, introduz 250 ml e 1 na quantidade.',
     rowDetail: '{quantity} x {volume} ml a {abv}%',
     standardUnits: "Unidades de 10 g",
@@ -151,6 +156,7 @@ const LOCALES = {
     totalEmpty: "Belum ada minuman yang ditambahkan.",
     totalOptional: 'Sukarela: tambahkan minuman di atas untuk memperkirakan total.',
     rounding: 'Total dihitung sebelum pembulatan.',
+    languageNote: 'Bahasa lain terbuka di tab baru. Perhitunganmu tetap di sini.',
     partial: 'Masukkan volume yang diminum. Untuk setengah dari 500 ml, isi volume 250 ml dan jumlah 1.',
     rowDetail: '{quantity} x {volume} ml pada {abv}%',
     standardUnits: "Unit 10 g",
@@ -172,6 +178,7 @@ const LOCALES = {
     totalEmpty: "Nessuna bevanda aggiunta.",
     totalOptional: 'Facoltativo: aggiungi la bevanda sopra per stimare un totale.',
     rounding: 'Il totale si calcola prima di arrotondare.',
+    languageNote: 'Le altre lingue si aprono in una nuova scheda. Il tuo calcolo resta qui.',
     partial: 'Indica il volume bevuto. Per metà di 500 ml, inserisci 250 ml e quantità 1.',
     rowDetail: '{quantity} x {volume} ml al {abv}%',
     standardUnits: "Unità Mindrink (10 g)",
@@ -194,6 +201,7 @@ const LOCALES = {
     totalEmpty: "まだ飲み物が追加されていません。",
     totalOptional: '必要に応じて、上の飲み物を追加すると合計を確認できます。',
     rounding: '合計は四捨五入する前の値で計算します。',
+    languageNote: '別の言語は新しいタブで開きます。計算内容はこのタブに残ります。',
     partial: '飲んだ量を入力してください。500 mlの半分なら、容量は250 ml、数量は1です。',
     rowDetail: '{volume} ml・{abv}% × {quantity}',
     standardUnits: "ドリンク（10 g）",
@@ -810,7 +818,48 @@ function restoreEditor(event) {
   renderDraftResults();
 }
 
+// Keep private inputs in this document. A translated page starts independently.
+function setupLanguageLinks() {
+  const menu = document.querySelector('.language-dropdown');
+  if (!menu) return;
+  const note = document.createElement('small');
+  note.id = 'calculator-language-note';
+  note.textContent = copy.languageNote;
+  note.style.cssText = 'display:block;padding:4px 14px;max-width:16rem;line-height:1.4';
+  const options = menu.querySelector('.language-menu');
+  const summary = menu.querySelector('summary');
+  summary.addEventListener('click', () => {
+    if (menu.open) return;
+    const keep = calculatorState.totalRows.length > 0 || calculatorState.protectDraft;
+    if (keep) options.prepend(note);
+    else note.remove();
+    for (const link of options.querySelectorAll('a:not([aria-current])')) {
+      if (keep) {
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.setAttribute('aria-describedby', note.id);
+      } else {
+        link.removeAttribute('target');
+        link.removeAttribute('rel');
+        link.removeAttribute('aria-describedby');
+      }
+    }
+  });
+  options.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    if (link.hasAttribute('aria-current')) event.preventDefault();
+    // The global navigation closes the menu after the click bubbles.
+    requestAnimationFrame(() => {
+      const button = document.querySelector('.menu-toggle');
+      const control = button.offsetWidth ? button : summary;
+      control.focus({ preventScroll: true });
+    });
+  });
+}
+
 function initCalculator() {
+  setupLanguageLinks();
   import('/scripts/analytics.js?v=analytics-20261216')
     .then(module => { analytics = module; })
     .catch(() => { /* Optional. Keep calculations local when unavailable. */ });

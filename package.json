@@ -22,6 +22,7 @@
     "test:app-comparison": "node tools/app-comparison-qa.cjs",
     "test:visitor": "node tools/visitor-qa.cjs",
     "test:visitor-decisions": "node tools/visitor-decisions-qa.cjs",
+    "test:calculator-continuity": "node tools/calculator-continuity-qa.cjs",
     "test:reading-paths": "node tools/reading-paths-qa.cjs",
     "test:example-week": "node tools/example-week-qa.cjs",
     "test:history-navigation": "node tools/history-navigation.mjs && node tools/history-navigation-qa.cjs",
