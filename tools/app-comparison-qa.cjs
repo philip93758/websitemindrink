@@ -266,6 +266,64 @@ async function onward(p, prefix) {
   assert.ok(state.url.startsWith(prefix + guide));
   return { ...state, previous: start[1] };
 }
+const openings = require('../tests/fixtures/comparison-opening.json');
+async function opening(p, response, lang, r) {
+  assert.equal(response.status(), 200);
+  await settle(p);
+  const raw = await response.text();
+  const [heading, title, description, intro] = openings[lang];
+  const expected = [heading, title, description, intro, title, description, title, description];
+  const meta = await p.evaluate((raw) => {
+    function read(doc) {
+      const one = (selector) => {
+        const nodes = doc.querySelectorAll(selector);
+        if (nodes.length !== 1) throw Error(selector + ': ' + nodes.length);
+        return nodes[0];
+      };
+      const article = [...doc.querySelectorAll('script[type="application/ld+json"]')]
+        .map(e => JSON.parse(e.textContent)).find(x => x['@type'] === 'BlogPosting');
+      one('h1 + p + .guide-jump[href="#app-options"]');
+      return {
+        lang: doc.documentElement.lang,
+        fields: ['h1','title','meta[name="description"]','h1 + p','meta[property="og:title"]',
+          'meta[property="og:description"]','meta[name="twitter:title"]','meta[name="twitter:description"]']
+          .map(s => one(s).content ?? one(s).textContent.trim()),
+        headline: article.headline, summary: article.description,
+        canonical: one('link[rel="canonical"]').getAttribute('href'),
+        locales: [...doc.querySelectorAll('link[hreflang]')].map(e => e.hreflang).sort(),
+      };
+    }
+    return [read(new DOMParser().parseFromString(raw, 'text/html')), read(document)];
+  }, raw);
+  assert.deepEqual(meta[0], meta[1]);
+  const m = meta[0];
+  assert.deepEqual(m.fields, expected);
+  assert.equal(m.lang, lang);
+  assert.equal(m.headline, heading);
+  if (lang === 'de') assert.equal(m.summary, description);
+  assert.equal(m.canonical, r.url.replace(origin, 'https://mindrink.me'));
+  assert.deepEqual(m.locales, [...langs, 'x-default'].sort());
+  r.metadata = true;
+  r.hero = await p.evaluate(() => {
+    const header = document.querySelector('header').getBoundingClientRect().bottom;
+    return ['h1', 'h1 + p', '.guide-jump'].map(s => {
+      const e = document.querySelector(s), b = e.getBoundingClientRect();
+      return { top:b.top, bottom:b.bottom, clearance:b.top-header,
+        fits:b.top >= header-1 && b.bottom <= innerHeight+1 && b.left >= 0 && b.right <= innerWidth &&
+          e.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)) };
+    });
+  });
+  await snap(p, r.key + '-' + r.js + '-opening');
+  if (!r.hero.every(x => x.fits)) failures.push([r.key,r.js,'opening fit',r.hero]);
+  await p.evaluate(() => document.documentElement.style.setProperty('font-size','200%','important'));
+  await settle(p);
+  r.zoom = await p.evaluate(() => [...document.querySelectorAll('html,header *,main *')]
+    .filter(e => e.clientWidth && e.scrollWidth > e.clientWidth+1 && e.getBoundingClientRect().height > 2)
+    .map(e => e.tagName + '.' + e.className));
+  if (r.zoom.length) failures.push([r.key,r.js,'200% overflow',r.zoom]);
+  await p.evaluate(() => document.documentElement.style.removeProperty('font-size'));
+  await settle(p);
+}
 async function run(b, lang, [width, height], js) {
   const prefix = lang === 'en' ? '/' : '/' + lang + '/',
     url = origin + prefix + guide,
@@ -279,15 +337,20 @@ async function run(b, lang, [width, height], js) {
   const shot = js && width === 390 ? key : null;
   let stage = 'overview';
   try {
+    await opening(p, await p.goto(url), lang, r);
+    await keyboard(p, p.locator('.guide-jump'));
+    await checkOverview(p, f);
+    await p.goto('about:blank');
     await p.goto(url);
     if (js) r.layout = await measure(p, key);
+    else if (phone) await p.locator('.guide-jump').tap();
     else await p.locator('.guide-jump').click();
     await checkOverview(p, f);
     if (js) assert.ok(r.layout.rows >= (width === 320 ? 1 : width === 360 ? 3 : 4));
     r.overview = true;
     for (let i = 0; i < 4; i++) {
       stage = slugs[i];
-      await trip(p, f, i, phone, shot);
+      await trip(p, f, i, phone && js, shot);
       r.trips.push(stage);
     }
     stage = 'history';
@@ -317,15 +380,20 @@ async function run(b, lang, [width, height], js) {
     );
     r.history = true;
     stage = 'sources';
-    r.minimum = await panel(p, f, phone, shot);
-    if (js) {
+    r.minimum = await panel(p, f, phone && js, shot);
+    {
       stage = 'week';
-      r.week = await onward(p, prefix);
+      if (js) r.week = await onward(p, prefix);
       stage = 'direct';
       await p.goto('about:blank');
       await p.goto(url + overview);
       await checkOverview(p, f);
       r.direct = true;
+      await p.reload();
+      await settle(p);
+      assert.ok(await p.locator('#app-options + p').evaluate(e =>
+        e.getBoundingClientRect().top >= document.querySelector('header').getBoundingClientRect().bottom &&
+        e.getBoundingClientRect().bottom <= innerHeight));
       stage = 'tracker';
       const tracker = prefix + 'what-to-look-for-in-alcohol-tracker.html';
       if (width === 390) {
@@ -339,7 +407,8 @@ async function run(b, lang, [width, height], js) {
       await entry.first().click();
       await checkOverview(p, f);
       r.tracker = true;
-      await snap(p, key + '-tracker');
+      await snap(p, key + '-' + js + '-tracker');
+      await trip(p, f, 0, phone);
       if (width === 390) {
         await trip(p, f, 1, true);
         await trip(p, f, 3, true);
