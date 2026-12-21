@@ -1,5 +1,6 @@
 const { chromium } = require(process.env.MINDRINK_PLAYWRIGHT_MODULE || 'playwright');
 const { origin, calculatorSetup } = require('./calculator-qa-context.cjs');
+const { checkReadingTab } = require('./reading-tab.cjs');
 const assert = require('node:assert/strict'),
   fs = require('fs'),
   path = require('path');
@@ -44,16 +45,36 @@ async function run(setup, lang, width) {
       if (lang === 'en') assert.equal(await l('main a[href="/alcohol-unit-calculator/"]').count(), 1);
     }
     await go('alcohol-unit-calculator/');
+    const product = l('.answer-cta a.cta-button');
+    const home = origin + (lang === 'en-gb' ? '' : prefix) + '/';
+    assert.equal(await product.evaluate(a => a.href), home);
+    assert.equal(await product.getAttribute('target'), null);
     await field('drink-type').selectOption('beer');
     const add = l('#total-add-row'),
       rows = l('.total-remove'),
       grams = async () => Number((await l('#total-grams').innerText()).replace(',', '.'));
     await field('volume').fill('330');
     await field('abv').fill('4.5');
+    if (!before) {
+      await checkReadingTab(p, product, home, () => act(product));
+      assert.equal(await rows.count(), 0);
+    }
     await act(add);
     await act(add);
     await field('volume').fill('440');
     assert.equal(await grams(), 23.4);
+    if (!before) {
+      await checkReadingTab(p, product, home, () => act(product));
+      assert.equal(await field('volume').inputValue(), '440');
+      assert.equal(await rows.count(), 2);
+      assert.equal(await grams(), 23.4);
+      await act(add);
+      assert.equal(await grams(), 39.1);
+      await act(rows.last());
+      assert.equal(await grams(), 23.4);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await p.evaluate(() => window.scrollTo(0, 0));
+    }
     const original = p.url();
     const target = origin + (lang === 'fr' ? '' : '/fr') + '/alcohol-unit-calculator/';
     if (mobile) await act(l('.menu-toggle'));
@@ -102,6 +123,8 @@ async function run(setup, lang, width) {
       }
       await field('quantity').fill('0.5');
       assert.ok(await add.isDisabled());
+      await checkReadingTab(p, product, home, () => act(product));
+      assert.ok(await add.isDisabled());
       for (const name of ['weekly_patterns', 'drink_units']) {
         const guide = l('[data-calculator-guide=' + name + ']');
         const [tab] = await Promise.all([p.waitForEvent('popup'), act(guide)]);
@@ -128,17 +151,50 @@ async function run(setup, lang, width) {
     await c.close();
   }
 }
+async function checkAddFocus(setup, lang, width) {
+  const { context, page } = await setup({ width, height: width === 1280 ? 900 : 760 }, 'optout', 'reduce');
+  try {
+    const prefix = lang === 'en' ? '' : '/' + lang;
+    await page.goto(origin + prefix + '/alcohol-unit-calculator/');
+    await page.selectOption('#selected-drink-type', 'beer');
+    await page.fill('#selected-volume', '330');
+    await page.fill('#selected-abv', '5');
+    await page.fill('#selected-quantity', '1');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    const add = page.locator('#total-add-row');
+    const check = () => add.evaluate(button => {
+      const style = getComputedStyle(button);
+      const outline = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+      const box = button.getBoundingClientRect();
+      return button.matches(':focus-visible') && outline > 0 &&
+        box.top - outline >= document.querySelector('.header').getBoundingClientRect().bottom &&
+        box.bottom + outline <= innerHeight;
+    });
+    assert.ok(await check(), lang + '/' + width + ' focus before Add');
+    const y = await page.evaluate(() => scrollY);
+    await page.keyboard.press('Space');
+    assert.equal(await page.locator('.total-row').count(), 1);
+    assert.ok(await check(), lang + '/' + width + ' focus after Add');
+    assert.equal(await page.evaluate(() => scrollY), y);
+  } finally {
+    await context.close();
+  }
+}
+
 (async () => {
   if (out) fs.mkdirSync(out, { recursive: true });
   let b = await chromium.launch(),
     setup = calculatorSetup(b, errors, errors, errors);
-  const jobs = ['en', 'en-gb', 'fr', 'de', 'es', 'pt', 'it', 'id', 'ja'].flatMap((l) =>
-    [320, 375, 390, 430, 1280].map((w) => [l, w]),
-  );
+  const editions = ['en', 'en-gb', 'fr', 'de', 'es', 'pt', 'it', 'id', 'ja'];
+  const jobs = editions.flatMap(lang => [
+    ...[320, 375, 390, 430, 1280].map(width => () => run(setup, lang, width)),
+    ...(before ? [] : [320, 768, 1280].map(width => () => checkAddFocus(setup, lang, width))),
+  ]);
   try {
     await Promise.all(
       Array.from({ length: 4 }, async () => {
-        while (jobs.length) await run(setup, ...jobs.shift());
+        while (jobs.length) await jobs.shift()();
       }),
     );
   } finally {

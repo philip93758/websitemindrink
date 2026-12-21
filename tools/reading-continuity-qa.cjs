@@ -104,6 +104,15 @@ async function visit(setup, lang, width, cached) {
       await page.keyboard.press('Tab');
       assert.ok(await loc(hash).evaluate(h => !!(h.compareDocumentPosition(document.activeElement) & Node.DOCUMENT_POSITION_FOLLOWING)));
     }
+    // Scrolling does not remove the incoming fragment from the address bar.
+    await page.keyboard.press('Home');
+    await page.waitForFunction(() => scrollY === 0);
+    assert.equal(page.url(), other + hash);
+    await change(here, '');
+    assert.equal(await page.evaluate(() => scrollY), 0);
+    // Readers can also scroll into the example without using its jump link.
+    await loc(hash).evaluate(h => h.scrollIntoView({ block: 'center' }));
+    await change(other, hash);
     await page.goto(here + '#unrelated');
     await change(other, '');
   }

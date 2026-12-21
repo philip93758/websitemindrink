@@ -4,17 +4,21 @@ if (example) {
     const menu = document.querySelector('.language-dropdown');
     function updateTranslations() {
         const rect = example.closest('.diary-example').getBoundingClientRect();
-        const reading = rect.top < innerHeight && rect.bottom > document.querySelector('.header').offsetHeight;
+        // The URL can still contain #example-week after scrolling back to the introduction.
+        const reading = menu.open && scrollY > 0 && rect.top < innerHeight &&
+            rect.bottom > document.querySelector('.header').getBoundingClientRect().bottom;
+        const fragment = reading ? '#example-week' : '';
         for (const link of menu.querySelectorAll('a.language-option')) {
             if (link.pathname.endsWith('/blog/why-weekly-drinking-patterns-matter.html')) {
-                const fragment = location.hash === '#example-week' || reading ? '#example-week' : '';
                 link.setAttribute('href', link.pathname + fragment);
             }
         }
     }
     menu.addEventListener('toggle', updateTranslations);
-    window.addEventListener('hashchange', updateTranslations);
-    updateTranslations();
+    // Recheck if the reader scrolled with the language menu open.
+    menu.addEventListener('click', event => {
+        if (event.target.closest('a.language-option')) updateTranslations();
+    }, true);
 }
 
 const questions = [...document.querySelectorAll('.faq-questions details[id]')];

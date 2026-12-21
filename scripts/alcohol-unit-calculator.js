@@ -525,7 +525,10 @@ function renderSavedDrinks() {
 let readingNotice;
 function protectReadingLinks() {
   if (!readingNotice) return;
-  for (const link of document.querySelectorAll('.serving-return:not([hidden]), #what-are-units p a[href]')) {
+  const links = document.querySelectorAll(
+    '.serving-return:not([hidden]), #what-are-units p a[href], .answer-cta a.cta-button'
+  );
+  for (const link of links) {
     if (link.target || link.pathname === location.pathname) continue;
     link.target = '_blank';
     link.relList.add('noopener');

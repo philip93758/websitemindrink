@@ -1477,6 +1477,13 @@ body.answer-page main {
     text-align: center;
 }
 
+.answer-cta .cta-button .guide-tab-note {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
 .answer-cta p {
     color: rgba(255, 255, 255, 0.82);
     margin-bottom: 22px;
@@ -3632,6 +3639,7 @@ body.history-article-page {
 }
 
 .total-btn-add {
+    scroll-margin-bottom: 12px;
     -webkit-tap-highlight-color: transparent;
     min-height: 46px;
     min-width: 0;
