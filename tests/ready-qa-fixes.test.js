@@ -9,7 +9,10 @@ test('calculator script protects the header logo and restores the serving-return
   const js = read('scripts/alcohol-unit-calculator.js');
   assert.match(js, /\.logo-section a\[href\]/);
   assert.match(js, /restoreServingReturnNote/);
-  assert.match(js, /guide-tab-note-quiet/);
+  assert.doesNotMatch(js, /guide-tab-note-quiet/);
+  const css = read('styles.css');
+  assert.match(css, /\.logo-section a \.guide-tab-note \{/);
+  assert.doesNotMatch(css, /guide-tab-note-quiet/);
 });
 
 test('homepage skip link and reassurance dots stay readable', () => {

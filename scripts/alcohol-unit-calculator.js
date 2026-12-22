@@ -533,9 +533,7 @@ function markReadingLink(link) {
   link.target = '_blank';
   link.relList.add('noopener');
   if (note && !link.querySelector('.guide-tab-note')) {
-    const hint = note.cloneNode(true);
-    if (link.closest('.logo-section')) hint.classList.add('guide-tab-note-quiet');
-    link.append(hint);
+    link.append(note.cloneNode(true));
   }
 }
 function restoreServingReturnNote() {
