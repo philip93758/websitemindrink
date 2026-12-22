@@ -523,17 +523,32 @@ function renderSavedDrinks() {
 // A guide can recreate its initial serving, but not subsequent edits or saved
 // rows. Keep this document alive once the reader starts their own calculation.
 let readingNotice;
-function protectReadingLinks() {
-  if (!readingNotice) return;
-  const links = document.querySelectorAll(
-    '.serving-return:not([hidden]), #what-are-units p a[href], .answer-cta a.cta-button'
-  );
-  for (const link of links) {
-    if (link.target || link.pathname === location.pathname) continue;
-    link.target = '_blank';
-    link.relList.add('noopener');
-    link.append(readingNotice.cloneNode(true));
+let readingProtected = false;
+function readingTabNote() {
+  return document.querySelector('.calculator-guide .guide-tab-note');
+}
+function markReadingLink(link) {
+  if (!link || link.pathname === location.pathname) return;
+  const note = readingTabNote();
+  link.target = '_blank';
+  link.relList.add('noopener');
+  if (note && !link.querySelector('.guide-tab-note')) {
+    const hint = note.cloneNode(true);
+    if (link.closest('.logo-section')) hint.classList.add('guide-tab-note-quiet');
+    link.append(hint);
   }
+}
+function restoreServingReturnNote() {
+  if (!readingProtected) return;
+  markReadingLink(document.querySelector('.serving-return:not([hidden])'));
+}
+function protectReadingLinks() {
+  if (!readingNotice && !readingProtected) return;
+  const links = document.querySelectorAll(
+    '.serving-return:not([hidden]), #what-are-units p a[href], .answer-cta a.cta-button, .logo-section a[href]'
+  );
+  for (const link of links) markReadingLink(link);
+  readingProtected = true;
   readingNotice = null;
 }
 
@@ -764,6 +779,7 @@ function setupCommonExamples() {
     calculatorState.protectDraft = false;
     renderDraftResults(true);
     back.hidden = false;
+    restoreServingReturnNote();
     focusExample(back, 'start');
   }
 
@@ -809,11 +825,14 @@ function loadServingExample() {
   calculatorState.protectDraft = true;
   const back = document.querySelector('.serving-return');
   if (target.id.startsWith('compare-')) {
+    const note = back.querySelector('.guide-tab-note');
     back.href = back.dataset.guide;
     back.replaceChildren(back.querySelector('span'), ' ' + back.dataset.guideLabel);
+    if (note) back.append(note);
   }
   back.hash = target.id;
   back.hidden = false;
+  restoreServingReturnNote();
 }
 
 // On history traversal without a cached document the browser can restore

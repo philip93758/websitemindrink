@@ -182,6 +182,15 @@ function paragraph(block, locale, className = '') {
   return `<p${className}>${episode13Inline(block.replace(/\n/g, ' '), locale)}</p>`;
 }
 
+function nearTitleNext(existing) {
+  const next = existing?.match(/<nav class="history-series-navigation[^>]*>[\s\S]*?<a href="([^"]+)" rel="next"><span>([^<]+)<\/span><strong>([^<]+)<\/strong><\/a>/);
+  if (!next) return '';
+  return `<nav class="history-near-title-next" aria-label="${next[2]}">
+                    <a href="${next[1]}" rel="next"><span>${next[2]}</span> <strong>${next[3]}</strong></a>
+                </nav>
+                `;
+}
+
 function renderPage(template, parsed, locale, today, existing) {
   const prefix = episode13Prefix(locale);
   const url = `${ORIGIN}/${prefix}science/${EPISODE13_SLUG}`;
@@ -205,7 +214,7 @@ function renderPage(template, parsed, locale, today, existing) {
                 ${breadcrumbs}
                 <p class="history-series-label">${series}</p>
                 <h1 class="history-title">${escapeHtml(parsed.title)}</h1>
-                ${meta}
+                ${nearTitleNext(existing)}${meta}
                 <p class="history-subtitle">${parsed.subtitle}</p>
                 <div class="history-standfirst">
                     ${parsed.intro.join('\n                    ')}
@@ -237,6 +246,7 @@ ${parsed.body.split('\n').map(line => `                ${line}`).join('\n')}
     .replace(/(<meta property="article:modified_time" content=")[^"]+/, `$1${dateValue('modified', modified)}`);
   page = applyScienceSearchMetadata(page, locale, 'episode13');
   page = historyNavigation(page, locale, 3);
+  page = page.replace('/assets/history-navigation.css?v=1', '/assets/history-navigation.css?v=2');
   if (existing) page = retainNextHistoryEpisode(page, existing);
   if (existing && page !== existing) page = page.replace(/("dateModified": ")[^"]+/, `$1${today}`)
     .replace(/(<meta property="article:modified_time" content=")[^"]+/, `$1${dateValue('modified', today)}`);

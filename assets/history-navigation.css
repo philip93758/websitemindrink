@@ -1,5 +1,21 @@
 .history-article-page .history-copy blockquote { overflow-wrap: anywhere; }
 
+.history-near-title-next {
+    margin: 0 0 16px;
+    font: 500 16px/1.45 "Segoe UI", system-ui, sans-serif;
+}
+.history-near-title-next a {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 8px;
+    min-height: 44px;
+    color: #294c4e;
+    text-underline-offset: 4px;
+}
+.history-near-title-next span { font-weight: 650; }
+.history-near-title-next strong { font-weight: 600; }
+
 .history-hero details {
     max-width: 740px;
     font: 500 15px/1.5 "Segoe UI", system-ui, sans-serif;

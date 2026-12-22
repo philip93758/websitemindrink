@@ -1,14 +1,14 @@
 body.article-page main .drink-comparison {
   margin: 12px 0 18px;
   padding: 17px 18px 5px;
-  background: #fffdf6;
-  border: 1px solid #dad7c4;
+  background: #fff;
+  border: 1px solid #dfcfba;
   border-radius: 12px;
   text-align: left;
   overflow-wrap: anywhere;
 }
 body.article-page main .drink-comparison h2 {
-  color: #183e39;
+  color: #1a1a1a;
   font-weight: 650;
   font-size: 1.26rem;
   margin: 0 0 6px;
@@ -16,7 +16,7 @@ body.article-page main .drink-comparison h2 {
 }
 body.article-page main .drink-comparison p {
   font-size: 0.94rem;
-  color: #514e43;
+  color: #1a1a1a;
   margin: 0 0 12px;
   line-height: 1.44;
 }
@@ -27,7 +27,7 @@ body.article-page main .drink-comparison p {
   margin: 0;
 }
 .drink-comparison dl > div {
-  border-top: 1px solid #dedacc;
+  border-top: 1px solid #dfcfba;
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr) max-content;
   gap: 2px 13px;
@@ -41,18 +41,18 @@ body.article-page main .drink-comparison p {
   font-size: 1rem;
   font-weight: 650;
   line-height: 1.3;
-  color: #363631;
+  color: #1a1a1a;
 }
 .drink-comparison dt svg {
   position: absolute;
   left: -45px;
   top: 3px;
-  color: #20665d;
+  color: #1a1a1a;
 }
 .drink-comparison dd {
   font-size: 0.875rem;
   line-height: 1.38;
-  color: #484942;
+  color: #1a1a1a;
   grid-column: 2;
   grid-row: 2;
   font-variant-numeric: tabular-nums;
@@ -60,7 +60,7 @@ body.article-page main .drink-comparison p {
 .drink-comparison dd b {
   font-size: 1rem;
   display: block;
-  color: #11554e;
+  color: #1a1a1a;
   font-weight: 700;
 }
 .drink-comparison dd:last-child {
@@ -77,13 +77,72 @@ body.article-page main .drink-comparison a {
   text-underline-offset: 4px;
   text-decoration: underline;
   font-size: 0.94rem;
-  color: #125b54;
+  color: #1a1a1a;
   font-weight: 600;
 }
 .drink-comparison a:is(:focus-visible, :target) {
-  outline: 2px solid #11554e;
-  outline-offset: 1px;
+  outline: 3px solid #1a1a1a;
+  outline-offset: 2px;
   border-radius: 4px;
+}
+body.article-page main .guide-method summary {
+  color: #1a1a1a;
+}
+body.article-page main .guide-method summary:focus-visible {
+  outline: 3px solid #1a1a1a;
+  outline-offset: 3px;
+}
+.guide-source {
+  padding: 8px 0 4px;
+}
+.guide-source > p {
+  margin: 0 0 14px;
+  padding-left: 14px;
+  border-left: 3px solid #f4a261;
+  color: #1a1a1a;
+  line-height: 1.5;
+}
+.guide-source a,
+.guide-method .feature-text a {
+  color: #1a1a1a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.guide-worked {
+  margin: 0 0 8px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #dfcfba;
+  border-radius: 8px;
+}
+.guide-worked h2 {
+  margin: 0 0 10px;
+  color: #1a1a1a;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+.guide-worked p {
+  margin: 0 0 8px;
+  color: #1a1a1a;
+  line-height: 1.5;
+}
+.guide-worked-math {
+  font-weight: 650;
+}
+.guide-new-tab {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.guide-source a,
+.guide-method .feature-text a[target="_blank"] {
+  position: relative;
 }
 @media (max-width: 480px) {
   body.article-page main .drink-comparison {
