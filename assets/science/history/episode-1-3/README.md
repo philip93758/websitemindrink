@@ -1,7 +1,7 @@
 # Episode 1.3 — selected illustrations
 
 The five illustrations follow the exact identities, captions and credits in the
-user-selected eight-language web handoff. No image was generated,
+selected eight-language articles. No image was generated,
 retouched or newly cropped for the website. All article images are served locally,
 with proportional WebP variants and no enlargement; originals remain intact.
 
@@ -26,7 +26,7 @@ Original download URLs and dimensions are pinned in
 ## Historical drawings after Wilkinson
 
 `wilkinson-vomiting-banquet-drawings.png`, 1400 × 1410, copied unchanged from
-Atrium's `Ep 1.3/assets/` selection. SHA-256:
+the approved illustration selection. SHA-256:
 `8bc2f59d27deefdde03da95b23140cbb8435da257ab5dbebee65977ad34deae3`.
 
 Two drawings after John Gardner Wilkinson, *Manners and Customs of the Ancient

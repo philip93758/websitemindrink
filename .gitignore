@@ -1,7 +1,27 @@
-docs/Ai/
+/docs/
 node_modules/
 /scripts/analytics-config.js
 
-# Internal operational records belong in private Atrium, not this public repo.
-/docs/SEO_ACTION_LOG.md
-/docs/internal/
+# Local-only notes and working files.
+/AGENTS.md
+/blog how to count translation.xlsx - Sheet1.csv
+
+# Local-only History draft preview tooling.
+/tools/history-article-preview.mjs
+/tools/history-china-preview.mjs
+/tools/history-draft-preview.mjs
+/tools/history-japan-preview.mjs
+/tools/history-preview-server.mjs
+/tools/history-rome-preview.mjs
+/tests/history-china-preview.test.js
+/tests/history-japan-preview.test.js
+/tests/history-rome-preview.test.js
+
+# Local environment, build output and machine files.
+.env
+.env.*
+!.env.example
+_site/
+*.log
+.DS_Store
+Thumbs.db

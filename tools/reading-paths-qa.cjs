@@ -1,4 +1,4 @@
-// Run from the repository root. See docs/AI_CONTEXT.md for capture and comparison modes.
+// Run from the repository root. Set READING_PATHS_REPORT for capture and comparison modes.
 const { chromium } = require(process.env.MINDRINK_PLAYWRIGHT_MODULE || 'playwright');
 const fs = require('node:fs');
 const http = require('node:http');

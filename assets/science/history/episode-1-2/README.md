@@ -1,6 +1,6 @@
 # Episode 1.2 image provenance
 
-Approved selection: Atrium `docs/marketing/Content/History series/Ep 1.2/IMAGE_SELECTION.md`, 2026-09-12, with a French-only revision dated 2026-09-13. Seven original JPEGs are preserved byte-for-byte; each language edition uses five of them. English and the six other translations keep the original set. French replaces the Puabi seal and Hammurabi inscription close-up with the straw-drinking seal and the full Hammurabi stele. Checksums and original dimensions are recorded in `scripts/history-episode12-config.js` and verified by the importer. WebP files are proportional resized/compressed web versions, generated at quality 84 without cropping, retouching, added details or upscaling. They carry the same respective image licences/rights basis as the originals. No endorsement is implied.
+Approved selection dated 2026-09-12, with a French-only revision dated 2026-09-13. Seven original JPEGs are preserved byte-for-byte; each language edition uses five of them. English and the six other translations keep the original set. French replaces the Puabi seal and Hammurabi inscription close-up with the straw-drinking seal and the full Hammurabi stele. Checksums and original dimensions are recorded in `scripts/history-episode12-config.js` and verified by the importer. WebP files are proportional resized/compressed web versions, generated at quality 84 without cropping, retouching, added details or upscaling. They carry the same respective image licences/rights basis as the originals. No endorsement is implied.
 
 Every language page preserves its approved translated alt text, caption and linked credit beneath each image. Do not replace them with a generic collective licence. Do not copy the French replacement images into the other seven editions.
 
@@ -19,7 +19,7 @@ Every language page preserves its approved translated alt text, caption and link
 The image builder requires an authoring installation of Sharp (not a production dependency):
 
 ```sh
-npm run science:episode12:images -- "../mindrink-atrium/docs/marketing/Content/History series/Ep 1.2" "/absolute/path/to/sharp"
+npm run science:episode12:images -- "<approved-episode-folder>" "/absolute/path/to/sharp"
 ```
 
 Omit the final argument if `sharp` is locally resolvable. The builder checks all approved original hashes before writing, preserves those originals, and generates bounded responsive WebP variants. If Sharp is unavailable, generate the same bounded widths at quality 84 without cropping, retouching, EXIF auto-rotation or upscaling. A changed original requires editorial/rights review and an explicit checksum update first.

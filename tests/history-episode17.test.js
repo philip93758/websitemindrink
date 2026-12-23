@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import test from 'node:test';
-import { japanFigures, japanSlug } from '../tools/history-japan-preview.mjs';
+import { japanFigures, japanSlug } from '../scripts/history-episode17-config.js';
 
 const root = resolve(import.meta.dirname, '..');
 const read = file => readFileSync(resolve(root, file), 'utf8');

@@ -4,7 +4,7 @@ export const EPISODE12_ASSETS = 'assets/science/history/episode-1-2';
 export const EPISODE12_STYLES = 'fr-20260913a';
 
 // Interface copy only. Article titles, prose, captions and references come from
-// the approved Atrium Markdown, not from a second editorial copy in this repo.
+// the approved source Markdown, not from a second editorial copy in this repo.
 export const EPISODE12_LOCALES = {
   en: { previous: 'Previous episode', reference: 'Reference', description: 'What clay tablets, banquet scenes, hymns and laws reveal about beer in ancient Mesopotamia—and the limits of what these sources can tell us.' },
   de: { previous: 'Vorherige Folge', reference: 'Quelle', description: 'Was Tontafeln, Bankettszenen, Hymnen und Gesetze über Bier im alten Mesopotamien erzählen – und wo die Aussagekraft dieser Quellen endet.' },
@@ -30,7 +30,7 @@ export const EPISODE12_IMAGES = {
 
 // All eight continuous-essay editions use the same five figures, including the
 // straw-drinking seal and Hammurabi stele replacements selected for French and
-// then rolled out across languages in Atrium.
+// then rolled out across languages.
 export const EPISODE12_DEFAULT_FIGURES = ['ur-ziggurat', 'malt-barley-tablet', 'ur-houses', 'straw-drinking-seal', 'hammurabi-stele'];
 export const episode12Figures = () => EPISODE12_DEFAULT_FIGURES;
 

@@ -6,7 +6,7 @@ export const episode13Prefix = locale => locale === 'en' ? '' : `${locale}/`;
 export const episode13Widths = image => [...new Set([480, Math.min(960, image.width), Math.min(1440, image.width)])];
 export const episode13Variant = (image, width) => `${image.file.replace(/\.(jpg|png)$/, '')}-${width}.webp`;
 
-// Exact human-selected web handoff, checked against its manifest before import.
+// Exact selected source files, checked against their manifest before import.
 // Source/edition dates do not authorize publication or set article dates.
 export const EPISODE13_SOURCES = {
   en: { file: `${EPISODE13_SOURCE}.en.editorial-review-2026-10-23-v4.md`, sha256: '14fef8dde6be95ec7c2706bd666f65ba6c550cdef473ffb921d177201c1330fe' },

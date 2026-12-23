@@ -66,7 +66,7 @@ test('turns the English Science route into a real hub', () => {
 
 // SHA-256 of each selected season overview with the final Japan H1 replacing
 // its provisional title, after CRLF normalization and trim.
-// Reconstruct the whole source from the rendered hub without requiring Atrium in CI.
+// Reconstruct the whole source from the rendered hub without requiring private source files in CI.
 for (const [locale, approvedHash] of Object.entries({
   en: '700e6ffd2bd0055bef367364f673374f6bd0a13eb2e0d54c718d17a48e57395e',
   de: 'a8108da741ab5cd3f738c37030173108d89fa86553583de9d9b503063f5c04c5',
