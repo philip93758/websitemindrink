@@ -158,7 +158,7 @@ const sdk = 'let config; const memoryId = crypto.randomUUID();\n'
      await link.click();
      assert.equal(new URL(page.url()).pathname,prefix);
      assert.equal(new URL(page.url()).hash,'#how-it-works');
-     assert.equal(await page.locator('html').getAttribute('lang'),locale);
+     assert.equal(await page.locator('html').getAttribute('lang'),locale === 'pt' ? 'pt-BR' : locale);
      await page.waitForFunction(()=>window.__events.some(e=>e.event==='site_page_viewed'));
      const homeId=await page.evaluate(()=>window.__events.find(e=>e.event==='site_page_viewed').properties.distinct_id);
      assert.notEqual(homeId,comparisonId);

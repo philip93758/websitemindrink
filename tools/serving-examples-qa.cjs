@@ -158,7 +158,7 @@ async function run(browser, lang, [width, height]) {
       await loc('link[rel=canonical]').getAttribute('href'),
       table.replace(origin, 'https://mindrink.me'),
     );
-    assert.equal(await loc('html').getAttribute('lang'), lang);
+    assert.equal(await loc('html').getAttribute('lang'), lang === 'pt' ? 'pt-BR' : lang);
     const links = loc('.serving-table a');
     assert.equal(await links.count(), 5);
     assert.ok(await loc('.serving-help').isVisible());

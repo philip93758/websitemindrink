@@ -282,7 +282,7 @@ async function home({ page, width, locale, captured, origin, row, shot }) {
     if (width < 768) await anchor.tap();
     else await page.keyboard.press('Enter');
     await page.waitForURL(origin + dest);
-    assert.equal(await page.locator('html').getAttribute('lang'), locale);
+    assert.equal(await page.locator('html').getAttribute('lang'), locale === 'pt' ? 'pt-BR' : locale);
     assert.equal(page.context().pages().length, 1);
     const clicks = captured.filter(e => e.event === 'internal_navigation_clicked'
       && e.properties.from_page_path === root && e.properties.to_page_path === dest.split('#')[0]);

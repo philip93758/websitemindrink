@@ -11,6 +11,7 @@ const root = resolve(__dirname, '..');
 const origin = 'http://127.0.0.1:4175';
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'};
 const locales = ['en','de','es','fr','id','it','ja','pt'];
+const htmlLang = locale => locale === 'pt' ? 'pt-BR' : locale;
 const historyArticles = [
   'who-invented-alcohol.html', 'mesopotamia-beer-written-records.html',
   'egypt-drinking-with-the-gods.html', 'greece-wine-and-the-human-mind.html',
@@ -48,7 +49,7 @@ async function checkCalculatorGuides(page, locale) {
   try {
     await article.waitForLoadState();
     assert.equal(article.url(), origin + serving);
-    assert.equal(await article.locator('html').getAttribute('lang'), locale);
+    assert.equal(await article.locator('html').getAttribute('lang'), htmlLang(locale));
     assert.equal(await article.evaluate(() => window.opener), null);
     assert.equal(page.url(), calculator);
   } finally {
@@ -63,7 +64,7 @@ async function checkCalculatorGuides(page, locale) {
   const guide = await popup;
   await guide.waitForLoadState();
   assert.equal(guide.url(), origin + weekly);
-  assert.equal(await guide.locator('html').getAttribute('lang'), locale);
+  assert.equal(await guide.locator('html').getAttribute('lang'), htmlLang(locale));
   await guide.close();
   assert.equal(await page.locator('.total-row').count(), 1);
   await page.goto(calculator);
@@ -309,7 +310,7 @@ async function checkNativeHomepageZoom() {
       await check(`${locale}: homepage logo retains language`, async () => {
         await page.goto(origin+prefix); await page.locator('.logo-section a').click();
         assert.equal(new URL(page.url()).pathname, prefix);
-        assert.equal(await page.locator('html').getAttribute('lang'), locale);
+        assert.equal(await page.locator('html').getAttribute('lang'), htmlLang(locale));
       });
       for (const width of [240, 320]) await check(`${locale}: homepage text and store badges fit at ${width} CSS px`, async () => {
         await page.setViewportSize({ width, height: 450 });
@@ -367,7 +368,7 @@ async function checkNativeHomepageZoom() {
           assert.equal(new URL(page.url()).pathname, prefix+'science/mesopotamia-beer-written-records.html');
           await page.locator('a[rel="next"]').click();
           assert.equal(new URL(page.url()).pathname, prefix+'science/egypt-drinking-with-the-gods.html');
-          assert.equal(await page.locator('html').getAttribute('lang'), locale);
+          assert.equal(await page.locator('html').getAttribute('lang'), htmlLang(locale));
           await page.locator('a[rel="prev"]').click();
           assert.equal(new URL(page.url()).pathname, prefix+'science/mesopotamia-beer-written-records.html');
           await page.locator(`.history-series-navigation a[href="${prefix}science/"]`).click();

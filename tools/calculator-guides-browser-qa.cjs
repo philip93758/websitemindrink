@@ -75,7 +75,7 @@ const fieldWords = {
           assert.equal(await page.evaluate(() => window.opener), null);
           assert.equal(calculator.url(), origin + path);
           assert.equal(new URL(page.url()).pathname, prefix + 'blog/what-counts-as-a-drink-alcohol-units.html');
-          assert.equal(await page.locator('html').getAttribute('lang'), locale);
+          assert.equal(await page.locator('html').getAttribute('lang'), locale === 'pt' ? 'pt-BR' : locale);
           assert.ok(captured.some(e => e.event === 'internal_navigation_clicked' && e.properties.from_page_path === path && e.properties.to_page_path === prefix + 'blog/what-counts-as-a-drink-alcohol-units.html'));
           await page.waitForFunction(() => window.__events.some(e => e.event === 'site_page_viewed'));
           const articleId = await page.evaluate(() => window.__events.find(e => e.event === 'site_page_viewed').properties.distinct_id);
