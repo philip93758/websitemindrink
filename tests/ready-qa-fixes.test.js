@@ -21,6 +21,10 @@ test('homepage skip link and reassurance dots stay readable', () => {
   assert.match(css, /home-hero-facts li \{ flex: none; white-space: nowrap; \}/);
   assert.match(css, /home-hero-facts li \+ li::before \{ content: '\\00b7\\00a0'/);
   assert.match(read('assets/homepage/homepage-ja.css'), /home-hero-copy \{ line-break: strict; \}/);
+  for (const locale of ['es', 'id', 'pt']) {
+    const localeCss = read('assets/homepage/homepage-' + locale + '.css');
+    assert.match(localeCss, /@media \(max-width: 259px\) \{\s*\.home-page \.home-hero-facts \{ gap: 6px 4px; \}\s*\.home-page \.home-hero-facts li \+ li::before \{ margin-right: 0; \}/);
+  }
   for (const locale of locales) {
     const path = locale === 'en' ? 'index.html' : locale + '/index.html';
     const html = read(path);

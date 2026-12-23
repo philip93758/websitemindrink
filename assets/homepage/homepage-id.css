@@ -7,3 +7,7 @@
     .home-page .home-product h2, .home-page .home-product h3 { font-size: 25px; }
     .home-page .home-hero-copy { margin-top: 10px; font-size: 15px; line-height: 1.5; }
 }
+@media (max-width: 259px) {
+    .home-page .home-hero-facts { gap: 6px 4px; }
+    .home-page .home-hero-facts li + li::before { margin-right: 0; }
+}
