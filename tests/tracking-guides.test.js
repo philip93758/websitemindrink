@@ -29,7 +29,7 @@ for (const locale of ['en', 'fr', 'de', 'es', 'pt', 'it', 'ja', 'id']) {
     assert.ok(example, 'example section');
     assert.match(example, /<h3[^>]*id="example-week"[^>]*>[^<]+<\/h3>/);
     assert.match(example, /<img[^>]+src="\/assets\/blog\/mindrink-example-week\.png"[^>]+alt="[^"]+"/);
-    assert.match(example, /<figcaption>[^<]+<\/figcaption>/);
+    assert.match(example, /<figcaption>[\s\S]+?<\/figcaption>/);
     const days = [...example.matchAll(/<dt>([^<]+)<\/dt><dd>([^<]+)<\/dd>/g)];
     assert.deepEqual(days.map(day => day[1].normalize('NFKC').match(/\d+/)?.[0]),
       ['23', '24', '25', '26', '27', '28', '29']);

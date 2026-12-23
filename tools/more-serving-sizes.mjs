@@ -83,7 +83,8 @@ export function panel(lang, html) {
     targets.delete(id);
     const [, name, value] = row.match(/<th scope="row">(.+?)<\/th><td>(.+?)<\/td>/);
     if (answer(source, input) !== value) throw Error('Guide calculation mismatch ' + id);
-    if (seen.has(input.key)) continue;
+    // Keep the English 175 ml wine glass in More serving sizes after it matches the 12% calculator example.
+    if (seen.has(input.key) && id !== 'example-en-wine-glass') continue;
     seen.add(input.key);
     rows.push(
       '                                <tr><th scope="row">' +

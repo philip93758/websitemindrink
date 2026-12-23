@@ -17,7 +17,17 @@ for (const locale of ['en', 'fr', 'de', 'es', 'pt', 'it', 'id', 'ja']) {
       assert.ok(examples[0][2].trim(), slug);
     }
 
+    const dryDay = `${prefix}dry-day.html`;
+    const summaryLink = locale === 'en' ? 'marked alcohol-free'
+      : locale === 'fr' ? 'marqués sans alcool'
+      : locale === 'de' ? 'als alkoholfrei markiert'
+      : locale === 'es' ? 'marcados sin alcohol'
+      : locale === 'pt' ? 'marcados sem álcool'
+      : locale === 'id' ? 'ditandai tanpa alkohol'
+      : locale === 'it' ? 'segnati come senza alcol'
+      : '「飲酒なし」と記録した';
     const target = read(week);
+    assert.match(target, new RegExp(`<figcaption>[\\s\\S]*<a href="/${dryDay}">${summaryLink}</a>[\\s\\S]*</figcaption>`));
     assert.equal([...target.matchAll(/\bid="example-week"/g)].length, 1);
     const example = target.match(/<section class="diary-example" aria-labelledby="example-week">([\s\S]*?)<\/section>/)[1];
     assert.match(example, /<h3[^>]*id="example-week"/);

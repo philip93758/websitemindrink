@@ -65,6 +65,14 @@ test('UK FAQ structured data matches the visible questions and answers in order'
   assert.deepEqual(schema.mainEntity.map(q => [q.name, q.acceptedAnswer.text]), visible);
 });
 
+test('UK language menu says other languages open the International calculator', () => {
+  const html = page(uk);
+  const navigation = html.match(/<div class="language-menu">([\s\S]*?)<\/div>/)[1];
+  assert.match(navigation, /<p class="language-edition-note">Other languages open the International calculator\.<\/p>/);
+  assert.doesNotMatch(navigation, /\sid="/);
+  assert.doesNotMatch(page(international), /Other languages open the International calculator/);
+});
+
 test('regional edition stays separate from the language menu and general English links', () => {
   for (const path of [international, uk, ...locales.slice(1).map(lang => '/' + lang + international)]) {
     const html = page(path);

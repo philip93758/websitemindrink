@@ -166,6 +166,14 @@ body {
     font-weight: 600;
 }
 
+.language-edition-note {
+    margin: 4px 14px 8px;
+    max-width: 12.5rem;
+    color: var(--text-light);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
 .logo-section {
     display: flex;
     align-items: center;

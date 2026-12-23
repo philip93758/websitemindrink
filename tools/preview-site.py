@@ -27,15 +27,34 @@ class PreviewHandler(SimpleHTTPRequestHandler):
             return False
         return not path or path in PUBLIC_ROOT_FILES or (len(parts) == 1 and path.endswith(".html")) or bool(parts and parts[0] in PUBLIC_DIRECTORIES)
 
+    def serve_not_found(self):
+        page = ROOT / "404.html"
+        if not page.is_file():
+            self.send_error(404)
+            return
+        payload = page.read_bytes()
+        self.send_response(404)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(payload)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(payload)
+
+    def send_error(self, code, message=None, explain=None):
+        if code == 404:
+            self.serve_not_found()
+            return
+        super().send_error(code, message, explain)
+
     def do_HEAD(self):
         if not self.public_path_allowed():
-            self.send_error(404)
+            self.serve_not_found()
             return
         super().do_HEAD()
 
     def do_GET(self):
         if not self.public_path_allowed():
-            self.send_error(404)
+            self.serve_not_found()
             return
         path = unquote(urlsplit(self.path).path).lstrip("/")
         if path == "scripts/analytics-config.js":

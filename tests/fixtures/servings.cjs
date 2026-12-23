@@ -9,7 +9,7 @@ const common = [
 const english = [
   common[0],
   ['beer-pint', 568, 5, 22.4, 2.2],
-  ['wine-glass', 175, 13, 17.9, 1.8],
+  ['wine-glass', 175, 12, 16.6, 1.7],
   ['wine-bottle', 750, 13, 76.9, 7.7],
   ['spirits-shot', 25, 40, 7.9, 0.8],
 ];

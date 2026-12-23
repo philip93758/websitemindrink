@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { auditSite, readSite, LOCALES, ORIGIN, PUBLIC_DIRECTORIES, PUBLIC_ROOT_FILES, OMITTED_SCRIPTS } from '../tools/check-site-seo.js';
+import { auditSite, readSite, LOCALES, ORIGIN, PUBLIC_DIRECTORIES, PUBLIC_ROOT_FILES, OMITTED_SCRIPTS, UTILITY_PAGES } from '../tools/check-site-seo.js';
 
 const route = locale => `${ORIGIN}/${locale === 'en' ? '' : `${locale}/`}guide.html`;
 const path = locale => `${locale === 'en' ? '' : `${locale}/`}guide.html`;
@@ -93,6 +93,7 @@ test('duplicate and unsupported hreflang plus incorrect x-default fail', () => {
 test('Around the web is a standalone page linked only from English footers', () => {
   const { pages } = readSite();
   for (const [file, html] of pages) {
+    if (UTILITY_PAGES.has(file)) continue;
     const footer = html.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0] ?? '';
     const english = /<html lang="en(?:-GB)?"/i.test(html);
     assert.equal((footer.match(/href="\/around-the-web\/"/g) ?? []).length, english ? 1 : 0, file);
@@ -128,6 +129,7 @@ test('German pages link to the help page and distinguish local from online suppo
   const discover = pages.get('de/discover/index.html');
   assert.match(discover, /<a class="discover-try-card" href="\/de\/hilfe\/">/);
   for (const [file, html] of pages) {
+    if (UTILITY_PAGES.has(file)) continue;
     const footer = html.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0] ?? '';
     const helpLinks = footer.match(/href="\/de\/hilfe\/"/g) ?? [];
     assert.equal(helpLinks.length, file.startsWith('de/') ? 1 : 0, file);

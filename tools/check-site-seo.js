@@ -16,6 +16,7 @@ export const OMITTED_SCRIPTS = new Set([
   'scripts/build-analytics-assets.js', 'scripts/update-analytics-loaders.js',
   'scripts/update-sitemap-lastmod.js',
 ]);
+export const UTILITY_PAGES = new Set(['404.html']);
 
 export function readSite(root = ROOT) {
   const files = new Set();
@@ -109,6 +110,8 @@ export function auditSite({ pages, files = new Set(pages.keys()), sitemap }) {
     // Standalone resources have no translated equivalents.
     if (file === 'de/hilfe/index.html' || file === 'around-the-web/index.html') expectedLocales = [];
     const lang = prefix === 'en-gb' ? 'en-GB' : LOCALES.includes(prefix) ? prefix : 'en';
+    const utility = UTILITY_PAGES.has(file);
+    if (utility) expectedLocales = [];
     const htmlTags = allTags.filter(tag => tag.name === 'html');
     if (htmlTags.length !== 1 || htmlTags[0].attrs.lang !== lang) fail(file, 'html-lang', `Expected html lang="${lang}".`);
     for (const [tag, content] of [['title', head], ['h1', markup]]) {
@@ -118,19 +121,27 @@ export function auditSite({ pages, files = new Set(pages.keys()), sitemap }) {
     const descriptions = headTags.filter(tag => tag.name === 'meta' && tag.attrs.name?.toLowerCase() === 'description');
     if (descriptions.length !== 1 || !descriptions[0].attrs.content?.trim()) fail(file, 'metadata-description', 'Expected exactly one non-empty meta description.');
     const robots = headTags.filter(tag => tag.name === 'meta' && ['robots', 'googlebot'].includes(tag.attrs.name?.toLowerCase()));
-    if (robots.some(tag => /\b(noindex|none)\b/i.test(tag.attrs.content || ''))) fail(file, 'noindex', 'Public sitemap page must not be noindex.');
+    if (!utility && robots.some(tag => /\b(noindex|none)\b/i.test(tag.attrs.content || ''))) fail(file, 'noindex', 'Public sitemap page must not be noindex.');
+    if (utility && !robots.some(tag => /\bnoindex\b/i.test(tag.attrs.content || ''))) fail(file, 'noindex', 'Utility page must be noindex.');
+    if (utility && headTags.some(tag => tag.name === 'link' && hasRel(tag, 'alternate') && 'hreflang' in tag.attrs)) {
+      fail(file, 'hreflang-locale', 'Utility page must not declare a language cluster.');
+    }
     if (headTags.some(tag => tag.name === 'base')) fail(file, 'base-url', 'Base URLs are not supported by the static route contract.');
     const canonicals = headTags.filter(tag => tag.name === 'link' && hasRel(tag, 'canonical'));
-    if (canonicals.length !== 1 || canonicals[0].attrs.href !== expectedUrl) fail(file, 'canonical', `Expected one self-canonical: ${expectedUrl}`);
-    for (const tag of canonicals) {
-      const canonical = tag.attrs.href;
-      if (canonicalOwners.has(canonical)) fail(file, 'canonical-duplicate', `Canonical also used by ${canonicalOwners.get(canonical)}.`);
-      canonicalOwners.set(canonical, file);
+    if (utility) {
+      if (canonicals.length) fail(file, 'canonical', 'Utility page must not declare a canonical URL.');
+    } else {
+      if (canonicals.length !== 1 || canonicals[0].attrs.href !== expectedUrl) fail(file, 'canonical', `Expected one self-canonical: ${expectedUrl}`);
+      for (const tag of canonicals) {
+        const canonical = tag.attrs.href;
+        if (canonicalOwners.has(canonical)) fail(file, 'canonical-duplicate', `Canonical also used by ${canonicalOwners.get(canonical)}.`);
+        canonicalOwners.set(canonical, file);
+      }
     }
     const socialUrls = headTags.filter(tag => tag.name === 'meta' && tag.attrs.property === 'og:url');
-    if (socialUrls.some(tag => tag.attrs.content !== expectedUrl)) fail(file, 'social-url', 'Open Graph URL differs from the canonical route.');
+    if (!utility && socialUrls.some(tag => tag.attrs.content !== expectedUrl)) fail(file, 'social-url', 'Open Graph URL differs from the canonical route.');
     records.set(expectedUrl, {
-      file, locale: lang.toLowerCase(), url: expectedUrl, expectedLocales, alternates: alternates(headTags, file, expectedLocales),
+      file, locale: lang.toLowerCase(), url: expectedUrl, expectedLocales, alternates: utility ? new Map() : alternates(headTags, file, expectedLocales),
       ids: new Set(allTags.flatMap(tag => [tag.attrs.id, tag.name === 'a' ? tag.attrs.name : null]).filter(Boolean)),
       anchors: allTags.filter(tag => tag.name === 'a' && 'href' in tag.attrs).map(tag => tag.attrs.href),
     });
@@ -186,11 +197,12 @@ export function auditSite({ pages, files = new Set(pages.keys()), sitemap }) {
     if (locations.has(loc)) fail('sitemap.xml', 'sitemap-duplicate', `Duplicate URL: ${loc}`);
     locations.add(loc);
     const page = records.get(loc);
-    if (!page) { fail('sitemap.xml', 'sitemap-target', `Not a published canonical page: ${loc}`); continue; }
+    if (!page || UTILITY_PAGES.has(page.file)) { fail('sitemap.xml', 'sitemap-target', `Not a published canonical page: ${loc}`); continue; }
     const translated = alternates(tags(block), `sitemap.xml (${loc})`, page.expectedLocales);
     if (JSON.stringify([...translated].sort()) !== JSON.stringify([...page.alternates].sort())) fail('sitemap.xml', 'sitemap-alternates', `Alternates differ from HTML for ${loc}.`);
   }
   for (const page of records.values()) {
+    if (UTILITY_PAGES.has(page.file)) continue;
     if (!locations.has(page.url)) fail(page.file, 'sitemap-missing', 'Published page is missing from sitemap.xml.');
   }
   return { errors, pageCount: pages.size, linkCount, fragmentCount };

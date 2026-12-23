@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="This page is not on Mindrink.">
+    <meta name="robots" content="noindex,follow">
+    <title>Page not found | Mindrink</title>
+    <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicons/favicon-256x256.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+        .missing-page { min-height: 100vh; background: var(--soft-amber-bg); color: var(--text-dark); }
+        .missing-page main { max-width: 40rem; margin: 0 auto; padding: 48px 20px 64px; }
+        .missing-page .logo-section { margin-bottom: 28px; }
+        .missing-page h1 { margin: 0 0 12px; font-size: 2rem; line-height: 1.2; }
+        .missing-page p { margin: 0 0 24px; font-size: 1.125rem; line-height: 1.5; }
+        .missing-page .missing-actions { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 32px; }
+        .missing-page .missing-actions a { color: var(--text-dark); font-weight: 600; }
+        .missing-page .missing-languages { display: flex; flex-wrap: wrap; gap: 10px 16px; padding: 0; margin: 0; list-style: none; }
+        .missing-page .missing-languages a { color: var(--text-dark); }
+    </style>
+</head>
+<body class="missing-page">
+    <main>
+        <div class="logo-section">
+            <a href="/" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit;">
+                <img src="/assets/mindrink_icon_256.png" alt="Mindrink Logo" class="logo-img" width="32" height="32">
+                <span class="logo-text">Mindrink</span>
+            </a>
+        </div>
+        <h1>Page not found</h1>
+        <p id="missing-copy">This page is not on Mindrink.</p>
+        <p class="missing-actions">
+            <a id="missing-home" href="/">Home</a>
+            <a id="missing-calculator" href="/alcohol-unit-calculator/">Alcohol unit calculator</a>
+        </p>
+        <ul class="missing-languages">
+            <li><a href="/">English</a></li>
+            <li><a href="/fr/">Français</a></li>
+            <li><a href="/de/">Deutsch</a></li>
+            <li><a href="/es/">Español</a></li>
+            <li><a href="/pt/">Português</a></li>
+            <li><a href="/id/">Bahasa Indonesia</a></li>
+            <li><a href="/it/">Italiano</a></li>
+            <li><a href="/ja/">日本語</a></li>
+        </ul>
+    </main>
+    <script>
+        (function () {
+            var pages = {
+                en: { copy: 'This page is not on Mindrink.', home: 'Home', calculator: 'Alcohol unit calculator', homeHref: '/', calculatorHref: '/alcohol-unit-calculator/' },
+                fr: { copy: 'Cette page n’est pas sur Mindrink.', home: 'Accueil', calculator: 'Calculateur d’unités d’alcool', homeHref: '/fr/', calculatorHref: '/fr/alcohol-unit-calculator/' },
+                de: { copy: 'Diese Seite gibt es auf Mindrink nicht.', home: 'Startseite', calculator: 'Einheiten-Rechner', homeHref: '/de/', calculatorHref: '/de/alcohol-unit-calculator/' },
+                es: { copy: 'Esta página no está en Mindrink.', home: 'Inicio', calculator: 'Calculadora de UBE y gramos de alcohol', homeHref: '/es/', calculatorHref: '/es/alcohol-unit-calculator/' },
+                pt: { copy: 'Esta página não está no Mindrink.', home: 'Início', calculator: 'Calculadora de unidades e gramas de álcool', homeHref: '/pt/', calculatorHref: '/pt/alcohol-unit-calculator/' },
+                id: { copy: 'Halaman ini tidak ada di Mindrink.', home: 'Beranda', calculator: 'Kalkulator unit alkohol', homeHref: '/id/', calculatorHref: '/id/alcohol-unit-calculator/' },
+                it: { copy: 'Questa pagina non è su Mindrink.', home: 'Home', calculator: 'Calcolatore unità alcoliche', homeHref: '/it/', calculatorHref: '/it/alcohol-unit-calculator/' },
+                ja: { copy: 'このページはMindrinkにありません。', home: 'ホーム', calculator: '純アルコール量計算機', homeHref: '/ja/', calculatorHref: '/ja/alcohol-unit-calculator/' }
+            };
+            var prefix = (location.pathname.split('/').filter(Boolean)[0] || '').toLowerCase();
+            var page = pages[prefix] || pages.en;
+            document.documentElement.lang = prefix in pages ? prefix : 'en';
+            document.getElementById('missing-copy').textContent = page.copy;
+            var home = document.getElementById('missing-home');
+            home.href = page.homeHref;
+            home.textContent = page.home;
+            var calculator = document.getElementById('missing-calculator');
+            calculator.href = page.calculatorHref;
+            calculator.textContent = page.calculator;
+            var logo = document.querySelector('.logo-section a');
+            if (logo) logo.href = page.homeHref;
+        })();
+    </script>
+    <script type="module" src="/scripts/analytics.js?v=analytics-20261216"></script>
+</body>
+</html>
