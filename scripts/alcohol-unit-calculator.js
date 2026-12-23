@@ -778,7 +778,12 @@ function setupCommonExamples() {
     renderDraftResults(true);
     back.hidden = false;
     restoreServingReturnNote();
-    focusExample(back, 'start');
+    if (guide && !guide.hidden) {
+      back.focus({ preventScroll: true });
+      guide.scrollIntoView({ block: 'start', behavior: 'instant' });
+    } else {
+      focusExample(back, 'start');
+    }
   }
 
   // A reader can scroll back to the editor without answering the question.

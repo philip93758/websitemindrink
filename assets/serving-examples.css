@@ -82,7 +82,7 @@ table.serving-table {
 
 .drink-editor { position: relative; }
 .serving-target { position: absolute; top: 0; scroll-margin-top: 84px; }
-.serving-return { justify-self: start; gap: 5px; }
+.serving-return { justify-self: start; gap: 5px; scroll-margin-top: 96px; }
 
 @media (max-width: 480px) {
     .serving-table tr > :is(th, td) { padding: 7px; }

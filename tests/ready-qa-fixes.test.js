@@ -17,14 +17,22 @@ test('calculator script protects the header logo and restores the serving-return
 
 test('homepage skip link and reassurance dots stay readable', () => {
   const css = read('assets/homepage/homepage.css');
-  assert.match(css, /home-skip-link:focus \{ top: 76px/);
+  assert.match(css, /home-skip-link:focus \{ top: 8px; left: max\(176px/);
+  assert.match(css, /home-hero-facts li \{ flex: none; white-space: nowrap; \}/);
   assert.match(css, /home-hero-facts li \+ li::before \{ content: '\\00b7\\00a0'/);
+  assert.match(read('assets/homepage/homepage-ja.css'), /home-hero-copy \{ line-break: strict; \}/);
   for (const locale of locales) {
     const path = locale === 'en' ? 'index.html' : locale + '/index.html';
     const html = read(path);
     assert.match(html, /class="home-skip-link"/);
     assert.match(html, /class="home-hero-facts"/);
   }
+});
+
+test('calculator keeps the serving-guide return clear of the sticky header', () => {
+  const js = read('scripts/alcohol-unit-calculator.js');
+  assert.match(js, /guide\.scrollIntoView\(\{ block: 'start', behavior: 'instant' \}\)/);
+  assert.match(read('assets/serving-examples.css'), /serving-return \{ justify-self: start; gap: 5px; scroll-margin-top: 96px; \}/);
 });
 
 for (const locale of locales) {
