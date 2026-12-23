@@ -41,9 +41,9 @@ body.home-page {
 .home-page .home-hero .home-store-links { justify-content: flex-start; margin-top: 20px; }
 .home-page .home-store-link.btn { display: flex; align-items: center; justify-content: center; height: 62px; padding: 0; border: 0; border-radius: 6px; background: transparent; box-shadow: none; text-decoration: none; transform: none; transition: opacity 140ms ease; }
 .home-page .home-store-link:hover { opacity: .78; }
-.home-page .home-store-link.home-apple { width: 158px; }
+.home-page .home-store-link.home-apple { width: auto; min-width: 158px; }
 .home-page .home-store-link.home-google { width: 181px; }
-.home-page .home-apple img { display: block; width: 150px; height: 50px; }
+.home-page .home-apple img { display: block; width: auto; height: 50px; }
 .home-page .home-google img { display: block; width: 181px; height: auto; }
 .home-page .home-hero-facts { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; list-style: none; color: var(--text-light); font-size: 13px; }
 .home-page .home-hero-facts li { flex: none; white-space: nowrap; }
@@ -109,8 +109,8 @@ body.home-page {
 .home-page .home-download-copy { max-width: 520px; margin: 12px auto 0; color: #e6e6e6; font-size: 18px; }
 .home-page .home-download .home-store-links { margin-top: 22px; }
 .home-page .home-download .home-store-link { height: 76px; flex: none; }
-.home-page .home-download .home-store-link.home-apple { width: 158px; }
-.home-page .home-download .home-apple img { width: 150px; height: 50px; }
+.home-page .home-download .home-store-link.home-apple { width: auto; min-width: 158px; }
+.home-page .home-download .home-apple img { width: auto; height: 50px; }
 .home-page .home-download .home-store-link.home-google { width: 188px; }
 .home-page .home-download .home-google img { width: 188px; height: auto; }
 .home-page .home-download-facts { margin-top: 12px; color: #d0d0d0; font-size: 14px; }
@@ -170,8 +170,8 @@ body.home-page {
     .home-page .home-hero-artwork { position: relative; right: auto; bottom: auto; width: 220px; height: 220px; margin-top: 6px; }
     .home-page .home-hero .home-store-links { gap: 0; }
     .home-page .home-hero .home-store-link.btn { height: 60px; flex: none; }
-    .home-page .home-hero .home-store-link.home-apple { width: 126px; }
-    .home-page .home-hero .home-apple img { width: 120px; height: 40px; }
+    .home-page .home-hero .home-store-link.home-apple { width: auto; min-width: 126px; }
+    .home-page .home-hero .home-apple img { width: auto; height: 40px; }
     /* Google's supplied badge includes transparent clear space around its 40px face. */
     .home-page .home-hero .home-store-link.home-google, .home-page .home-hero .home-google img { width: 154px; }
     .home-page .home-analysis-row, .home-page .home-logging-row { column-gap: 48px; }
@@ -214,8 +214,8 @@ body.home-page {
     .home-page .home-hero-artwork img { object-fit: cover; }
     .home-page .home-store-links { gap: 0; }
     .home-page .home-store-link.btn { height: 58px; }
-    .home-page .home-store-link.home-apple { width: 151px; }
-    .home-page .home-apple img { width: 142px; height: auto; }
+    .home-page .home-store-link.home-apple { width: auto; min-width: 151px; }
+    .home-page .home-apple img { width: auto; height: 47px; }
     .home-page .home-store-link.home-google, .home-page .home-google img { width: 170px; }
     .home-page .home-hero-facts { margin-top: 2px; font-size: 12px; gap: 6px 10px; }
     .home-page .home-hero-facts li + li::before { margin-right: 10px; }

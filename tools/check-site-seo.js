@@ -5,6 +5,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const ORIGIN = 'https://mindrink.me';
 export const LOCALES = ['en', 'de', 'fr', 'es', 'pt', 'it', 'ja', 'id'];
+export const HREFLANG_LOCALES = LOCALES.map(locale => locale === 'pt' ? 'pt-br' : locale);
+export const htmlLangForPrefix = prefix => prefix === 'en-gb' ? 'en-GB' : prefix === 'pt' ? 'pt-BR' : LOCALES.includes(prefix) ? prefix : 'en';
 // Match the public artifact staged in deploy-pages.yml, not private authoring files.
 // A regression test guards this list against changes to that workflow.
 export const PUBLIC_DIRECTORIES = [
@@ -105,11 +107,11 @@ export function auditSite({ pages, files = new Set(pages.keys()), sitemap }) {
     const expectedUrl = urlForPath(file);
     const prefix = file.split('/')[0];
     const isCalculator = /^(?:[^/]+\/)?alcohol-unit-calculator\/index\.html$/.test(file);
-    let expectedLocales = [...LOCALES, 'x-default'];
-    if (isCalculator) expectedLocales = [...LOCALES, 'en-gb', 'x-default'];
+    let expectedLocales = [...HREFLANG_LOCALES, 'x-default'];
+    if (isCalculator) expectedLocales = [...HREFLANG_LOCALES, 'en-gb', 'x-default'];
     // Standalone resources have no translated equivalents.
     if (file === 'de/hilfe/index.html' || file === 'around-the-web/index.html') expectedLocales = [];
-    const lang = prefix === 'en-gb' ? 'en-GB' : LOCALES.includes(prefix) ? prefix : 'en';
+    const lang = htmlLangForPrefix(prefix);
     const utility = UTILITY_PAGES.has(file);
     if (utility) expectedLocales = [];
     const htmlTags = allTags.filter(tag => tag.name === 'html');

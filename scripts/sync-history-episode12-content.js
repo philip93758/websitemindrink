@@ -237,7 +237,7 @@ ${parsed.body.split('\n').map(line => `                ${line}`).join('\n')}
     const schema = JSON.parse(json);
     if (schema['@type'] === 'Article') {
       delete schema.alternativeHeadline;
-      Object.assign(schema, { headline: parsed.title, description: EPISODE12_LOCALES[locale].description, image: `${ORIGIN}/${EPISODE12_ASSETS}/ur-ziggurat-lubinski-1440.webp`, url, datePublished: published, dateModified: modified, inLanguage: locale });
+      Object.assign(schema, { headline: parsed.title, description: EPISODE12_LOCALES[locale].description, image: `${ORIGIN}/${EPISODE12_ASSETS}/ur-ziggurat-lubinski-1440.webp`, url, datePublished: published, dateModified: modified, inLanguage: locale === 'pt' ? 'pt-BR' : locale });
       schema.mainEntityOfPage['@id'] = url;
     } else if (schema['@type'] === 'BreadcrumbList') {
       Object.assign(schema.itemListElement[2], { name: parsed.title, item: url });
@@ -324,7 +324,7 @@ export function syncEpisode12(sourceDirectory, { check = false, locales, approve
   for (const locale of Object.keys(EPISODE12_LOCALES)) {
     const url = `${ORIGIN}/${editionPrefix(locale)}science/${EPISODE12_SLUG}`;
     if (sitemap.includes(`<loc>${url}</loc>`)) continue;
-    const alternates = [...Object.keys(EPISODE12_LOCALES), 'x-default'].map(language => `    <xhtml:link rel="alternate" hreflang="${language}" href="${ORIGIN}/${editionPrefix(language === 'x-default' ? 'en' : language)}science/${EPISODE12_SLUG}"/>`).join('\n');
+    const alternates = [...Object.keys(EPISODE12_LOCALES), 'x-default'].map(language => `    <xhtml:link rel="alternate" hreflang="${language === 'pt' ? 'pt-BR' : language}" href="${ORIGIN}/${editionPrefix(language === 'x-default' ? 'en' : language)}science/${EPISODE12_SLUG}"/>`).join('\n');
     sitemap = sitemap.replace('</urlset>', `  <url>\n    <loc>${url}</loc>\n${alternates}\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n</urlset>`);
   }
   queue(sitemapPath, sitemap);

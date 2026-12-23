@@ -18,8 +18,8 @@ for (const locale of ['en', 'fr', 'de', 'es', 'pt', 'it', 'ja', 'id']) {
     assert.deepEqual([...list.matchAll(/<dt><a [^>]+>([^<]+)<\/a> <span>/g)].map(match => match[1]),
       ['DrinkControl', 'Reframe', 'Try Dry', 'Mindrink']);
     const destinations = links(panel(read(prefix + comparisonPath)));
-    assert.equal(destinations.length, 8);
-    assert.equal(sources.length, 7);
+    assert.equal(destinations.length, 11);
+    assert.equal(sources.length, 10);
     assert.deepEqual(destinations.filter(href => href.startsWith('https://')), sources);
     assert.deepEqual(destinations.filter(href => href.startsWith('/')), ['/' + prefix + weekPath + '#example-week']);
 

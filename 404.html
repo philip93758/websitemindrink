@@ -30,7 +30,7 @@
                 <span class="logo-text">Mindrink</span>
             </a>
         </div>
-        <h1>Page not found</h1>
+        <h1 id="missing-title">Page not found</h1>
         <p id="missing-copy">This page is not on Mindrink.</p>
         <p class="missing-actions">
             <a id="missing-home" href="/">Home</a>
@@ -50,18 +50,20 @@
     <script>
         (function () {
             var pages = {
-                en: { copy: 'This page is not on Mindrink.', home: 'Home', calculator: 'Alcohol unit calculator', homeHref: '/', calculatorHref: '/alcohol-unit-calculator/' },
-                fr: { copy: 'Cette page n’est pas sur Mindrink.', home: 'Accueil', calculator: 'Calculateur d’unités d’alcool', homeHref: '/fr/', calculatorHref: '/fr/alcohol-unit-calculator/' },
-                de: { copy: 'Diese Seite gibt es auf Mindrink nicht.', home: 'Startseite', calculator: 'Einheiten-Rechner', homeHref: '/de/', calculatorHref: '/de/alcohol-unit-calculator/' },
-                es: { copy: 'Esta página no está en Mindrink.', home: 'Inicio', calculator: 'Calculadora de UBE y gramos de alcohol', homeHref: '/es/', calculatorHref: '/es/alcohol-unit-calculator/' },
-                pt: { copy: 'Esta página não está no Mindrink.', home: 'Início', calculator: 'Calculadora de unidades e gramas de álcool', homeHref: '/pt/', calculatorHref: '/pt/alcohol-unit-calculator/' },
-                id: { copy: 'Halaman ini tidak ada di Mindrink.', home: 'Beranda', calculator: 'Kalkulator unit alkohol', homeHref: '/id/', calculatorHref: '/id/alcohol-unit-calculator/' },
-                it: { copy: 'Questa pagina non è su Mindrink.', home: 'Home', calculator: 'Calcolatore unità alcoliche', homeHref: '/it/', calculatorHref: '/it/alcohol-unit-calculator/' },
-                ja: { copy: 'このページはMindrinkにありません。', home: 'ホーム', calculator: '純アルコール量計算機', homeHref: '/ja/', calculatorHref: '/ja/alcohol-unit-calculator/' }
+                en: { heading: 'Page not found', copy: 'This page is not on Mindrink.', home: 'Home', calculator: 'Alcohol unit calculator', homeHref: '/', calculatorHref: '/alcohol-unit-calculator/' },
+                fr: { heading: 'Page introuvable', copy: 'Cette page n’est pas sur Mindrink.', home: 'Accueil', calculator: 'Calculateur d’unités d’alcool', homeHref: '/fr/', calculatorHref: '/fr/alcohol-unit-calculator/' },
+                de: { heading: 'Seite nicht gefunden', copy: 'Diese Seite gibt es auf Mindrink nicht.', home: 'Startseite', calculator: 'Einheiten-Rechner', homeHref: '/de/', calculatorHref: '/de/alcohol-unit-calculator/' },
+                es: { heading: 'Página no encontrada', copy: 'Esta página no está en Mindrink.', home: 'Inicio', calculator: 'Calculadora de UBE y gramos de alcohol', homeHref: '/es/', calculatorHref: '/es/alcohol-unit-calculator/' },
+                pt: { heading: 'Página não encontrada', copy: 'Esta página não está no Mindrink.', home: 'Início', calculator: 'Calculadora de unidades e gramas de álcool', homeHref: '/pt/', calculatorHref: '/pt/alcohol-unit-calculator/' },
+                id: { heading: 'Halaman tidak ditemukan', copy: 'Halaman ini tidak ada di Mindrink.', home: 'Beranda', calculator: 'Kalkulator unit alkohol', homeHref: '/id/', calculatorHref: '/id/alcohol-unit-calculator/' },
+                it: { heading: 'Pagina non trovata', copy: 'Questa pagina non è su Mindrink.', home: 'Home', calculator: 'Calcolatore unità alcoliche', homeHref: '/it/', calculatorHref: '/it/alcohol-unit-calculator/' },
+                ja: { heading: 'ページが見つかりません', copy: 'このページはMindrinkにありません。', home: 'ホーム', calculator: '純アルコール量計算機', homeHref: '/ja/', calculatorHref: '/ja/alcohol-unit-calculator/' }
             };
             var prefix = (location.pathname.split('/').filter(Boolean)[0] || '').toLowerCase();
             var page = pages[prefix] || pages.en;
-            document.documentElement.lang = prefix in pages ? prefix : 'en';
+            document.documentElement.lang = prefix === 'pt' ? 'pt-BR' : (prefix in pages ? prefix : 'en');
+            document.getElementById('missing-title').textContent = page.heading;
+            document.title = page.heading + ' | Mindrink';
             document.getElementById('missing-copy').textContent = page.copy;
             var home = document.getElementById('missing-home');
             home.href = page.homeHref;

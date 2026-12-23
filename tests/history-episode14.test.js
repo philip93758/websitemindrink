@@ -45,7 +45,7 @@ for (const [locale, expected] of Object.entries(hashes)) {
     assert.ok(html.includes(`href="/${prefix}science/egypt-drinking-with-the-gods.html" rel="prev"`));
     for (const language of Object.keys(hashes)) {
       const other = language === 'en' ? '' : `${language}/`;
-      assert.ok(html.includes(`hreflang="${language}" href="https://mindrink.me/${other}science/${slug}"`));
+      assert.ok(html.includes(`hreflang="${language === 'pt' ? 'pt-BR' : language}" href="https://mindrink.me/${other}science/${slug}"`));
       assert.ok(html.includes(`<a href="/${other}science/${slug}" class="language-option`));
     }
     assert.ok(read(`${prefix}science/index.html`).includes(`href="/${prefix}science/${slug}"`));

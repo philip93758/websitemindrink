@@ -15,7 +15,7 @@ for (const locale of Object.keys(EPISODE12_LOCALES)) {
   test(`Episode 1.2 ${locale}: continuous essay, responsive images and replacement figures`, () => {
     const prefix = editionPrefix(locale);
     const html = read(`${prefix}science/${EPISODE12_SLUG}`);
-    assert.match(html, new RegExp(`<html lang="${locale}">`));
+    assert.match(html, new RegExp(`<html lang="${locale === 'pt' ? 'pt-BR' : locale}">`));
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
     assert.equal((html.match(/<h2\b/g) || []).length, 4);
     assert.equal((html.match(/<h3\b/g) || []).length, 0);
@@ -54,7 +54,7 @@ for (const locale of Object.keys(EPISODE12_LOCALES)) {
     const title = html.match(/<h1 class="history-title">([^<]+)<\/h1>/)[1];
     const article = schemas(html).find(schema => schema['@type'] === 'Article');
     assert.equal(article.headline, title);
-    assert.equal(article.inLanguage, locale);
+    assert.equal(article.inLanguage, locale === 'pt' ? 'pt-BR' : locale);
     assert.equal(article.url, url);
     assert.equal(article.mainEntityOfPage['@id'], url);
     assert.match(article.datePublished, /^\d{4}-\d{2}-\d{2}$/);
@@ -63,7 +63,7 @@ for (const locale of Object.keys(EPISODE12_LOCALES)) {
     assert.equal((html.match(/<link rel="alternate" hreflang=/g) || []).length, 9);
     for (const alternate of Object.keys(EPISODE12_LOCALES)) {
       const destination = `/${editionPrefix(alternate)}science/${EPISODE12_SLUG}`;
-      assert.ok(html.includes(`hreflang="${alternate}" href="https://mindrink.me${destination}"`));
+      assert.ok(html.includes(`hreflang="${alternate === 'pt' ? 'pt-BR' : alternate}" href="https://mindrink.me${destination}"`));
       assert.ok(html.includes(`<a href="${destination}" class="language-option`));
     }
     const previous = read(`${prefix}science/who-invented-alcohol.html`);

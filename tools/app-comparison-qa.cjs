@@ -206,7 +206,7 @@ async function panel(p, f, touch, key) {
   await checkOverflow(p);
   assert.deepEqual(
     await box.locator('dl>div').evaluateAll((ds) => ds.map((d) => d.querySelectorAll('a').length)),
-    [2, 2, 1, 3],
+    [3, 2, 3, 3],
   );
   assert.deepEqual(
     await box.locator('a').evaluateAll((as) => as.map((a) => [a.getAttribute('href'), a.textContent])),
@@ -220,7 +220,7 @@ async function panel(p, f, touch, key) {
         return [r.width, r.height, r.top, r.bottom];
       }),
     );
-  assert.equal(sizes.length, 17);
+  assert.equal(sizes.length, 20);
   assert.ok(
     sizes.every(([w, h, t], i) => w >= 44 && h >= 44 && (!i || t >= sizes[i - 1][3] - 1)),
     JSON.stringify(sizes),
@@ -298,11 +298,11 @@ async function opening(p, response, lang, r) {
   assert.deepEqual(meta[0], meta[1]);
   const m = meta[0];
   assert.deepEqual(m.fields, expected);
-  assert.equal(m.lang, lang);
+  assert.equal(m.lang, lang === 'pt' ? 'pt-BR' : lang);
   assert.equal(m.headline, heading);
   if (lang === 'de') assert.equal(m.summary, description);
   assert.equal(m.canonical, r.url.replace(origin, 'https://mindrink.me'));
-  assert.deepEqual(m.locales, [...langs, 'x-default'].sort());
+  assert.deepEqual(m.locales, [...langs.map(locale => locale === 'pt' ? 'pt-BR' : locale), 'x-default'].sort());
   r.metadata = true;
   r.hero = await p.evaluate(() => {
     const header = document.querySelector('header').getBoundingClientRect().bottom;

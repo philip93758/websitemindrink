@@ -84,17 +84,17 @@ for (const locale of Object.keys(EPISODE13_LOCALES)) {
     assert.equal((html.match(/srcset="[^"]+" sizes="[^"]+"/g) || []).length, 5);
     assert.equal((html.match(/class="history-image-credit"/g) || []).length, 5);
     assert.equal((html.match(/<link rel="alternate" hreflang=/g) || []).length, 9);
-    assert.match(html, new RegExp(`<html lang="${locale}">`));
+    assert.match(html, new RegExp(`<html lang="${locale === 'pt' ? 'pt-BR' : locale}">`));
     assert.ok(html.includes(`<link rel="canonical" href="${url}">`));
     for (const other of Object.keys(EPISODE13_LOCALES)) {
       const route = `/${episode13Prefix(other)}science/${EPISODE13_SLUG}`;
-      assert.ok(html.includes(`hreflang="${other}" href="https://mindrink.me${route}"`));
+      assert.ok(html.includes(`hreflang="${other === 'pt' ? 'pt-BR' : other}" href="https://mindrink.me${route}"`));
       assert.ok(html.includes(`<a href="${route}" class="language-option`));
     }
     const article = schemas(html).find(s => s['@type'] === 'Article');
     assert.equal(article.headline, decode(html.match(/<h1 class="history-title">([^<]+)<\/h1>/)[1]));
     assert.equal(article.url, url);
-    assert.equal(article.inLanguage, locale);
+    assert.equal(article.inLanguage, locale === 'pt' ? 'pt-BR' : locale);
     assert.equal(article.mainEntityOfPage['@id'], url);
     assert.match(article.datePublished, /^\d{4}-\d{2}-\d{2}$/);
     assert.equal(article.datePublished, '2026-10-19', 'a content refresh must retain the original publication date');

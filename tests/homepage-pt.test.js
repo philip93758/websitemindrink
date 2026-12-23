@@ -30,7 +30,7 @@ test('Portuguese navigation and resources keep their localized destinations', ()
 });
 
 test('Portuguese metadata, images and store links are consistent', () => {
-    assert.match(html, /<html lang="pt">/);
+    assert.match(html, /<html lang="pt-BR">/);
     assert.match(html, /<link rel="canonical" href="https:\/\/mindrink\.me\/pt\/">/);
     assert.match(html, /<meta property="og:locale" content="pt_BR">/);
     const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));

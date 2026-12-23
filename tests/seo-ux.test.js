@@ -99,6 +99,10 @@ test('English FAQ structured answers match the visible revised answers', () => {
   assert.equal(schema.mainEntity.length, 9);
   for (const question of schema.mainEntity) {
     assert.ok(html.includes(`<h3>${question.name}</h3>`));
-    assert.ok(html.includes(`<p>${question.acceptedAnswer.text}</p>`));
+    const visible = html.match(new RegExp(`<h3>${question.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</h3>\\s*<p>([\\s\\S]*?)</p>`));
+    assert.ok(visible, question.name);
+    assert.equal(visible[1].replace(/<[^>]*>/g, ''), question.acceptedAnswer.text);
   }
+  assert.match(html, /See the <a href="\/methodology.html">methodology<\/a>\./);
+  assert.ok(schema.mainEntity[0].acceptedAnswer.text.includes('See the methodology.'));
 });

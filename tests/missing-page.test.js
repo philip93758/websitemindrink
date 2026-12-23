@@ -14,6 +14,8 @@ test('missing-page utility stays out of the sitemap and keeps the English fallba
   assert.doesNotMatch(html, /rel="canonical"/);
   assert.doesNotMatch(html, /hreflang=/);
   assert.doesNotMatch(html, /<footer\b/);
+  assert.match(html, /<h1 id="missing-title">Page not found<\/h1>/);
+  assert.match(html, /<title>Page not found \| Mindrink<\/title>/);
   assert.match(html, /This page is not on Mindrink\./);
   assert.match(html, /href="\/">Home<\/a>/);
   assert.match(html, /href="\/alcohol-unit-calculator\/">Alcohol unit calculator<\/a>/);
@@ -23,12 +25,15 @@ test('missing-page utility stays out of the sitemap and keeps the English fallba
 });
 
 test('missing-page script maps language prefixes and keeps English for en-gb', () => {
-  assert.match(html, /fr: \{ copy: 'Cette page n’est pas sur Mindrink\.'/);
-  assert.match(html, /de: \{ copy: 'Diese Seite gibt es auf Mindrink nicht\.'/);
-  assert.match(html, /es: \{ copy: 'Esta página no está en Mindrink\.'/);
-  assert.match(html, /pt: \{ copy: 'Esta página não está no Mindrink\.'/);
-  assert.match(html, /id: \{ copy: 'Halaman ini tidak ada di Mindrink\.'/);
-  assert.match(html, /it: \{ copy: 'Questa pagina non è su Mindrink\.'/);
-  assert.match(html, /ja: \{ copy: 'このページはMindrinkにありません。'/);
+  assert.match(html, /en: \{ heading: 'Page not found'/);
+  assert.match(html, /fr: \{ heading: 'Page introuvable', copy: 'Cette page n’est pas sur Mindrink\.'/);
+  assert.match(html, /de: \{ heading: 'Seite nicht gefunden', copy: 'Diese Seite gibt es auf Mindrink nicht\.'/);
+  assert.match(html, /es: \{ heading: 'Página no encontrada', copy: 'Esta página no está en Mindrink\.'/);
+  assert.match(html, /pt: \{ heading: 'Página não encontrada', copy: 'Esta página não está no Mindrink\.'/);
+  assert.match(html, /id: \{ heading: 'Halaman tidak ditemukan', copy: 'Halaman ini tidak ada di Mindrink\.'/);
+  assert.match(html, /it: \{ heading: 'Pagina non trovata', copy: 'Questa pagina non è su Mindrink\.'/);
+  assert.match(html, /ja: \{ heading: 'ページが見つかりません', copy: 'このページはMindrinkにありません。'/);
   assert.match(html, /pages\[prefix\] \|\| pages\.en/);
+  assert.match(html, /document\.documentElement\.lang = prefix === 'pt' \? 'pt-BR'/);
+  assert.match(html, /document\.title = page\.heading \+ ' \| Mindrink'/);
 });

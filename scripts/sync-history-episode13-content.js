@@ -234,7 +234,7 @@ ${parsed.body.split('\n').map(line => `                ${line}`).join('\n')}
     </main>`);
   page = page.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (_match, json) => {
     const schema = JSON.parse(json);
-    if (schema['@type'] === 'Article') Object.assign(schema, { headline: parsed.title, description: EPISODE13_LOCALES[locale].description, image: socialImage, url, datePublished: published, dateModified: modified, inLanguage: locale, mainEntityOfPage: { '@type': 'WebPage', '@id': url } });
+    if (schema['@type'] === 'Article') Object.assign(schema, { headline: parsed.title, description: EPISODE13_LOCALES[locale].description, image: socialImage, url, datePublished: published, dateModified: modified, inLanguage: locale === 'pt' ? 'pt-BR' : locale, mainEntityOfPage: { '@type': 'WebPage', '@id': url } });
     else if (schema['@type'] === 'BreadcrumbList') Object.assign(schema.itemListElement[2], { name: parsed.title, item: url });
     return `<script type="application/ld+json">\n${JSON.stringify(schema, null, 2).replaceAll('<', '\\u003c')}\n    </script>`;
   });
@@ -297,7 +297,7 @@ export function syncEpisode13(sourceDirectory, { check = false, locale: requeste
   for (const locale of requestedLocale ? [requestedLocale] : Object.keys(EPISODE13_LOCALES)) {
     const url = `${ORIGIN}/${episode13Prefix(locale)}science/${EPISODE13_SLUG}`;
     if (sitemap.includes(`<loc>${url}</loc>`)) continue;
-    const alternates = [...Object.keys(EPISODE13_LOCALES), 'x-default'].map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${ORIGIN}/${episode13Prefix(l === 'x-default' ? 'en' : l)}science/${EPISODE13_SLUG}"/>`).join('\n');
+    const alternates = [...Object.keys(EPISODE13_LOCALES), 'x-default'].map(l => `    <xhtml:link rel="alternate" hreflang="${l === 'pt' ? 'pt-BR' : l}" href="${ORIGIN}/${episode13Prefix(l === 'x-default' ? 'en' : l)}science/${EPISODE13_SLUG}"/>`).join('\n');
     sitemap = sitemap.replace('</urlset>', `  <url>\n    <loc>${url}</loc>\n${alternates}\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n</urlset>`);
   }
   queue(sitemapPath, sitemap);

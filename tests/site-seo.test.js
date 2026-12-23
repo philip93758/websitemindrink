@@ -7,11 +7,13 @@ import { auditSite, readSite, LOCALES, ORIGIN, PUBLIC_DIRECTORIES, PUBLIC_ROOT_F
 
 const route = locale => `${ORIGIN}/${locale === 'en' ? '' : `${locale}/`}guide.html`;
 const path = locale => `${locale === 'en' ? '' : `${locale}/`}guide.html`;
+const htmlLang = locale => locale === 'pt' ? 'pt-BR' : locale;
+const hreflang = locale => locale === 'pt' ? 'pt-BR' : locale;
 const alternateTags = (tag = 'link') => [...LOCALES, 'x-default'].map(locale =>
-  `<${tag} href='${route(locale === 'x-default' ? 'en' : locale)}' hreflang='${locale}' rel='alternate'/>`).join('\n');
+  `<${tag} href='${route(locale === 'x-default' ? 'en' : locale)}' hreflang='${locale === 'x-default' ? 'x-default' : hreflang(locale)}' rel='alternate'/>`).join('\n');
 const xmlBlock = locale => `<url><loc>${route(locale)}</loc>${alternateTags('xhtml:link')}</url>`;
 function fixture() {
-  const pages = new Map(LOCALES.map(locale => [path(locale), `<!doctype html><html lang="${locale}"><head>
+  const pages = new Map(LOCALES.map(locale => [path(locale), `<!doctype html><html lang="${htmlLang(locale)}"><head>
     <title>Guide ${locale}</title><meta content='A useful description' name='description'>
     <link href='${route(locale)}' rel='canonical'>${alternateTags()}
     </head><body><h1>Guide</h1><p id='résumé'>Summary</p><a href='#r%C3%A9sum%C3%A9'>Jump</a>

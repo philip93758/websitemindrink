@@ -82,3 +82,17 @@ test('homepage styling stays scoped and navigation uses the shared accessible me
         assert.match(localized, /scripts\/navigation\.js/);
     }
 });
+
+test('localized homepages use official locale store badges in both rows', () => {
+    assert.equal([...html.matchAll(/src="\/assets\/homepage\/app-store\.svg"/g)].length, 2);
+    assert.equal([...html.matchAll(/src="\/assets\/homepage\/google-play\.png"/g)].length, 2);
+    for (const locale of ['fr', 'de', 'es', 'pt', 'id', 'it', 'ja']) {
+        const localized = read(`${locale}/index.html`);
+        assert.equal([...localized.matchAll(new RegExp(`src="/assets/homepage/app-store-${locale}\\.svg"`, 'g'))].length, 2);
+        assert.equal([...localized.matchAll(new RegExp(`src="/assets/homepage/google-play-${locale}\\.png"`, 'g'))].length, 2);
+        assert.doesNotMatch(localized, /src="\/assets\/homepage\/app-store\.svg"/);
+        assert.doesNotMatch(localized, /src="\/assets\/homepage\/google-play\.png"/);
+        assert.match(localized, /https:\/\/apps\.apple\.com\/us\/app\/mindrink\/id6756892721/);
+        assert.match(localized, /https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.mindrink\.app/);
+    }
+});

@@ -92,7 +92,7 @@ for (const [locale, hash] of Object.entries(hashes)) {
     for (const lang of Object.keys(hashes)) {
       const href = route(lang) + japanSlug;
       assert.ok(html.includes(`href="${href}" class="language-option`));
-      assert.ok(html.includes(`hreflang="${lang}" href="https://mindrink.me${href}"`));
+      assert.ok(html.includes(`hreflang="${lang === 'pt' ? 'pt-BR' : lang}" href="https://mindrink.me${href}"`));
     }
     assert.ok(html.includes(`href="${dir}greece-wine-and-the-human-mind.html" rel="prev"`));
     assert.ok(html.includes(`href="${dir}">`));
