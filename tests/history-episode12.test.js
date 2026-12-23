@@ -122,6 +122,9 @@ test('Episode 1.2 importer accepts the continuous essay and replacement figures'
   assert.doesNotMatch(parsed.body, /puabi-inscribed-seal-mcphee|hammurabi-inscription-rama/);
   assert.match(parsed.body, /href="#ref-1" aria-label="Reference 1"/);
   assert.throws(() => parseEpisode12(essayFixture().replace('Lead 1.', 'Lead 1.\n\nLead 2.'), 'en'));
+  const approved = parseEpisode12(essayFixture().replaceAll('(_assets/selected/', '(../_assets/selected/'), 'en');
+  assert.equal(approved.lead, parsed.lead);
+  assert.equal(approved.body, parsed.body);
 });
 
 test('Episode 1.2 importer rejects unsupported structure instead of dropping source content', () => {

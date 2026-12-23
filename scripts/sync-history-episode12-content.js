@@ -63,7 +63,7 @@ function inline(markdown, locale, citations = true) {
 function figureHtml(block, locale, key) {
   const image = EPISODE12_IMAGES[key];
   if (!image) throw new Error(`Unknown illustration: ${key}`);
-  const match = block.match(/^!\[([^\]]+)\]\(_assets\/selected\/([^\s)]+)\)\n\n\*([\s\S]+?)\*\n\n([\s\S]+)$/);
+  const match = block.match(/^!\[([^\]]+)\]\((?:\.\.\/)?_assets\/selected\/([^\s)]+)\)\n\n\*([\s\S]+?)\*\n\n([\s\S]+)$/);
   if (!match || match[2] !== image.file) throw new Error(`Review illustration structure: ${locale}/${key}`);
   const [, alt, , caption, credit] = match;
   const widths = imageWidths(image);
