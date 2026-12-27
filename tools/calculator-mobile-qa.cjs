@@ -165,6 +165,20 @@ module.exports = async function mobileChecks({ check, setup, editions, origin })
         await page.goto(origin + (edition === 'en' ? '/' : '/' + edition + '/') + 'alcohol-unit-calculator/');
         await page.evaluate(() => document.fonts.ready);
         await journey(page, edition);
+        if (width === 320) {
+          // A separate fresh visit is essential: the first edit inserts the logo notice once.
+          await page.goto(origin + (edition === 'en' ? '/' : '/' + edition + '/') + 'alcohol-unit-calculator/');
+          await page.evaluate(() => document.fonts.ready);
+          const pickerTop = () => page.locator('#selected-drink-type').evaluate(el => el.getBoundingClientRect().top + scrollY);
+          const before = await pickerTop();
+          await page.locator('#selected-volume').fill('246');
+          assert.equal(await page.locator('#selected-volume').inputValue(), '246');
+          assert.ok(Math.abs(await pickerTop() - before) <= 1, 'picker moved on first volume edit');
+          const notice = page.locator('.logo-section .guide-tab-note');
+          assert.ok(await notice.isVisible());
+          assert.ok(await notice.evaluate(el => el.getBoundingClientRect().right <=
+            document.querySelector('.menu-toggle').getBoundingClientRect().left), 'notice overlaps menu');
+        }
       } finally { await context.close(); }
     });
   }
