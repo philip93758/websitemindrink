@@ -111,6 +111,7 @@ test('Around the web editions share the same listings, attribution and language 
   const entries = [
     'https://www.gesund-informiert.at/gesundheitsthemen/alkohol/',
     'https://www.helpfully.de/dry-january-bier-pause-alkoholfreier-monat-pdf/',
+    'https://fragfitty.de/artikel/alkohol-tracker-apps-dry-january-training',
     'https://hoffnungsanker.com/mediathek?tab=apps',
     'https://iapp4me.com/apps/mindrink',
     'https://apptierlist.com/apps/mindrink-alcohol-tracker-6756892721/',
@@ -123,10 +124,9 @@ test('Around the web editions share the same listings, attribution and language 
     assert.deepEqual(options.filter(match => match[0].includes('aria-current="page"')).map(match => match[1]), [route]);
     const listings = [...html.matchAll(/<h3><a href="([^"]+)"([^>]*)>/g)];
     assert.deepEqual(listings.map(match => match[1]), entries);
-    assert.equal(listings[0][2], '');
-    assert.equal(listings[1][2], '');
-    assert.match(listings[5][2], /target="_blank" rel="nofollow noopener"/);
-    assert.ok(html.includes('href="' + entries[4] + '?from=badge"><img src="https://apptierlist.com/badge/'));
+    for (const [, , attributes] of listings.slice(0, -1)) assert.equal(attributes, '');
+    assert.match(listings.at(-1)[2], /target="_blank" rel="nofollow noopener"/);
+    assert.ok(html.includes('href="' + entries.at(-2) + '?from=badge"><img src="https://apptierlist.com/badge/'));
   }
 });
 
