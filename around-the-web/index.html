@@ -6,6 +6,9 @@
     <title>Mindrink around the web</title>
     <meta name="description" content="Find Mindrink in independent app reviews, alcohol tracking resources and app directories.">
     <link rel="canonical" href="https://mindrink.me/around-the-web/">
+    <link rel="alternate" hreflang="en" href="https://mindrink.me/around-the-web/">
+    <link rel="alternate" hreflang="de" href="https://mindrink.me/de/around-the-web/">
+    <link rel="alternate" hreflang="x-default" href="https://mindrink.me/around-the-web/">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicons/favicon-256x256.png">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#ffffff">
@@ -25,14 +28,21 @@
                     <span class="logo-text">Mindrink</span>
                 </a>
             </div>
+            <button type="button" class="menu-toggle" aria-controls="site-nav" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
             <nav class="nav" id="site-nav">
                 <a href="/discover/" class="nav-link">Discover</a>
                 <a href="/science/" class="nav-link">Science</a>
                 <a href="/about.html" class="nav-link">About</a>
+                <details class="language-dropdown">
+                    <summary class="language-toggle" aria-label="Language selector">EN</summary>
+                    <div class="language-menu">
+                        <a href="/around-the-web/" lang="en" class="language-option is-active" aria-current="page">English</a>
+                        <a href="/de/around-the-web/" lang="de" class="language-option">Deutsch</a>
+                    </div>
+                </details>
             </nav>
-            <button type="button" class="menu-toggle" aria-controls="site-nav" aria-label="Toggle menu" aria-expanded="false">
-                <span></span><span></span><span></span>
-            </button>
         </div>
     </header>
 
@@ -47,6 +57,14 @@
             <div class="container narrow">
                 <section aria-labelledby="resources">
                     <h2 id="resources">Resources and reviews</h2>
+                    <article>
+                        <h3><a href="https://www.gesund-informiert.at/gesundheitsthemen/alkohol/">Gesund informiert</a></h3>
+                        <p>In its guide to alcohol, the Austrian health information site Gesund informiert lists Mindrink as an app for keeping a drinks diary.</p>
+                    </article>
+                    <article>
+                        <h3><a href="https://www.helpfully.de/dry-january-bier-pause-alkoholfreier-monat-pdf/">Helpfully</a></h3>
+                        <p>The Helpfully team tried Mindrink and recommends it in their article about the printable “Bier-Pause” calendar. They liked how easy it is to track drinking habits without having to set a goal.</p>
+                    </article>
                     <article>
                         <h3><a href="https://hoffnungsanker.com/mediathek?tab=apps">Hoffnungsanker</a></h3>
                         <p>This German-language resource for addiction prevention and recovery includes Mindrink in its selection of alcohol tracking apps.</p>

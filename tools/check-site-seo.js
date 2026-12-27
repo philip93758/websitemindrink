@@ -109,8 +109,8 @@ export function auditSite({ pages, files = new Set(pages.keys()), sitemap }) {
     const isCalculator = /^(?:[^/]+\/)?alcohol-unit-calculator\/index\.html$/.test(file);
     let expectedLocales = [...HREFLANG_LOCALES, 'x-default'];
     if (isCalculator) expectedLocales = [...HREFLANG_LOCALES, 'en-gb', 'x-default'];
-    // Standalone resources have no translated equivalents.
-    if (file === 'de/hilfe/index.html' || file === 'around-the-web/index.html') expectedLocales = [];
+    if (file === 'around-the-web/index.html' || file === 'de/around-the-web/index.html') expectedLocales = ['en', 'de', 'x-default'];
+    if (file === 'de/hilfe/index.html') expectedLocales = [];
     const lang = htmlLangForPrefix(prefix);
     const utility = UTILITY_PAGES.has(file);
     if (utility) expectedLocales = [];

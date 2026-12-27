@@ -92,17 +92,42 @@ test('duplicate and unsupported hreflang plus incorrect x-default fail', () => {
   const wrongDefault = fixture(); change(wrongDefault, `href='${route('en')}' hreflang='x-default'`, `href='${route('fr')}' hreflang='x-default'`); has(wrongDefault, 'hreflang-default');
 });
 
-test('Around the web is a standalone page linked only from English footers', () => {
+test('English and German footers link to their own Around the web page after About', () => {
   const { pages } = readSite();
   for (const [file, html] of pages) {
     if (UTILITY_PAGES.has(file)) continue;
     const footer = html.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0] ?? '';
-    const english = /<html lang="en(?:-GB)?"/i.test(html);
-    assert.equal((footer.match(/href="\/around-the-web\/"/g) ?? []).length, english ? 1 : 0, file);
+    const links = [...footer.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
+    const prefix = file.startsWith('de/') ? '/de/' : /<html lang="en(?:-GB)?"/i.test(html) ? '/' : null;
+    const mentions = links.filter(href => href.endsWith('/around-the-web/'));
+    assert.deepEqual(mentions, prefix ? [prefix + 'around-the-web/'] : [], file);
+    if (prefix) assert.equal(links[links.indexOf(mentions[0]) - 1], prefix + 'about.html', file);
   }
-  const page = pages.get('around-the-web/index.html');
-  assert.doesNotMatch(page, /hreflang=/);
-  assert.match(page, /<h1>Mindrink around the web<\/h1>/);
+});
+
+test('Around the web editions share the same listings, attribution and language choices', () => {
+  const { pages } = readSite();
+  const routes = ['/around-the-web/', '/de/around-the-web/'];
+  const entries = [
+    'https://www.gesund-informiert.at/gesundheitsthemen/alkohol/',
+    'https://www.helpfully.de/dry-january-bier-pause-alkoholfreier-monat-pdf/',
+    'https://hoffnungsanker.com/mediathek?tab=apps',
+    'https://iapp4me.com/apps/mindrink',
+    'https://apptierlist.com/apps/mindrink-alcohol-tracker-6756892721/',
+    'https://besttherapyapps.com/alcohol-recovery/mindrink',
+  ];
+  for (const route of routes) {
+    const html = pages.get(route.slice(1) + 'index.html');
+    const options = [...html.matchAll(/<a href="([^"]+)"[^>]*class="language-option[^>]*>/g)];
+    assert.deepEqual(options.map(match => match[1]), routes);
+    assert.deepEqual(options.filter(match => match[0].includes('aria-current="page"')).map(match => match[1]), [route]);
+    const listings = [...html.matchAll(/<h3><a href="([^"]+)"([^>]*)>/g)];
+    assert.deepEqual(listings.map(match => match[1]), entries);
+    assert.equal(listings[0][2], '');
+    assert.equal(listings[1][2], '');
+    assert.match(listings[5][2], /target="_blank" rel="nofollow noopener"/);
+    assert.ok(html.includes('href="' + entries[4] + '?from=badge"><img src="https://apptierlist.com/badge/'));
+  }
 });
 
 test('German help needs no alternates but unrelated routes still do', () => {
