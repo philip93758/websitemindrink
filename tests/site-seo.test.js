@@ -108,26 +108,39 @@ test('English and German footers link to their own Around the web page after Abo
 test('Around the web editions share the same listings, attribution and language choices', () => {
   const { pages } = readSite();
   const routes = ['/around-the-web/', '/de/around-the-web/'];
+  const badgeEntry = 'https://apptierlist.com/apps/mindrink-alcohol-tracker-6756892721/';
   const entries = [
     'https://www.gesund-informiert.at/gesundheitsthemen/alkohol/',
     'https://www.helpfully.de/dry-january-bier-pause-alkoholfreier-monat-pdf/',
     'https://fragfitty.de/artikel/alkohol-tracker-apps-dry-january-training',
     'https://hoffnungsanker.com/mediathek?tab=apps',
     'https://iapp4me.com/apps/mindrink',
-    'https://apptierlist.com/apps/mindrink-alcohol-tracker-6756892721/',
+    'https://appinquirer.com/apps/mindrink',
+    badgeEntry,
+    'https://bestmentalhealthapps.com/apps/mindrink/',
     'https://besttherapyapps.com/alcohol-recovery/mindrink',
   ];
+  const namesByRoute = [];
   for (const route of routes) {
     const html = pages.get(route.slice(1) + 'index.html');
     const options = [...html.matchAll(/<a href="([^"]+)"[^>]*class="language-option[^>]*>/g)];
     assert.deepEqual(options.map(match => match[1]), routes);
     assert.deepEqual(options.filter(match => match[0].includes('aria-current="page"')).map(match => match[1]), [route]);
-    const listings = [...html.matchAll(/<h3><a href="([^"]+)"([^>]*)>/g)];
+    const listings = [...html.matchAll(/<h3><a href="([^"]+)"([^>]*)>([^<]+)<\/a><\/h3>/g)];
+    assert.equal(listings.length, 9);
+    assert.equal(new Set(listings.map(match => match[3])).size, 9);
     assert.deepEqual(listings.map(match => match[1]), entries);
+    const resources = html.match(/<section aria-labelledby="resources">([\s\S]*?)<\/section>/)[1];
+    const directories = html.match(/<section aria-labelledby="directories">([\s\S]*?)<\/section>/)[1];
+    assert.equal([...resources.matchAll(/<h3><a href=/g)].length, 6);
+    assert.equal([...directories.matchAll(/<h3><a href=/g)].length, 3);
     for (const [, , attributes] of listings.slice(0, -1)) assert.equal(attributes, '');
     assert.match(listings.at(-1)[2], /target="_blank" rel="nofollow noopener"/);
-    assert.ok(html.includes('href="' + entries.at(-2) + '?from=badge"><img src="https://apptierlist.com/badge/'));
+    assert.equal([...html.matchAll(/apptierlist\.com\/badge\//g)].length, 1);
+    assert.ok(html.includes('href="' + badgeEntry + '?from=badge"><img src="https://apptierlist.com/badge/'));
+    namesByRoute.push(listings.map(match => match[3]));
   }
+  assert.deepEqual(namesByRoute[0], namesByRoute[1]);
 });
 
 test('German help needs no alternates but unrelated routes still do', () => {
