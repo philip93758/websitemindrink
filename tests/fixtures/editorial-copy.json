@@ -1,0 +1,122 @@
+{
+  "en": {
+    "about": {
+      "h2": "How we prepare our content",
+      "p1": "Mindrink is an independent project. Our educational articles draw on published research and public health guidance. We aim to explain the evidence in accessible language and distinguish official recommendations from choices made within Mindrink.",
+      "p2Before": "If you notice an error or an outdated reference,",
+      "p2Link": "please let us know",
+      "p2After": "."
+    },
+    "safety": {
+      "text": "If you experience withdrawal symptoms when you stop drinking, seek medical advice before making changes. Stopping suddenly can be dangerous for people who are physically dependent on alcohol.",
+      "space": " ",
+      "linkText": "Alcohol withdrawal guidance (NHS)",
+      "url": "https://www.nhs.uk/conditions/alcohol-use-disorder/"
+    }
+  },
+  "de": {
+    "about": {
+      "h2": "Wie unsere Artikel entstehen",
+      "p1": "Mindrink ist ein unabhängiges Projekt. Unsere Artikel stützen sich auf veröffentlichte Forschung und Empfehlungen von Gesundheitsbehörden. Wir möchten die Erkenntnisse verständlich erklären und deutlich machen, welche Empfehlungen von Fachstellen stammen und welche Entscheidungen wir bei Mindrink selbst treffen.",
+      "p2Before": "Ist dir ein Fehler oder eine veraltete Quelle aufgefallen? ",
+      "p2Link": "Gib uns bitte Bescheid",
+      "p2After": "."
+    },
+    "safety": {
+      "text": "Wenn du beim Absetzen von Alkohol Entzugserscheinungen bekommst, hol dir ärztlichen Rat, bevor du deinen Alkoholkonsum änderst. Bei körperlicher Abhängigkeit kann es gefährlich sein, plötzlich aufzuhören.",
+      "space": " ",
+      "linkText": "Informationen zum Alkoholentzug (Kenn dein Limit)",
+      "url": "https://www.kenn-dein-limit.de/alkoholkonsum/alkoholismus/alkoholentzug/"
+    }
+  },
+  "es": {
+    "about": {
+      "h2": "Cómo preparamos nuestros artículos",
+      "p1": "Mindrink es un proyecto independiente. Nuestros artículos se basan en estudios publicados y recomendaciones de salud pública. Queremos explicar los resultados con claridad y distinguir las recomendaciones oficiales de las decisiones que tomamos en Mindrink.",
+      "p2Before": "Si encuentras un error o una referencia desactualizada, ",
+      "p2Link": "avísanos",
+      "p2After": "."
+    },
+    "safety": {
+      "text": "Si tienes síntomas de abstinencia cuando dejas de beber, consulta a un profesional de la salud antes de cambiar tu consumo de alcohol. Si hay dependencia física, dejar de beber de golpe puede ser peligroso.",
+      "space": " ",
+      "linkText": "Información sobre la abstinencia alcohólica (MedlinePlus)",
+      "url": "https://medlineplus.gov/spanish/ency/article/000764.htm"
+    }
+  },
+  "fr": {
+    "about": {
+      "h2": "Comment nous préparons nos articles",
+      "p1": "Mindrink est un projet indépendant. Nos articles s’appuient sur des études publiées et des recommandations de santé publique. Nous cherchons à expliquer les résultats en termes simples et à distinguer les recommandations officielles des choix propres à Mindrink.",
+      "p2Before": "Si vous repérez une erreur ou une référence obsolète, ",
+      "p2Link": "signalez-le-nous",
+      "p2After": "."
+    },
+    "safety": {
+      "text": "Si vous ressentez des symptômes de manque quand vous arrêtez de boire, demandez un avis médical avant de modifier votre consommation. En cas de dépendance physique à l’alcool, un arrêt brutal peut être dangereux.",
+      "space": " ",
+      "linkText": "En savoir plus sur le sevrage (Alcool Info Service)",
+      "url": "https://www.alcool-info-service.fr/agir-sur-sa-consommation/comment-arreter-de-boire/sevrage-ce-quil-faut-savoir-pour-mieux-vous"
+    }
+  },
+  "id": {
+    "about": {
+      "h2": "Cara kami menyusun artikel",
+      "p1": "Mindrink adalah proyek independen. Artikel kami mengacu pada penelitian yang telah diterbitkan dan panduan kesehatan masyarakat. Kami berupaya menjelaskan temuan penelitian dengan bahasa yang mudah dipahami serta membedakan rekomendasi resmi dari keputusan yang kami ambil di Mindrink.",
+      "p2Before": "Jika kamu menemukan kesalahan atau rujukan yang sudah tidak berlaku, ",
+      "p2Link": "beri tahu kami",
+      "p2After": "."
+    },
+    "safety": {
+      "text": "Jika kamu mengalami gejala putus alkohol saat berhenti minum, konsultasikan dengan dokter sebelum mengubah kebiasaan minum alkohol. Berhenti secara mendadak bisa berbahaya jika tubuh sudah bergantung pada alkohol.",
+      "space": " ",
+      "linkText": "Gejala putus alkohol (Kementerian Kesehatan RI)",
+      "url": "https://keslan.kemkes.go.id/view_artikel/1149/intoksikasi-alkohol"
+    }
+  },
+  "it": {
+    "about": {
+      "h2": "Come prepariamo i nostri articoli",
+      "p1": "Mindrink è un progetto indipendente. I nostri articoli si basano su studi pubblicati e raccomandazioni di sanità pubblica. Cerchiamo di spiegare i risultati in modo chiaro e di distinguere le raccomandazioni ufficiali dalle scelte che facciamo per Mindrink.",
+      "p2Before": "Se trovi un errore o un riferimento superato, ",
+      "p2Link": "segnalacelo",
+      "p2After": "."
+    },
+    "safety": {
+      "text": "Se quando smetti di bere avverti sintomi di astinenza, chiedi consiglio al medico prima di modificare il consumo di alcol. In caso di dipendenza fisica dall’alcol, smettere di colpo può essere pericoloso.",
+      "space": " ",
+      "linkText": "Informazioni sull’astinenza da alcol (Istituto Superiore di Sanità)",
+      "url": "https://www.epicentro.iss.it/coronavirus/sars-cov-2-dipendenze-alcol-sintomi-da-astinenza-fisica"
+    }
+  },
+  "ja": {
+    "about": {
+      "h2": "記事の作成方針",
+      "p1": "Mindrinkは独立したプロジェクトです。記事は、公表された研究や公衆衛生に関する指針に基づいています。研究結果をわかりやすく伝え、公的機関の推奨事項とMindrink独自の判断を区別して説明するよう努めています。",
+      "p2Before": "誤りや古い情報にお気づきの際は、",
+      "p2Link": "お知らせください",
+      "p2After": "。"
+    },
+    "safety": {
+      "text": "お酒をやめると離脱症状が出る方は、飲酒量を変える前に医師に相談してください。アルコールへの身体依存がある場合、急に飲酒をやめると危険なことがあります。",
+      "space": "",
+      "linkText": "アルコールと依存について（厚生労働省）",
+      "url": "https://kennet.mhlw.go.jp/information/information/alcohol/a-05-001.html"
+    }
+  },
+  "pt": {
+    "about": {
+      "h2": "Como preparamos nossos artigos",
+      "p1": "O Mindrink é um projeto independente. Nossos artigos se baseiam em pesquisas publicadas e orientações de saúde pública. Procuramos explicar os resultados de forma clara e distinguir as recomendações oficiais das escolhas que fazemos no Mindrink.",
+      "p2Before": "Se encontrar algum erro ou uma referência desatualizada, ",
+      "p2Link": "avise-nos",
+      "p2After": "."
+    },
+    "safety": {
+      "text": "Se você tem sintomas de abstinência quando para de beber, procure orientação médica antes de mudar seu consumo de álcool. Para quem tem dependência física do álcool, parar de repente pode ser perigoso.",
+      "space": " ",
+      "linkText": "Entenda a abstinência alcoólica (Jornal da USP)",
+      "url": "https://jornal.usp.br/radio-usp/sintomas-de-abstinencia-alcoolica-pode-aparecer-mesmo-sem-interrupcao-de-consumo/"
+    }
+  }
+}
