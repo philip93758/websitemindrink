@@ -6,6 +6,8 @@
     --soft-amber-bg: #FFF4E6;
     --navy-outline: #1A1A1A;
     --blue-accent: #3A86FF;
+    --link-text: #145FC6;
+    --amber-text: #8F531F;
     --white: #FFFFFF;
     --text-dark: #1A1A1A;
     --text-light: #666666;
@@ -129,8 +131,8 @@ body {
 }
 
 .language-dropdown[open] .language-toggle {
-    border-color: var(--amber);
-    color: var(--amber);
+    border-color: var(--amber-text);
+    color: var(--amber-text);
 }
 
 .language-menu {
@@ -158,11 +160,11 @@ body {
 
 .language-option:hover {
     background-color: var(--soft-amber-bg);
-    color: var(--amber);
+    color: var(--amber-text);
 }
 
 .language-option.is-active {
-    color: var(--amber);
+    color: var(--amber-text);
     font-weight: 600;
 }
 
@@ -207,7 +209,7 @@ body {
 }
 
 .nav-link:hover {
-    color: var(--amber);
+    color: var(--amber-text);
 }
 
 /* Hamburger Menu Button */
@@ -445,7 +447,7 @@ body {
 
 .knowledge-link:hover {
     border-color: var(--amber);
-    color: var(--amber);
+    color: var(--amber-text);
     transform: translateY(-2px);
     box-shadow: var(--shadow-medium);
 }
@@ -536,7 +538,7 @@ body {
 
 .btn-primary {
     background-color: var(--amber);
-    color: var(--white);
+    color: var(--text-dark);
     box-shadow: var(--shadow-soft);
 }
 
@@ -789,14 +791,14 @@ body {
 }
 
 .contact-strip-email {
-    color: var(--blue-accent);
+    color: var(--link-text);
     text-decoration: none;
     font-weight: 600;
     transition: color 0.2s ease;
 }
 
 .contact-strip-email:hover {
-    color: var(--amber);
+    color: var(--amber-text);
     text-decoration: underline;
 }
 
@@ -836,15 +838,20 @@ body {
 }
 
 .footer-link {
-    color: var(--blue-accent);
+    color: var(--link-text);
     text-decoration: none;
     font-size: 14px;
     font-weight: 500;
     transition: color 0.2s ease;
 }
 
+main p .footer-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 .footer-link:hover {
-    color: var(--amber);
+    color: var(--amber-text);
     text-decoration: underline;
 }
 
@@ -1355,7 +1362,7 @@ body.answer-page main {
 }
 
 .breadcrumb a {
-    color: var(--blue-accent);
+    color: var(--link-text);
     text-decoration: none;
 }
 
@@ -1395,7 +1402,7 @@ body.answer-page main {
 }
 
 .web-mentions article a {
-    color: var(--blue-accent);
+    color: var(--link-text);
     text-underline-offset: 3px;
 }
 
@@ -1513,6 +1520,12 @@ body.answer-page main {
     margin-bottom: 22px;
 }
 
+.answer-cta p a {
+    color: var(--white);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 /* ============================================
    Alcohol Unit Calculator
    ============================================ */
@@ -1621,7 +1634,8 @@ body.answer-page main {
 }
 
 .calculator-input:focus {
-    outline: none;
+    outline: 2px solid var(--amber-text);
+    outline-offset: 1px;
     border-color: var(--amber);
     box-shadow: 0 0 0 3px rgba(244, 162, 97, 0.15);
 }
@@ -2063,13 +2077,13 @@ body.answer-page main {
 }
 
 .breadcrumbs a {
-    color: var(--blue-accent);
+    color: var(--link-text);
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
 .breadcrumbs a:hover {
-    color: var(--amber);
+    color: var(--amber-text);
 }
 
 .breadcrumbs span {
@@ -2141,7 +2155,7 @@ body.answer-page main {
 
 .hub-funnel a:hover,
 .hub-links a:hover {
-    color: var(--amber);
+    color: var(--amber-text);
 }
 
 .hub-links {
@@ -2181,7 +2195,7 @@ body.answer-page main {
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--amber);
+    color: var(--amber-text);
     margin-bottom: 12px;
 }
 
@@ -2434,7 +2448,7 @@ body.history-article-page {
 .history-series-label,
 .science-card-label {
     margin: 0 0 12px;
-    color: var(--amber);
+    color: var(--amber-text);
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.09em;
@@ -2651,7 +2665,7 @@ body.history-article-page {
 }
 
 .science-card-link:hover {
-    color: var(--amber);
+    color: var(--amber-text);
 }
 
 .science-card-link:hover::after {
@@ -2778,7 +2792,7 @@ body.history-article-page {
 }
 
 .history-copy a:not(.citation):hover {
-    color: var(--amber);
+    color: var(--amber-text);
 }
 
 .citation {
@@ -3482,7 +3496,7 @@ body.history-article-page {
 
 .unit-question,
 .unit-return {
-    color: #07545c;
+    color: #034965;
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 3px;
