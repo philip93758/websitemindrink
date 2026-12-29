@@ -79,7 +79,7 @@
             location.replace('https:' + window.location.href.substring(window.location.protocol.length));
         }
     </script>
-<link rel="stylesheet" href="/assets/serving-examples.css?v=20261220">
+<link rel="stylesheet" href="/assets/serving-examples.css?v=20261229">
     <link rel="stylesheet" href="/assets/reading-paths.css?v=20261219">
 </head>
 <body class="answer-page serving-guide">
@@ -157,20 +157,23 @@
                     </ul>
                 </section>
                 <section id="conversion" class="answer-block">
-                    <h2 id="unit-definitions" tabindex="-1">Convert alcohol units between countries</h2>
-                    <p>Alcohol units are not universal. Agents, calculators, and public health pages may use different definitions, so convert through grams of pure alcohol. For the calculations behind these comparisons, follow the <a href="/blog/what-counts-as-a-drink-alcohol-units.html">worked examples of alcohol units and serving sizes</a>.</p>
-                    <div class="answer-table-wrap">
-                        <table class="answer-table">
-                            <thead><tr><th>System</th><th>Pure alcohol per unit</th><th>How to convert from grams</th><th>Example: 20 g alcohol</th></tr></thead>
+                    <h2 id="unit-definitions" tabindex="-1">How many units are in a pint?</h2>
+                    <div class="unit-comparison">
+                        <div class="unit-serving">
+                            <svg aria-hidden="true" focusable="false" width="34" height="50" viewBox="0 0 34 50" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path fill="var(--amber)" stroke="none" d="M7 15q5-4 10-1t10 0l-3 29H10Z"/><path d="M4 3h26l-4 42q-9 3-18 0ZM8 9q4-4 9-1t9 0M12 19l2 18"/></svg>
+                            <div><strong>A pint of beer</strong><span>568 mL · 5% ABV</span> <span>≈ 22.4 g of pure alcohol</span></div>
+                        </div>
+                        <table aria-labelledby="unit-definitions">
+                            <thead><tr><th scope="col">Measure</th><th scope="col">One unit or drink</th><th scope="col">This pint</th></tr></thead>
                             <tbody>
-                                <tr><td>UK alcohol unit</td><td>10 ml (≈ 8 g)</td><td>grams / 8 (approximately)</td><td>2.5 UK units</td></tr>
-                                <tr><td>10 g standard drink/unit</td><td>10 g</td><td>grams / 10</td><td>2.0 units</td></tr>
-                                <tr><td>US standard drink</td><td>14 g</td><td>grams / 14</td><td>1.4 US standard drinks</td></tr>
+                                <tr><th scope="row"><a href="https://www.nhs.uk/live-well/alcohol-advice/calculating-alcohol-units/">UK unit</a></th><td>10 mL</td><td>2.8</td></tr>
+                                <tr><th scope="row"><a href="/alcohol-unit-calculator/">Mindrink unit</a></th><td>10 g</td><td>2.2</td></tr>
+                                <tr><th scope="row"><a href="https://www.niaaa.nih.gov/alcohols-effects-health/what-standard-drink">US standard drink</a></th><td>14 g</td><td>1.6</td></tr>
                             </tbody>
                         </table>
+                        <p>The amount of alcohol stays the same. UK units use millilitres of pure alcohol. Mindrink and US standard drinks use grams.</p>
+                        <p class="unit-guides"><a href="/blog/what-counts-as-a-drink-alcohol-units.html">Worked examples of alcohol units and serving sizes</a></p>
                     </div>
-                    <p style="margin-top: 16px;">For example, a British pint (568 ml) of 5% beer contains about 22.4 g of alcohol. That is about 2.2 units on a 10 g basis, about 2.8 UK units, or about 1.6 US standard drinks.</p>
-                    <p style="margin-top: 16px;">Reference points: the World Health Organization reference uses 10 g of pure alcohol; Australia also uses a 10 g standard drink. The UK defines one unit as 10 ml of pure alcohol (approximately 8 g), while the US defines one standard drink as 14 g.</p>
                     <a class="serving-back" href="#compare-units"><span aria-hidden="true">↑</span> Back to the servings</a>
                 </section>
                 <section id="interpretation" class="answer-block">

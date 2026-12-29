@@ -162,11 +162,15 @@ async function run(browser, lang, [width, height]) {
     const links = loc('.serving-table a');
     assert.equal(await links.count(), 5);
     assert.ok(await loc('.serving-help').isVisible());
+    assert.equal(await loc('main table').count(), 2);
+    const comparison = loc('.unit-comparison table[aria-labelledby="unit-definitions"]');
+    assert.ok(await comparison.isVisible());
+    assert.equal(await comparison.locator('thead th[scope="col"]').count(), 3);
+    assert.equal(await comparison.locator('tbody th[scope="row"] a:visible').count(), 3);
     if (lang === 'en') {
       const last = loc('.serving-table tbody tr').last();
       assert.match(await last.innerText(), /Often 2\+/);
       assert.equal(await last.locator('a').count(), 0);
-      assert.equal(await loc('.answer-table').count(), 2);
     }
     await page.evaluate(() => document.fonts.ready);
     status.layout = await loc('.serving-table').evaluate((t) => {
