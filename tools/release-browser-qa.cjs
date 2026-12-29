@@ -15,7 +15,7 @@ const htmlLang = locale => locale === 'pt' ? 'pt-BR' : locale;
 const historyArticles = [
   'who-invented-alcohol.html', 'mesopotamia-beer-written-records.html',
   'egypt-drinking-with-the-gods.html', 'greece-wine-and-the-human-mind.html',
-  'japan-and-the-shared-cup.html',
+  'japan-and-the-shared-cup.html', 'americas-before-columbus.html',
 ];
 const calculatorMenuLabels = {
   en:'Toggle menu', de:'Menü öffnen', es:'Abrir menú', fr:'Afficher le menu',

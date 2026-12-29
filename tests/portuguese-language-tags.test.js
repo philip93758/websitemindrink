@@ -15,7 +15,7 @@ const walk = directory => {
 walk(join(ROOT, 'pt'));
 
 test('Portuguese pages use pt-BR language tags and pt_BR Open Graph locale', () => {
-  assert.equal(pages.length, 30);
+  assert.equal(pages.length, 31);
   for (const file of pages) {
     const html = readFileSync(file, 'utf8');
     const path = relative(ROOT, file).replaceAll('\\', '/');

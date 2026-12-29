@@ -2841,6 +2841,29 @@ body.history-article-page {
     content: '[' counter(list-item) '] ';
 }
 
+.history-americas-page .citation-group {
+    white-space: nowrap;
+}
+
+.history-americas-page .history-references li::marker {
+    content: '[' counter(list-item) '] ';
+}
+
+.history-americas-page .history-figure img {
+    border: 0;
+    outline: 1px solid #dedad3;
+    outline-offset: -1px;
+}
+
+.history-americas-page .history-image-credit {
+    overflow-wrap: anywhere;
+}
+
+.history-americas-page .history-figure--text {
+    width: 100%;
+    margin-inline: 0;
+}
+
 .history-evidence-note,
 .history-question {
     margin: 34px 0;
