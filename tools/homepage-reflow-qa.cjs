@@ -45,21 +45,24 @@ async function checkHomepageReflow(page, width) {
   const [first, second] = layout.hero.map(badge => badge.link);
   if (width === 320) {
     assert.ok(first.top === second.top && first.right <= second.left, 'Hero badges must stay side by side at 320 CSS px');
-    return;
+  } else {
+    assert.ok(first.bottom <= second.top, 'Hero badges must stack at 240 CSS px');
   }
-  assert.ok(first.bottom <= second.top, 'Hero badges must stack at 240 CSS px');
+  const gap = width === 320 ? second.left - first.right : second.top - first.bottom;
   for (let i = 0; i < 8 && !(await hero.first().evaluate(link => link === document.activeElement)); i++) {
     await page.keyboard.press('Tab');
   }
   for (const [i, badge] of (await hero.all()).entries()) {
     if (i > 0) await page.keyboard.press('Tab');
-    assert.ok(await badge.evaluate(link => {
+    assert.ok(await badge.evaluate((link, gap) => {
       const style = getComputedStyle(link);
-      const ring = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+      const thickness = parseFloat(style.outlineWidth);
+      const ring = thickness + parseFloat(style.outlineOffset);
       const rect = link.getBoundingClientRect();
       return link === document.activeElement && link.matches(':focus-visible') && style.outlineStyle === 'solid'
+        && thickness >= 2 && ring <= gap
         && rect.left >= ring && rect.right + ring <= document.documentElement.clientWidth && scrollX === 0;
-    }), 'Each hero badge must be reachable by Tab with its full focus ring visible');
+    }, gap), 'Each hero badge must be reachable by Tab without its focus ring overlapping the other badge');
   }
 }
 
