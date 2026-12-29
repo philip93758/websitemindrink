@@ -127,21 +127,43 @@ const LOCALES = {
     drinks: { beer: 'Cerveja', wine: 'Vinho', sparkling_wine: 'Espumante', cider: 'Cidra', spirits: 'Destilados', cocktail: 'Coquetel', liqueur: 'Licor', fortified_wine: 'Vinho fortificado', custom: 'Personalizado' },
     incomplete: 'Incompleto',
     validation: {
-      volumeMl: { missing: 'Informe o volume da bebida em ml.', below: 'O volume deve ser maior que 0 ml.', above: 'O volume não pode passar de {max} ml.' },
-      abvPercent: { single: 'Indique apenas um teor alcoólico, por exemplo, 4,5%.', missing: 'Informe o teor alcoólico.', below: 'O teor alcoólico não pode ser negativo.', above: 'O teor alcoólico não pode passar de {max}%.' },
+      volumeMl: { missing: 'Informe o volume da bebida em mL.', below: 'O volume deve ser maior que 0 mL.', above: 'O volume não pode passar de {max} mL.' },
+      abvPercent: { single: 'Informe apenas um teor alcoólico, por exemplo, 4,5%.', missing: 'Informe o teor alcoólico.', below: 'O teor alcoólico não pode ser negativo.', above: 'O teor alcoólico não pode passar de {max}%.' },
       quantity: { missing: 'Informe a quantidade de bebidas.', below: 'Informe pelo menos 1 bebida.', above: 'Informe no máximo {max} bebidas.', whole: 'Informe um número inteiro de bebidas.' },
     },
     totalEmpty: "Nenhuma bebida adicionada ainda.",
-    totalOptional: 'Voluntário: adicione a bebida acima para estimar um total.',
+    totalOptional: 'Opcional: adicione a bebida acima para estimar o total.',
     rounding: 'O total é calculado antes do arredondamento.',
     languageNote: 'Outros idiomas abrem em uma nova aba. Seu cálculo fica aqui.',
-    partial: 'Indica o volume que bebeste. Para metade de 500 ml, introduz 250 ml e 1 na quantidade.',
-    rowDetail: '{quantity} x {volume} ml a {abv}%',
-    standardUnits: "Unidades de 10 g",
+    partial: 'Informe o volume que você bebeu. Para metade de 500 mL, informe 250 mL e 1 na quantidade.',
+    rowDetail: '{quantity} x {volume} mL a {abv}%',
+    standardUnits: "Doses-padrão (10 g)",
     remove: 'Remover',
     byDrinkType: 'Por tipo de bebida:',
-    breakdown: '{count} bebidas, {standard} unidades padrão, {uk} unidades UK, {calories} calorias',
-    addToTotal: "Somar ao total",
+    breakdown: '{count} bebidas, {standard} doses-padrão, {uk} unidades do Reino Unido, {calories} calorias',
+    addToTotal: "Adicionar ao total",
+    savedPrefix: "Seu total",
+    equivalents: { less: 'menos de {number}', times: 'vezes' },
+  },
+  'pt-pt': {
+    drinks: { beer: 'Cerveja', wine: 'Vinho', sparkling_wine: 'Espumante', cider: 'Cidra', spirits: 'Destilados', cocktail: 'Coquetel', liqueur: 'Licor', fortified_wine: 'Vinho fortificado', custom: 'Personalizado' },
+    incomplete: 'Incompleto',
+    validation: {
+      volumeMl: { missing: 'Indique o volume da bebida em mL.', below: 'O volume deve ser superior a 0 mL.', above: 'O volume não pode exceder {max} mL.' },
+      abvPercent: { single: 'Indique apenas um teor alcoólico, por exemplo, 4,5%.', missing: 'Indique o teor alcoólico.', below: 'O teor alcoólico não pode ser negativo.', above: 'O teor alcoólico não pode exceder {max}%.' },
+      quantity: { missing: 'Indique a quantidade de bebidas.', below: 'Indique pelo menos 1 bebida.', above: 'Indique no máximo {max} bebidas.', whole: 'Indique um número inteiro de bebidas.' },
+    },
+    totalEmpty: "Ainda não foram adicionadas bebidas.",
+    totalOptional: 'Opcional: adicione a bebida acima para estimar o total.',
+    rounding: 'O total é calculado antes do arredondamento.',
+    languageNote: 'Outros idiomas abrem num novo separador. O cálculo fica aqui.',
+    partial: 'Indique o volume que bebeu. Para metade de 500 mL, introduza 250 mL e 1 na quantidade.',
+    rowDetail: '{quantity} x {volume} mL a {abv}%',
+    standardUnits: "Unidades de bebida padrão (10 g)",
+    remove: 'Remover',
+    byDrinkType: 'Por tipo de bebida:',
+    breakdown: '{count} bebidas, {standard} unidades de bebida padrão, {uk} unidades do Reino Unido, {calories} calorias',
+    addToTotal: "Adicionar ao total",
     savedPrefix: "Total",
     equivalents: { less: 'menos de {number}', times: 'vezes' },
   },
@@ -214,9 +236,10 @@ const LOCALES = {
   },
 };
 
-const language = document.documentElement.lang.split('-')[0];
+const locale = document.documentElement.lang.toLowerCase();
+const language = locale.split('-')[0];
 const edition = document.documentElement.dataset?.calculatorEdition;
-const copy = LOCALES[language] || LOCALES.en;
+const copy = LOCALES[locale] || LOCALES[language] || LOCALES.en;
 const referenceGrams = CALCULATOR_REFERENCE_GRAMS_BY_LOCALE[language] || GLOBAL_STANDARD_DRINK_GRAMS;
 const initialBeer = getDrinkPreset('beer', edition);
 
@@ -840,7 +863,8 @@ function loadServingExample() {
     back.replaceChildren(back.querySelector('span'), ' ' + back.dataset.guideLabel);
     if (note) back.append(note);
   }
-  back.hash = target.id;
+  // Shared guides may have a different row ID or only a matching section.
+  back.hash = target.dataset.returnId || target.id;
   back.hidden = false;
   restoreServingReturnNote();
 }

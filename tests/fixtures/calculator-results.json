@@ -128,7 +128,22 @@
     "wine": "Vinho · 12%",
     "separator": "ou",
     "back": "Voltar ao resultado",
-    "intro": "A quantidade de álcool puro é a mesma. Os valores mudam porque cada unidade corresponde a uma quantidade diferente de álcool puro. No Brasil, o Ministério da Saúde define uma dose-padrão como 10 g de álcool puro. Em Portugal, a Direção-Geral da Saúde usa os mesmos 10 g para uma bebida padrão. Não estima a alcoolemia.",
+    "intro": "A quantidade de álcool puro é a mesma. Os valores mudam porque cada unidade corresponde a uma quantidade diferente de álcool puro. No Brasil, o Ministério da Saúde define uma dose-padrão como 10 g de álcool puro. Em Portugal, a Direção-Geral da Saúde usa os mesmos 10 g para uma bebida padrão. As definições variam em outros países. Não estima a alcoolemia.",
+    "words": [
+      "menos de",
+      "vezes"
+    ]
+  },
+  "pt-pt": {
+    "current": "Esta bebida",
+    "saved": "Total",
+    "question": "Por que varia?",
+    "heading": "A mesma quantidade de álcool puro que em",
+    "beer": "Cerveja · 5%",
+    "wine": "Vinho · 12%",
+    "separator": "ou",
+    "back": "Voltar ao resultado",
+    "intro": "A quantidade de álcool puro é a mesma. Os valores mudam porque cada unidade corresponde a uma quantidade diferente de álcool puro. Em Portugal, a Direção-Geral da Saúde define uma bebida padrão como uma quantidade de bebida que contém 10 g de álcool puro. No Brasil, o Ministério da Saúde usa os mesmos 10 g para uma dose-padrão. As definições variam noutros países. Não estima a alcoolemia.",
     "words": [
       "menos de",
       "vezes"

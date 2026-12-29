@@ -19,7 +19,8 @@ for (const [lang, expected] of Object.entries(editions)) {
     ];
     for (const [i, [name, ml, strength, type, ...answers]] of expected.rows.entries()) {
       assert.deepEqual(types[i].slice(1), [type, ml, strength.slice(0, -1)]);
-      assert.deepEqual(rows[i], [name, ml + ' mL', strength, ...answers]);
+      const display = expected.displayVolumes?.[i] || ml + ' mL';
+      assert.deepEqual(rows[i], [name, display, strength, ...answers]);
       const r = calculateDrinkResult(
         { volumeMl: Number(ml), abvPercent: parseFloat(strength), quantity: 1 },
         lang === 'it' ? 12 : 10,

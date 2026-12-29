@@ -17,7 +17,7 @@ const labels = {
   id: ['Takaran lainnya', 'Lihat tabel lengkap', 'Buka tabel di tab baru'],
   it: ['Altre porzioni', 'Vedi la tabella completa', 'Apri la tabella in una nuova scheda'],
   ja: ['ほかの量の例', '一覧を見る', '新しいタブで一覧を開く'],
-  pt: ['Outras porções', 'Ver a tabela completa', 'Abrir a tabela num novo separador'],
+  pt: ['Outras porções', 'Ver a tabela completa', 'Abrir a tabela em outra aba'],
 };
 
 const bottleAndPour = {
@@ -29,7 +29,7 @@ const bottleAndPour = {
   'id': 'Sebotol wiski 70 cL (700 mL) dengan kadar alkohol 40% mengandung 22,1 unit alkohol (10 g per unit). Jika kamu menuang 30 mL, isinya 0,9 unit. Masukkan jumlah yang kamu tuang ke dalam gelas.',
   'it': 'Una bottiglia da 75 cL (750 mL) di vino al 13% contiene 6,4 unità alcoliche (UA) da 12 g. Un calice da 125 mL ne contiene 1,1. Per il calcolo, inserisci la quantità di vino che hai versato nel calice.',
   'ja': 'アルコール度数15%の日本酒の場合、四合瓶1本（720 mL）に含まれる純アルコールは85.2 g（約8.5ドリンク）、グラスに注いだ90 mLには10.7 g（約1.1ドリンク）です。1ドリンクは純アルコール10 gです。 計算するときは、実際にグラスに注いだ量を入力してください。',
-  'pt': 'Uma garrafa de 75 cL (750 mL) de vinho com 13% de álcool contém 7,7 unidades de 10 g de álcool. Um copo de 125 mL contém 1,3 unidades. Para fazer o cálculo, indique a quantidade de vinho que serviu no copo.',
+  'pt': 'Uma garrafa de 75 cL (750 mL) de vinho com 13% de álcool contém 7,7 doses-padrão de 10 g de álcool. Um copo de 125 mL contém 1,3 doses-padrão. Para fazer o cálculo, indique a quantidade de vinho que serviu no copo.',
 };
 
 export const editions = Object.keys(labels);
@@ -66,9 +66,9 @@ export function panel(lang, html) {
   const table = read(guide).match(/<table class="answer-table serving-table">([\s\S]*?)<\/table>/)[1];
   const [drink, units] = [...table.matchAll(/<th scope="col">([^<]+)<\/th>/g)].map((m) => m[1]);
   const targets = new Map(
-    [...read(calculator(source)).matchAll(/<span class="serving-target" id="(example-[^"]+)"[^>]*>/g)].map(
-      ([tag, id]) => [id, serving(tag)],
-    ),
+    [...read(calculator(source)).matchAll(/<span class="serving-target" id="(example-[^"]+)"[^>]*>/g)]
+      .filter(([tag]) => !tag.includes(' data-legacy'))
+      .map(([tag, id]) => [id, serving(tag)]),
   );
   const seen = new Set(
     [...html.matchAll(/<tr role="row" data-type=[^>]+>/g)].map(([tag]) => serving(tag).key),

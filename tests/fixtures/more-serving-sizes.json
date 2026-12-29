@@ -246,32 +246,64 @@
   "pt": {
     "headers": [
       "Bebida",
-      "Unidades de 10 g"
+      "Doses-padrão (10 g)"
     ],
     "rows": [
       [
-        "Cerveja",
-        "330 ml · 5%",
-        "1,3",
-        "example-pt-beer-bottle"
+        "Garrafa de cerveja",
+        "600 mL · 5%",
+        "2,4",
+        "example-pt-beer-bottle-600"
       ],
       [
         "Vinho",
-        "150 ml · 13%",
+        "150 mL · 13%",
         "1,5",
         "example-pt-wine-glass"
       ],
       [
         "Vinho",
-        "250 ml · 13%",
+        "250 mL · 13%",
         "2,6",
         "example-pt-wine-large"
       ],
       [
         "Destilado",
-        "40 ml · 40%",
+        "40 mL · 40%",
         "1,3",
         "example-pt-spirits-shot"
+      ]
+    ]
+  },
+  "pt-pt": {
+    "headers": [
+      "Bebida",
+      "Unidades de bebida padrão (10 g)"
+    ],
+    "rows": [
+      [
+        "Garrafa de cerveja",
+        "33 cL (330 mL) · 5%",
+        "1,3",
+        "example-pt-pt-beer-large"
+      ],
+      [
+        "Vinho",
+        "150 mL · 13%",
+        "1,5",
+        "example-pt-pt-wine-glass"
+      ],
+      [
+        "Vinho",
+        "250 mL · 13%",
+        "2,6",
+        "example-pt-pt-wine-large"
+      ],
+      [
+        "Destilado",
+        "40 mL · 40%",
+        "1,3",
+        "example-pt-pt-spirits-shot"
       ]
     ]
   }

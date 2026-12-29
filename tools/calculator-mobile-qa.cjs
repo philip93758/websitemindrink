@@ -64,7 +64,8 @@ async function journey(page, edition) {
   const rows = page.locator('#total-rows .total-row');
   const total = page.locator('#total-grams');
   const notice = async () => {
-    if (edition.startsWith('en')) {
+    if (edition.startsWith('en') || edition.startsWith('pt')) {
+      assert.equal(await page.locator('.calculator-version').count(), 1);
       assert.ok(await page.locator('#calculator-version-note').isVisible());
       assert.equal(await page.locator('.calculator-version a').getAttribute('aria-describedby'), 'calculator-version-note');
     } else assert.equal(await page.locator('.calculator-version').count(), 0);

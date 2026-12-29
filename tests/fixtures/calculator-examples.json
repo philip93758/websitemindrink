@@ -432,21 +432,76 @@
     ],
     "back": "Voltar aos exemplos da calculadora",
     "headers": [
-      "Unidades de 10 g",
+      "Doses-padrão (10 g)",
       "Unidades do Reino Unido",
       "Bebidas padrão dos EUA",
       "Gramas de álcool"
     ],
     "rows": [
       [
-        "Cerveja",
-        "500",
+        "Lata de cerveja",
+        "350",
         "5%",
         "beer",
-        "2,0",
-        "2,5",
         "1,4",
-        "19,7 g"
+        "1,8",
+        "1,0",
+        "13,8 g"
+      ],
+      [
+        "Vinho",
+        "175",
+        "12%",
+        "wine",
+        "1,7",
+        "2,1",
+        "1,2",
+        "16,6 g"
+      ],
+      [
+        "Destilado",
+        "25",
+        "40%",
+        "spirits",
+        "0,8",
+        "1,0",
+        "0,6",
+        "7,9 g"
+      ]
+    ]
+  },
+  "pt-pt": {
+    "path": "pt-pt/alcohol-unit-calculator/index.html",
+    "guideArrivals": false,
+    "labels": [
+      "Ajustar",
+      "Voltar aos exemplos",
+      "Substituir a bebida atual? O total não muda.",
+      "Manter a bebida",
+      "Usar exemplo"
+    ],
+    "back": "Voltar aos exemplos da calculadora",
+    "headers": [
+      "Unidades de bebida padrão (10 g)",
+      "Unidades do Reino Unido",
+      "Bebidas padrão dos EUA",
+      "Gramas de álcool"
+    ],
+    "displayVolumes": [
+      "20 cL (200 mL)",
+      "175 mL",
+      "25 mL"
+    ],
+    "rows": [
+      [
+        "Copo de cerveja",
+        "200",
+        "5%",
+        "beer",
+        "0,8",
+        "1,0",
+        "0,6",
+        "7,9 g"
       ],
       [
         "Vinho",

@@ -6,6 +6,13 @@ const common = [
   ['wine-large', 250, 13, 25.6, 2.6, 2.1],
   ['spirits-shot', 40, 40, 12.6, 1.3, 1.1],
 ];
+const brazil = [
+  ['beer-can-350', 350, 5, 13.8, 1.4],
+  ['beer-bottle-600', 600, 5, 23.7, 2.4],
+  common[2],
+  common[3],
+  common[4],
+];
 const english = [
   common[0],
   ['beer-pint', 568, 5, 22.4, 2.2],
@@ -31,7 +38,8 @@ const labels = {
   pt: ['Ajustar', 'Cerveja', 'Vinho', 'Destilados'],
 };
 function servings(lang) {
-  const rows = lang === 'ja' ? japanese : lang === 'en' ? english : common;
+  if (!labels[lang]) return [];
+  const rows = lang === 'ja' ? japanese : lang === 'en' ? english : lang === 'pt' ? brazil : common;
   return rows.map(([key, ml, abv, grams, units, ua], i) => ({
     hash: '#example-' + lang + '-' + key,
     ml,

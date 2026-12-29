@@ -16,7 +16,7 @@ const bottleAndPour = {
   id: ['700 mL', '40%', '22,1 unit', '30 mL', '0,9 unit'],
   it: ['750 mL', '13%', '6,4 unità alcoliche (UA) da 12 g', '125 mL', '1,1'],
   ja: ['15%', '720 mL', '85.2 g（約8.5ドリンク）', '90 mL', '10.7 g（約1.1ドリンク）'],
-  pt: ['750 mL', '13%', '7,7 unidades', '125 mL', '1,3 unidades'],
+  pt: ['750 mL', '13%', '7,7 doses-padrão', '125 mL', '1,3 doses-padrão'],
 };
 
 for (const lang of editions)

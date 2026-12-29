@@ -8,6 +8,7 @@ const routes = /^\/(?:(de|es|fr|id|it|ja|pt)\/)?(?:alcohol-unit-calculator\/|blo
 
 export function engagementLocale(path) {
   if (path === '/en-gb/alcohol-unit-calculator/') return 'en';
+  if (path === '/pt-pt/alcohol-unit-calculator/') return 'pt';
   const match = routes.exec(path);
   return match ? match[1] || 'en' : null;
 }

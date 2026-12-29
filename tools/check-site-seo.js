@@ -6,12 +6,13 @@ export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const ORIGIN = 'https://mindrink.me';
 export const LOCALES = ['en', 'de', 'fr', 'es', 'pt', 'it', 'ja', 'id'];
 export const HREFLANG_LOCALES = LOCALES.map(locale => locale === 'pt' ? 'pt-br' : locale);
-export const htmlLangForPrefix = prefix => prefix === 'en-gb' ? 'en-GB' : prefix === 'pt' ? 'pt-BR' : LOCALES.includes(prefix) ? prefix : 'en';
+export const CALCULATOR_HREFLANG_LOCALES = ['en', 'en-gb', 'de', 'fr', 'es', 'pt-br', 'pt', 'pt-pt', 'id', 'it', 'ja', 'x-default'];
+export const htmlLangForPrefix = prefix => prefix === 'en-gb' ? 'en-GB' : prefix === 'pt' ? 'pt-BR' : prefix === 'pt-pt' ? 'pt-PT' : LOCALES.includes(prefix) ? prefix : 'en';
 // Match the public artifact staged in deploy-pages.yml, not private authoring files.
 // A regression test guards this list against changes to that workflow.
 export const PUBLIC_DIRECTORIES = [
   'alcohol-unit-calculator', 'around-the-web', 'assets', 'blog', 'de', 'discover', 'en-gb', 'es', 'fr',
-  'id', 'it', 'ja', 'pt', 'science', 'scripts', 'shared',
+  'id', 'it', 'ja', 'pt', 'pt-pt', 'science', 'scripts', 'shared',
 ];
 export const PUBLIC_ROOT_FILES = ['CNAME', 'robots.txt', 'site.webmanifest', 'sitemap.xml', 'styles.css'];
 export const OMITTED_SCRIPTS = new Set([
@@ -108,7 +109,7 @@ export function auditSite({ pages, files = new Set(pages.keys()), sitemap }) {
     const prefix = file.split('/')[0];
     const isCalculator = /^(?:[^/]+\/)?alcohol-unit-calculator\/index\.html$/.test(file);
     let expectedLocales = [...HREFLANG_LOCALES, 'x-default'];
-    if (isCalculator) expectedLocales = [...HREFLANG_LOCALES, 'en-gb', 'x-default'];
+    if (isCalculator) expectedLocales = CALCULATOR_HREFLANG_LOCALES;
     if (file === 'around-the-web/index.html' || file === 'de/around-the-web/index.html') expectedLocales = ['en', 'de', 'x-default'];
     if (file === 'de/hilfe/index.html') expectedLocales = [];
     const lang = htmlLangForPrefix(prefix);
@@ -143,7 +144,7 @@ export function auditSite({ pages, files = new Set(pages.keys()), sitemap }) {
     const socialUrls = headTags.filter(tag => tag.name === 'meta' && tag.attrs.property === 'og:url');
     if (!utility && socialUrls.some(tag => tag.attrs.content !== expectedUrl)) fail(file, 'social-url', 'Open Graph URL differs from the canonical route.');
     records.set(expectedUrl, {
-      file, locale: lang.toLowerCase(), url: expectedUrl, expectedLocales, alternates: utility ? new Map() : alternates(headTags, file, expectedLocales),
+      file, locale: lang.toLowerCase(), url: expectedUrl, expectedLocales, isCalculator, alternates: utility ? new Map() : alternates(headTags, file, expectedLocales),
       ids: new Set(allTags.flatMap(tag => [tag.attrs.id, tag.name === 'a' ? tag.attrs.name : null]).filter(Boolean)),
       anchors: allTags.filter(tag => tag.name === 'a' && 'href' in tag.attrs).map(tag => tag.attrs.href),
     });
@@ -157,7 +158,9 @@ export function auditSite({ pages, files = new Set(pages.keys()), sitemap }) {
         fail(page.file, 'hreflang-target', `${locale} must point to a published canonical page (${href || 'missing'}).`);
         continue;
       }
-      if (target.locale !== (locale === 'x-default' ? 'en' : locale)) fail(page.file, 'hreflang-language', `${locale} points to a page in ${target.locale}.`);
+      const expectedTargetLocale = locale === 'x-default' ? 'en' : locale;
+      const calculatorPortugueseAlias = page.isCalculator && locale === 'pt' && target.isCalculator && target.locale === 'pt-br';
+      if (target.locale !== expectedTargetLocale && !calculatorPortugueseAlias) fail(page.file, 'hreflang-language', `${locale} points to a page in ${target.locale}.`);
       if (locale === page.locale && href !== page.url) fail(page.file, 'hreflang-self', 'Language alternate must include this page itself.');
       if (locale === 'x-default' && href !== page.alternates.get('en')) fail(page.file, 'hreflang-default', 'x-default must match the English member of this page family.');
       if (target.alternates.get(page.locale) !== page.url) fail(page.file, 'hreflang-reciprocal', `${locale} does not link back to this language version.`);

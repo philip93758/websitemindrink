@@ -42,7 +42,7 @@
       "reference": "Uma bebida padrão australiana também contém 10 g de álcool puro.<br> Esta referência permite comparar cerveja, vinho, destilados e coquetéis na mesma escala.",
       "formula": "Unidades de 10 g = (Volume em ml × (teor alcoólico (%) ÷ 100) × 0,789) ÷ 10",
       "hint": "Para calcular unidades de 10 g, indique o teor alcoólico como um número (por exemplo, 5 para 5%):",
-      "answerIntro": "O Mindrink usa uma unidade de referência de 10 g de álcool puro. A definição de bebida padrão varia conforme o país. Uma lata de cerveja de 330 ml a 5% equivale a aproximadamente 1,3 unidade, e uma taça de vinho de 175 ml a 13% a cerca de 1,8 unidades. Para uma bebida específica, indique o volume e o teor alcoólico na <a href=\"/pt/alcohol-unit-calculator/\">calculadora de unidades e gramas de álcool</a>.",
+      "answerIntro": "O Mindrink usa uma dose-padrão de referência de 10 g de álcool puro. A definição de bebida padrão varia conforme o país. Uma lata de cerveja de 350 mL a 5% equivale a aproximadamente 1,4 dose-padrão, e uma taça de vinho de 175 mL a 12% a cerca de 1,7 doses-padrão. Para uma bebida específica, indique o volume e o teor alcoólico na <a href=\"/pt/alcohol-unit-calculator/\">calculadora de doses-padrão e gramas de álcool</a>.",
       "faq": "Aqui, o Mindrink usa uma unidade de referência de 10 g de álcool puro. As definições nacionais podem variar.",
       "ukFaq": "Uma unidade britânica equivale a 10 ml de álcool puro, aproximadamente 8 g."
     },

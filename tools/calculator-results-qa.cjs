@@ -21,7 +21,8 @@ const sizes = [
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
 const rows = [],
   issues = [],
-  jobs = [];
+  jobs = [],
+  skipped = [];
 async function run(setup, lang, [width, height], mode) {
   const key = lang + width + '-' + mode,
     c = copy[lang],
@@ -90,7 +91,7 @@ async function run(setup, lang, [width, height], mode) {
     for (const [id, n] of Object.entries({ volume: v, abv: a, quantity: q }))
       await l('#selected-' + id).fill(String(n));
   };
-  const pretty = (n) => n.toFixed(1).replace('.', ['de', 'es', 'fr', 'id', 'it', 'pt'].includes(lang) ? ',' : '.');
+  const pretty = (n) => n.toFixed(1).replace('.', ['de', 'es', 'fr', 'id', 'it', 'pt', 'pt-pt'].includes(lang) ? ',' : '.');
   const check = async (state, ml, total = null) => {
     const values = await p.evaluate(() =>
       ['', 'total-'].map((prefix) => {
@@ -442,6 +443,10 @@ async function run(setup, lang, [width, height], mode) {
           continue;
         const key = lang + size[0] + '-' + mode;
         if (process.argv[2] && !new RegExp(process.argv[2]).test(key)) continue;
+        if (['guide', 'comparison'].includes(mode) && pages[lang].guideArrivals === false) {
+          skipped.push(key + ': shared /pt/ guide journeys are covered by the Portuguese edition QA');
+          continue;
+        }
         jobs.push({ lang, mode, size, key });
       }
     }
@@ -464,7 +469,7 @@ async function run(setup, lang, [width, height], mode) {
       }),
     );
     if (output) fs.writeFileSync(path.join(output, 'result-cases.json'), JSON.stringify(rows));
-    console.log({ total, failed, issues, records: rows.length });
+    console.log({ total, failed, issues, records: rows.length, skipped });
     if (failed || issues.length) process.exitCode = 1;
   } finally {
     await browser.close();

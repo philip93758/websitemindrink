@@ -199,7 +199,8 @@ async function run(browser, lang, [width, height]) {
       const link = links.nth(i);
       assert.equal(await link.getAttribute('href'), prefix + 'alcohol-unit-calculator/' + hash);
       const name = await link.getAttribute('aria-label');
-      assert.ok(name.startsWith(verb) && name.includes(ml + ' ml') && name.includes(strength + ''));
+      const unit = lang === 'pt' ? ' mL' : ' ml';
+      assert.ok(name.startsWith(verb) && name.includes(ml + unit) && name.includes(strength + ''));
       const values = (await loc('.serving-table tbody tr').nth(i).locator('td').first().innerText())
         .match(/\d+[.,]\d/g)
         .map((x) => Number(x.replace(',', '.')));

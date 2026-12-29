@@ -64,7 +64,7 @@ for (const [locale, families] of Object.entries(fixture.baseline)) {
 
 test('targeted Portuguese description and Spanish title remain aligned with their approved scope', () => {
   const pt = read('pt/alcohol-unit-calculator/index.html');
-  const description = 'Calcule os gramas de álcool puro e as unidades de cada bebida a partir do volume e do teor alcoólico. Compare as medidas com exemplos de cerveja e vinho.';
+  const description = 'Calcule os gramas de álcool puro e as doses-padrão de 10 g de cada bebida. Veja exemplos de cerveja e vinho e some as bebidas para conferir o total.';
   assert.ok(pt.includes(`<meta name="description" content="${description}">`));
   assert.ok(pt.includes(`<meta property="og:description" content="${description}">`));
   const es = read('es/alcohol-unit-calculator/index.html');

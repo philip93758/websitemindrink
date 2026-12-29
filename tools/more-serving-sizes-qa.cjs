@@ -22,13 +22,17 @@ const metrics = {},
   errors = [],
   missing = [],
   external = [],
-  failures = [];
+  failures = [],
+  skipped = [];
 const capture = async (p, name) => {
   if (out) await p.screenshot({ path: path.join(out, name + '.png') });
 };
 const url = (lang) => origin + '/' + pages[lang].path.slice(0, -10);
-const guide = (lang) =>
-  origin + '/' + (lang.startsWith('en') ? '' : lang + '/') + 'alcohol-units.html#drink-examples';
+const guideEdition = (lang) => lang === 'en-gb' ? 'en' : pages[lang]?.guideArrivals === false ? 'pt' : lang;
+const guide = (lang) => {
+  const edition = guideEdition(lang);
+  return origin + '/' + (edition === 'en' ? '' : edition + '/') + 'alcohol-units.html#drink-examples';
+};
 const snap = (p) =>
   p.evaluate(() => ({
     fields: [...document.querySelectorAll('.drink-editor input,.drink-editor select')].map((e) => [
@@ -158,7 +162,7 @@ async function visit(p, lang, keyboard, js = true, shot) {
       }),
       'guide anchor position',
     );
-    const source = lang === 'en-gb' ? 'en' : lang;
+    const source = guideEdition(lang);
     assert.deepEqual(
       (await other.locator('.serving-table thead th').allTextContents()).slice(0, 2),
       expected[source].headers,
@@ -473,11 +477,13 @@ async function restoration(p, lang, mode) {
   for (const lang of Object.keys(pages)) {
     for (const [w, h] of sizes) for (const mode of ['normal', 'static']) job(mode, lang, w, h, matrix);
     for (const w of [320, 390]) job('zoom', lang, w, w === 320 ? 568 : 844, matrix);
-    if (lang !== 'en-gb')
+    if (lang !== 'en-gb' && pages[lang].guideArrivals !== false)
       for (const comparison of [false, true])
         job(comparison ? 'arrival-comparison' : 'arrival-guide', lang, 390, 844, (p) =>
           inbound(p, lang, comparison),
         );
+    if (pages[lang].guideArrivals === false)
+      skipped.push(lang + ': regional guide arrivals are intentionally unavailable; shared /pt/ guide journeys are covered by the Portuguese edition QA');
     for (const mode of ['allowed', 'gpc', 'dnt', 'optout', 'blocked'])
       job('privacy', lang, 390, 844, (p) => privacyCase(p, lang, mode), mode);
     for (const mode of ['cold', 'reuse']) job(mode, lang, 390, 844, (p) => restoration(p, lang, mode));
@@ -496,7 +502,7 @@ async function restoration(p, lang, mode) {
   }
   if (out && Object.keys(metrics).length)
     fs.writeFileSync(path.join(out, 'metrics.json'), JSON.stringify(metrics));
-  console.log({ counts, failures, errors, external, missing });
+  console.log({ counts, failures, skipped, errors, external, missing });
   if (errors.length || missing.length || external.length || failures.length) process.exitCode = 1;
 })().catch((e) => {
   console.error(e);

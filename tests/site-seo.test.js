@@ -255,6 +255,10 @@ test('checker inventory and build gate stay aligned with the production workflow
   const workflow = readFileSync(new URL('../.github/workflows/deploy-pages.yml', import.meta.url), 'utf8');
   assert.deepEqual(workflow.match(/cp -R ([^\n]+) _site\//)[1].trim().split(/\s+/).sort(), [...PUBLIC_DIRECTORIES].sort());
   assert.deepEqual(workflow.match(/cp \.\/\*\.html ([^\n]+) _site\//)[1].trim().split(/\s+/).sort(), [...PUBLIC_ROOT_FILES].sort());
+  const preview = readFileSync(new URL('../tools/preview-site.py', import.meta.url), 'utf8');
+  const previewBlock = preview.match(/PUBLIC_DIRECTORIES = \{([\s\S]*?)\}/)[1];
+  const previewDirectories = [...previewBlock.matchAll(/"([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(previewDirectories.sort(), [...PUBLIC_DIRECTORIES].sort());
   assert.deepEqual([...workflow.matchAll(/rm -f _site\/(\S+)/g)].map(match => match[1]).sort(), [...OMITTED_SCRIPTS].sort());
   assert.ok(!PUBLIC_DIRECTORIES.includes('tools'));
   assert.match(workflow, /npm run build/);

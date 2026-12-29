@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-calculator-edition="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Calcule os gramas de álcool puro e as unidades de cada bebida a partir do volume e do teor alcoólico. Compare as medidas com exemplos de cerveja e vinho.">
+    <meta name="description" content="Calcule os gramas de álcool puro e as doses-padrão de 10 g de cada bebida. Veja exemplos de cerveja e vinho e some as bebidas para conferir o total.">
     <meta name="robots" content="index, follow">
-    <title>Calculadora de unidades e gramas de álcool | Mindrink</title>
+    <title>Calculadora de doses-padrão e gramas de álcool | Mindrink</title>
     <link rel="preload" href="/styles.css?v=calculator-20261227" as="style">
-    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261229b" as="script">
+    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261229c" as="script">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicons/favicon-256x256.png">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#ffffff">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mindrink.me/pt/alcohol-unit-calculator/">
-    <meta property="og:title" content="Calculadora de unidades e gramas de álcool">
-    <meta property="og:description" content="Calcule os gramas de álcool puro e as unidades de cada bebida a partir do volume e do teor alcoólico. Compare as medidas com exemplos de cerveja e vinho.">
+    <meta property="og:title" content="Calculadora de doses-padrão e gramas de álcool">
+    <meta property="og:description" content="Calcule os gramas de álcool puro e as doses-padrão de 10 g de cada bebida. Veja exemplos de cerveja e vinho e some as bebidas para conferir o total.">
     <meta property="og:image" content="https://mindrink.me/assets/app-mindrink-way-social.jpg">
     <meta property="og:locale" content="pt_BR">
     <link rel="canonical" href="https://mindrink.me/pt/alcohol-unit-calculator/">
@@ -24,6 +24,8 @@
     <link rel="alternate" hreflang="fr" href="https://mindrink.me/fr/alcohol-unit-calculator/">
     <link rel="alternate" hreflang="es" href="https://mindrink.me/es/alcohol-unit-calculator/">
     <link rel="alternate" hreflang="pt-BR" href="https://mindrink.me/pt/alcohol-unit-calculator/">
+    <link rel="alternate" hreflang="pt" href="https://mindrink.me/pt/alcohol-unit-calculator/">
+    <link rel="alternate" hreflang="pt-PT" href="https://mindrink.me/pt-pt/alcohol-unit-calculator/">
     <link rel="alternate" hreflang="id" href="https://mindrink.me/id/alcohol-unit-calculator/">
     <link rel="alternate" hreflang="it" href="https://mindrink.me/it/alcohol-unit-calculator/">
     <link rel="alternate" hreflang="ja" href="https://mindrink.me/ja/alcohol-unit-calculator/">
@@ -51,7 +53,7 @@
                 <a href="/pt/science/" class="nav-link">Ciência</a>
                 <a href="/pt/about.html" class="nav-link">Sobre</a>
                 <details class="language-dropdown">
-                    <summary class="language-toggle" aria-label="Language selector">PT</summary>
+                    <summary class="language-toggle" aria-label="Seletor de idioma">PT</summary>
                     <div class="language-menu">
                         <a href="/alcohol-unit-calculator/" class="language-option">English</a>
                         <a href="/fr/alcohol-unit-calculator/" class="language-option">Français</a>
@@ -71,9 +73,9 @@
     <main>
         <section class="answer-hero">
             <div class="container narrow">
-                <p class="breadcrumb"><a href="/pt/discover/">Descobrir</a> / Calculadora de unidades de álcool</p>
-                <h1>Calculadora de unidades e gramas de álcool</h1>
-                <p class="hero-intro">Indique o volume e o teor alcoólico para calcular gramas de álcool, unidades de 10 g, unidades do Reino Unido e bebidas padrão dos EUA. Esta ferramenta não calcula a alcoolemia.</p>
+                <p class="breadcrumb"><a href="/pt/discover/">Descobrir</a> / Calculadora de doses-padrão e gramas de álcool</p>
+                <h1>Calculadora de doses-padrão e gramas de álcool</h1>
+                <p class="hero-intro">Informe o volume e o teor alcoólico para calcular as doses-padrão e os gramas de álcool puro. Adicione outras bebidas para ver o total. Esta ferramenta não calcula a alcoolemia.</p>
             </div>
         </section>
 
@@ -81,9 +83,18 @@
             <div class="container narrow">
                 <section id="calculator" class="answer-block calculator-shell">
 
+                    <nav class="calculator-version" aria-label="Versão da calculadora">
+                        <span>Versão da calculadora</span>
+                        <strong aria-current="page">Brasil (atual)</strong>
+                        <a href="/pt-pt/alcohol-unit-calculator/" aria-describedby="calculator-version-note">Portugal</a>
+                        <small id="calculator-version-note">Ao mudar de versão, você começa um novo cálculo.</small>
+                    </nav>
+
                     <div class="drink-editor">
-                        <span class="serving-target" id="example-pt-beer-bottle" data-type="beer" data-ml="330" data-abv="5"></span>
-                        <span class="serving-target" id="example-pt-beer-large" data-type="beer" data-ml="500" data-abv="5"></span>
+                        <span class="serving-target" id="example-pt-beer-bottle" data-type="beer" data-ml="330" data-abv="5" data-legacy data-return-id="drink-examples"></span>
+                        <span class="serving-target" id="example-pt-beer-large" data-type="beer" data-ml="500" data-abv="5" data-legacy data-return-id="drink-examples"></span>
+                        <span class="serving-target" id="example-pt-beer-can-350" data-type="beer" data-ml="350" data-abv="5"></span>
+                        <span class="serving-target" id="example-pt-beer-bottle-600" data-type="beer" data-ml="600" data-abv="5"></span>
                         <span class="serving-target" id="example-pt-wine-glass" data-type="wine" data-ml="150" data-abv="13"></span>
                         <span class="serving-target" id="example-pt-wine-large" data-type="wine" data-ml="250" data-abv="13"></span>
                         <span class="serving-target" id="example-pt-spirits-shot" data-type="spirits" data-ml="40" data-abv="40"></span>
@@ -96,7 +107,7 @@
                                 <select id="selected-drink-type" class="calculator-input"></select>
                             </div>
                             <div class="calculator-field">
-                                <label for="selected-volume">Volume (ml)</label>
+                                <label for="selected-volume">Volume (mL)</label>
                                 <input type="number" id="selected-volume" aria-describedby="volume-hint" class="calculator-input" inputmode="decimal" min="0" max="5000" step="any" value="500">
                             </div>
                             <div class="calculator-field">
@@ -121,7 +132,7 @@
                                 <a class="unit-question" id="current-unit-question" href="#what-are-units">Por que varia?</a>
                             </div>
                             <div class="calculator-result">
-                                <span class="result-label">Unidades de 10 g</span>
+                                <span class="result-label">Doses-padrão (10 g)</span>
                                 <span class="result-value" id="selected-global"></span>
                             </div>
                             <div class="calculator-result">
@@ -141,7 +152,7 @@
                                 <span class="result-value" id="selected-calories"></span>
                             </div>
                             <div class="total-actions">
-                                <button type="button" id="total-add-row" class="total-btn total-btn-add" aria-describedby="total-status">Somar ao total<span id="saved-amount" aria-hidden="true"></span></button>
+                                <button type="button" id="total-add-row" class="total-btn total-btn-add" aria-describedby="total-status">Adicionar ao total<span id="saved-amount" aria-hidden="true"></span></button>
                                 <p id="total-status" class="calculator-status" role="status" aria-atomic="true">Nenhuma bebida adicionada ainda.</p>
                             </div>
                         </div>
@@ -156,7 +167,7 @@
                             </div>
                             <div id="total-rows" class="total-rows"></div>
                             <div class="calculator-result">
-                                <span class="result-label">Unidades de 10 g</span>
+                                <span class="result-label">Doses-padrão (10 g)</span>
                                 <span class="result-value" id="total-global"></span>
                             </div>
                             <div class="calculator-result">
@@ -221,15 +232,15 @@
                             </div>
                         </div>
 
-                        <p class="calculator-guide">O que significam estes números? <a href="/pt/blog/what-counts-as-a-drink-alcohol-units.html" data-calculator-guide="drink_units" target="_blank" rel="noopener">Compare porções e unidades de álcool <span aria-hidden="true">↗</span><span class="guide-tab-note"> (abre em outra aba)</span></a>.</p>
+                        <p class="calculator-guide">O que significam estes números? <a href="/pt/blog/what-counts-as-a-drink-alcohol-units.html" data-calculator-guide="drink_units" target="_blank" rel="noopener">Compare porções e doses-padrão de álcool <span aria-hidden="true">↗</span><span class="guide-tab-note"> (abre em outra aba)</span></a>.</p>
                     </div>
                 </section>
 
                 <section id="what-are-units" class="answer-block">
                     <h2>O que esta calculadora mostra</h2>
-                    <p>A quantidade de álcool puro é a mesma. Os valores mudam porque cada unidade corresponde a uma quantidade diferente de álcool puro. No Brasil, o <a href="https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/notas-tecnicas/2024/nota-tecnica-conjunta-no-263-2024-svsa-saps-saes-ms.pdf#page=6" aria-description="PDF, página 6" title="PDF, página 6">Ministério da Saúde</a> define uma dose-padrão como 10&nbsp;g de álcool puro. Em Portugal, a <a href="https://www.dgs.pt/directrizes-da-dgs/normas-e-circulares-normativas/norma-n-0302012-de-28122012-png.aspx#page=6" aria-description="PDF, página 6" title="PDF, página 6">Direção-Geral da Saúde</a> usa os mesmos 10&nbsp;g para uma bebida padrão. Não estima a alcoolemia.</p>
+                    <p>A quantidade de álcool puro é a mesma. Os valores mudam porque cada unidade corresponde a uma quantidade diferente de álcool puro. No Brasil, o <a href="https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/notas-tecnicas/2024/nota-tecnica-conjunta-no-263-2024-svsa-saps-saes-ms.pdf#page=6" aria-description="PDF, página 6" title="PDF, página 6">Ministério da Saúde</a> define uma dose-padrão como 10&nbsp;g de álcool puro. Em Portugal, a <a href="https://www.dgs.pt/directrizes-da-dgs/normas-e-circulares-normativas/norma-n-0302012-de-28122012-png.aspx#page=6" aria-description="PDF, página 6" title="PDF, página 6">Direção-Geral da Saúde</a> usa os mesmos 10&nbsp;g para uma bebida padrão. As definições variam em outros países. Não estima a alcoolemia.</p>
                     <ul class="answer-list">
-                        <li><strong>Unidades de 10 g:</strong> cada unidade representa 10 g de álcool puro. É uma referência de comparação, não uma definição universal de bebida padrão.</li>
+                        <li><strong>Doses-padrão (10 g):</strong> cada dose-padrão representa 10 g de álcool puro. É uma referência de comparação, não uma definição universal de bebida padrão.</li>
                         <li><strong>Unidades do Reino Unido:</strong> 10 ml, ou cerca de 8 g, de álcool puro.</li>
                         <li><strong>Bebidas padrão dos EUA:</strong> 14 g de álcool puro.</li>
                         <li><strong>Gramas de álcool puro:</strong> a base neutra para comparar todos os sistemas.</li>
@@ -245,30 +256,30 @@
                             <thead role="rowgroup">
                                 <tr role="row">
                                     <th scope="col" role="columnheader">Bebida</th>
-                                    <th scope="col" role="columnheader">Unidades de 10 g</th>
+                                    <th scope="col" role="columnheader">Doses-padrão (10 g)</th>
                                     <th scope="col" role="columnheader">Unidades do Reino Unido</th>
                                     <th scope="col" role="columnheader">Bebidas padrão dos EUA</th>
                                     <th scope="col" role="columnheader">Gramas de álcool</th>
                                 </tr>
                             </thead>
                             <tbody role="rowgroup">
-                                <tr role="row" data-type="beer" data-ml="500" data-abv="5">
-                                    <th scope="row" role="rowheader">Cerveja <span>500 mL · 5%</span></th>
-                                    <td role="cell"><span aria-hidden="true">Unidades de 10 g</span>2,0</td>
-                                    <td role="cell"><span aria-hidden="true">Unidades do Reino Unido</span>2,5</td>
-                                    <td role="cell"><span aria-hidden="true">Bebidas padrão dos EUA</span>1,4</td>
-                                    <td role="cell"><span aria-hidden="true">Gramas de álcool</span>19,7 g</td>
+                                <tr role="row" data-type="beer" data-ml="350" data-abv="5">
+                                    <th scope="row" role="rowheader">Lata de cerveja <span>350 mL · 5%</span></th>
+                                    <td role="cell"><span aria-hidden="true">Doses-padrão (10 g)</span>1,4</td>
+                                    <td role="cell"><span aria-hidden="true">Unidades do Reino Unido</span>1,8</td>
+                                    <td role="cell"><span aria-hidden="true">Bebidas padrão dos EUA</span>1,0</td>
+                                    <td role="cell"><span aria-hidden="true">Gramas de álcool</span>13,8 g</td>
                                 </tr>
                                 <tr role="row" data-type="wine" data-ml="175" data-abv="12">
                                     <th scope="row" role="rowheader">Vinho <span>175 mL · 12%</span></th>
-                                    <td role="cell"><span aria-hidden="true">Unidades de 10 g</span>1,7</td>
+                                    <td role="cell"><span aria-hidden="true">Doses-padrão (10 g)</span>1,7</td>
                                     <td role="cell"><span aria-hidden="true">Unidades do Reino Unido</span>2,1</td>
                                     <td role="cell"><span aria-hidden="true">Bebidas padrão dos EUA</span>1,2</td>
                                     <td role="cell"><span aria-hidden="true">Gramas de álcool</span>16,6 g</td>
                                 </tr>
                                 <tr role="row" data-type="spirits" data-ml="25" data-abv="40">
                                     <th scope="row" role="rowheader">Destilado <span>25 mL · 40%</span></th>
-                                    <td role="cell"><span aria-hidden="true">Unidades de 10 g</span>0,8</td>
+                                    <td role="cell"><span aria-hidden="true">Doses-padrão (10 g)</span>0,8</td>
                                     <td role="cell"><span aria-hidden="true">Unidades do Reino Unido</span>1,0</td>
                                     <td role="cell"><span aria-hidden="true">Bebidas padrão dos EUA</span>0,6</td>
                                     <td role="cell"><span aria-hidden="true">Gramas de álcool</span>7,9 g</td>
@@ -279,16 +290,16 @@
                     <details class="more-servings">
                         <summary>Outras porções <span>4</span></summary>
                         <table aria-label="Outras porções">
-                            <thead><tr><th scope="col">Bebida</th><th scope="col">Unidades de 10 g</th></tr></thead>
+                            <thead><tr><th scope="col">Bebida</th><th scope="col">Doses-padrão (10 g)</th></tr></thead>
                             <tbody>
-                                <tr><th scope="row">Cerveja <span>330 ml · 5%</span></th><td>1,3</td></tr>
-                                <tr><th scope="row">Vinho <span>150 ml · 13%</span></th><td>1,5</td></tr>
-                                <tr><th scope="row">Vinho <span>250 ml · 13%</span></th><td>2,6</td></tr>
-                                <tr><th scope="row">Destilado <span>40 ml · 40%</span></th><td>1,3</td></tr>
+                                <tr><th scope="row">Garrafa de cerveja <span>600 mL · 5%</span></th><td>2,4</td></tr>
+                                <tr><th scope="row">Vinho <span>150 mL · 13%</span></th><td>1,5</td></tr>
+                                <tr><th scope="row">Vinho <span>250 mL · 13%</span></th><td>2,6</td></tr>
+                                <tr><th scope="row">Destilado <span>40 mL · 40%</span></th><td>1,3</td></tr>
                             </tbody>
                         </table>
-                        <p class="bottle-and-pour">Uma garrafa de 75 cL (750 mL) de vinho com 13% de álcool contém 7,7 unidades de 10 g de álcool. Um copo de 125 mL contém 1,3 unidades. Para fazer o cálculo, indique a quantidade de vinho que serviu no copo.</p>
-                        <a href="/pt/alcohol-units.html#drink-examples" target="_blank" rel="noopener" aria-label="Ver a tabela completa — Abrir a tabela num novo separador">Ver a tabela completa <span aria-hidden="true">↗</span></a>
+                        <p class="bottle-and-pour">Uma garrafa de 75 cL (750 mL) de vinho com 13% de álcool contém 7,7 doses-padrão de 10 g de álcool. Um copo de 125 mL contém 1,3 doses-padrão. Para fazer o cálculo, indique a quantidade de vinho que serviu no copo.</p>
+                        <a href="/pt/alcohol-units.html#drink-examples" target="_blank" rel="noopener" aria-label="Ver a tabela completa — Abrir a tabela em outra aba">Ver a tabela completa <span aria-hidden="true">↗</span></a>
                     </details>
                 </section>
 
@@ -318,7 +329,7 @@
         </div>
     </footer>
 
-    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261229b"></script>
+    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261229c"></script>
     <script type="module" src="/scripts/navigation.js?v=20261219"></script>
 
     <script type="module" src="/scripts/analytics.js?v=analytics-20261216"></script>

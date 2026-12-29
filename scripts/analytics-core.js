@@ -441,7 +441,7 @@ export function createAnalyticsController({
     calculatorGuideViewed(guide) {
       const path = normalizePagePath(getContext?.()?.pathname);
       if (optedOut || calculatorGuidesViewed.has(guide) || !ALLOWED_CALCULATOR_GUIDES.has(guide)
-        || !/^\/(?:(?:en-gb|de|fr|es|pt|id|it|ja)\/)?alcohol-unit-calculator\/$/.test(path)) return false;
+        || !/^\/(?:(?:en-gb|pt-pt|de|fr|es|pt|id|it|ja)\/)?alcohol-unit-calculator\/$/.test(path)) return false;
       calculatorGuidesViewed.add(guide);
       return enqueue(ANALYTICS_EVENTS.calculatorGuideViewed, { guide }, { calculator: true });
     },

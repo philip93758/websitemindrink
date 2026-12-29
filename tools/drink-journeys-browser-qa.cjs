@@ -14,7 +14,7 @@ const labels = {
   id: ['Total', 'ubah isian di atas', 'Lihat contoh catatan seminggu', 'Coba kalkulator'],
   it: ['Totale', 'modifica i dati qui sopra', 'Vedi una settimana di esempio', 'Prova il calcolatore'],
   ja: ['合計', '上の入力内容を変更', '1週間の記録例を見る', '計算機を試す'],
-  pt: ['Total', 'altere os dados acima', 'Ver uma semana de exemplo', 'Experimentar a calculadora'],
+  pt: ['Seu total', 'altere os dados acima', 'Ver uma semana de exemplo', 'Experimentar a calculadora'],
 };
 const output = process.env.MINDRINK_JOURNEY_DIR;
 const prefix = code => code === 'en' ? '/' : '/' + code + '/';

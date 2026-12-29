@@ -19,10 +19,11 @@ test('Portuguese pages use pt-BR language tags and pt_BR Open Graph locale', () 
   for (const file of pages) {
     const html = readFileSync(file, 'utf8');
     const path = relative(ROOT, file).replaceAll('\\', '/');
-    assert.match(html, /<html lang="pt-BR">/, path);
+    assert.match(html, /<html lang="pt-BR"(?:\s[^>]*)?>/, path);
     assert.match(html, /<meta property="og:locale" content="pt_BR">/, path);
     assert.doesNotMatch(html, /pt_PT/, path);
-    assert.doesNotMatch(html, /hreflang="pt"/, path);
+    if (path === 'pt/alcohol-unit-calculator/index.html') assert.match(html, /hreflang="pt"/, path);
+    else assert.doesNotMatch(html, /hreflang="pt"/, path);
     assert.match(html, /hreflang="pt-BR"/, path);
     for (const match of html.matchAll(/"inLanguage"\s*:\s*"([^"]+)"/g)) {
       assert.equal(match[1], 'pt-BR', path);

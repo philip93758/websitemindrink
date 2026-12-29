@@ -17,7 +17,8 @@ const sizes = [
 const errors = [],
   external = [],
   missing = [],
-  failures = [];
+  failures = [],
+  skipped = [];
 const counts = {};
 const shots = process.env.MINDRINK_QA_SCREENSHOT_DIR;
 const url = (f) => origin + '/' + f.path.replace('index.html', '');
@@ -145,7 +146,7 @@ async function cycles(p, f, lang, w) {
     const b = p.locator('.example-adjust').nth(i);
     assert.equal(
       await b.getAttribute('aria-label'),
-      f.labels[0] + ' · ' + name + ' ' + ml + ' mL · ' + strength,
+      f.labels[0] + ' · ' + name + ' ' + (f.displayVolumes?.[i] || ml + ' mL') + ' · ' + strength,
     );
     await activate(b);
     await focused(back);
@@ -418,9 +419,11 @@ async function privacyCase(p, f, mode) {
     for (const w of [340, 375, 480, 640, 665, 700, 768, 1024]) job('width', lang, w, 844, layout);
     for (const w of [390, 1280]) job('protect', lang, w, 844, protection);
     for (const w of [320, 390]) job('zoom', lang, w, w === 320 ? 568 : 844, enlarged);
-    if (lang !== 'en-gb')
-      for (const entry of [...servings(lang), ...comparisons[lang].rows])
+    if (lang !== 'en-gb' && fixtures[lang].guideArrivals !== false)
+      for (const entry of [...servings(lang), ...(comparisons[lang]?.rows || [])])
         job('guide', lang, 390, 844, (p, f) => arrival(p, f, lang, entry));
+    if (fixtures[lang].guideArrivals === false)
+      skipped.push(lang + ': regional guide arrivals are intentionally unavailable; shared /pt/ guide journeys are covered by the Portuguese edition QA');
     for (const mode of ['allowed', 'gpc', 'dnt', 'optout', 'blocked'])
       job('privacy', lang, 390, 844, (p, f) => privacyCase(p, f, mode), mode);
   }
@@ -435,7 +438,7 @@ async function privacyCase(p, f, mode) {
   } finally {
     await browser.close();
   }
-  console.log({ counts, failures, errors, external, missing });
+  console.log({ counts, failures, skipped, errors, external, missing });
   if (failures.length || errors.length || external.length || missing.length) process.exitCode = 1;
 })().catch((e) => {
   console.error(e);

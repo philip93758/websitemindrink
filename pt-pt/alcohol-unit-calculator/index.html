@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-calculator-edition="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calcule as unidades de bebida padrão de 10 g e os gramas de álcool puro. Compare um copo de cerveja com uma garrafa e veja o total de várias bebidas.">
+    <meta name="robots" content="index, follow">
+    <title>Calculadora de unidades de álcool em Portugal | Mindrink</title>
+    <link rel="preload" href="/styles.css?v=calculator-20261227" as="style">
+    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261229c" as="script">
+    <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicons/favicon-256x256.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mindrink.me/pt-pt/alcohol-unit-calculator/">
+    <meta property="og:title" content="Calculadora de unidades de álcool em Portugal">
+    <meta property="og:description" content="Calcule as unidades de bebida padrão de 10 g e os gramas de álcool puro. Compare um copo de cerveja com uma garrafa e veja o total de várias bebidas.">
+    <meta property="og:image" content="https://mindrink.me/assets/app-mindrink-way-social.jpg">
+    <meta property="og:locale" content="pt_PT">
+    <link rel="canonical" href="https://mindrink.me/pt-pt/alcohol-unit-calculator/">
+    <link rel="alternate" hreflang="en" href="https://mindrink.me/alcohol-unit-calculator/">
+    <link rel="alternate" hreflang="en-GB" href="https://mindrink.me/en-gb/alcohol-unit-calculator/">
+    <link rel="alternate" hreflang="de" href="https://mindrink.me/de/alcohol-unit-calculator/">
+    <link rel="alternate" hreflang="fr" href="https://mindrink.me/fr/alcohol-unit-calculator/">
+    <link rel="alternate" hreflang="es" href="https://mindrink.me/es/alcohol-unit-calculator/">
+    <link rel="alternate" hreflang="pt-BR" href="https://mindrink.me/pt/alcohol-unit-calculator/">
+    <link rel="alternate" hreflang="pt" href="https://mindrink.me/pt/alcohol-unit-calculator/">
+    <link rel="alternate" hreflang="pt-PT" href="https://mindrink.me/pt-pt/alcohol-unit-calculator/">
+    <link rel="alternate" hreflang="id" href="https://mindrink.me/id/alcohol-unit-calculator/">
+    <link rel="alternate" hreflang="it" href="https://mindrink.me/it/alcohol-unit-calculator/">
+    <link rel="alternate" hreflang="ja" href="https://mindrink.me/ja/alcohol-unit-calculator/">
+    <link rel="alternate" hreflang="x-default" href="https://mindrink.me/alcohol-unit-calculator/">
+    <link rel="stylesheet" href="/styles.css?v=calculator-20261227">
+    <script defer>
+        if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+            location.replace('https:' + window.location.href.substring(window.location.protocol.length));
+        }
+    </script>
+<link rel="stylesheet" href="/assets/serving-examples.css?v=20261223">
+    <link rel="stylesheet" href="/assets/drink-examples.css?v=20261220">
+</head>
+<body class="answer-page">
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-section">
+                <a href="/pt/" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit;">
+                    <img src="/assets/mindrink_icon_256.png" alt="Mindrink Logo" class="logo-img" width="32" height="32">
+                    <span class="logo-text">Mindrink</span>
+                </a>
+            </div>
+            <nav class="nav">
+                <a href="/pt/discover/" class="nav-link">Descobrir</a>
+                <a href="/pt/science/" class="nav-link">Ciência</a>
+                <a href="/pt/about.html" class="nav-link">Sobre</a>
+                <details class="language-dropdown">
+                    <summary class="language-toggle" aria-label="Seletor de idioma">PT</summary>
+                    <div class="language-menu">
+                        <a href="/alcohol-unit-calculator/" class="language-option">English</a>
+                        <a href="/fr/alcohol-unit-calculator/" class="language-option">Français</a>
+                        <a href="/de/alcohol-unit-calculator/" class="language-option">Deutsch</a>
+                        <a href="/es/alcohol-unit-calculator/" class="language-option">Español</a>
+                        <a href="/pt/alcohol-unit-calculator/" class="language-option">Português</a>
+                        <a href="/id/alcohol-unit-calculator/" class="language-option">Bahasa Indonesia</a>
+                        <a href="/it/alcohol-unit-calculator/" class="language-option">Italiano</a>
+                        <a href="/ja/alcohol-unit-calculator/" class="language-option">日本語</a>
+                        <p class="language-edition-note">Se voltar pelo menu de idiomas, a calculadora abre na versão do Brasil.</p>
+                    </div>
+                </details>
+            </nav>
+            <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <main>
+        <section class="answer-hero">
+            <div class="container narrow">
+                <p class="breadcrumb"><a href="/pt/discover/">Descobrir</a> / Calculadora de unidades de álcool em Portugal</p>
+                <h1>Calculadora de unidades de álcool em Portugal</h1>
+                <p class="hero-intro">Indique o volume e o teor alcoólico para calcular as unidades de bebida padrão e os gramas de álcool puro. Adicione outras bebidas para ver o total. Esta ferramenta não calcula a alcoolemia.</p>
+            </div>
+        </section>
+
+        <section class="answer-content">
+            <div class="container narrow">
+                <section id="calculator" class="answer-block calculator-shell">
+
+                    <nav class="calculator-version" aria-label="Versão da calculadora">
+                        <span>Versão da calculadora</span>
+                        <a href="/pt/alcohol-unit-calculator/" aria-describedby="calculator-version-note">Brasil</a>
+                        <strong aria-current="page">Portugal (atual)</strong>
+                        <small id="calculator-version-note">Ao mudar de versão, inicia um novo cálculo.</small>
+                    </nav>
+
+                    <div class="drink-editor">
+                        <span class="serving-target" id="example-pt-pt-beer-bottle" data-type="beer" data-ml="200" data-abv="5" data-return-id="drink-examples"></span>
+                        <span class="serving-target" id="example-pt-pt-beer-large" data-type="beer" data-ml="330" data-abv="5" data-return-id="drink-examples"></span>
+                        <span class="serving-target" id="example-pt-pt-wine-glass" data-type="wine" data-ml="150" data-abv="13" data-return-id="example-pt-wine-glass"></span>
+                        <span class="serving-target" id="example-pt-pt-wine-large" data-type="wine" data-ml="250" data-abv="13" data-return-id="example-pt-wine-large"></span>
+                        <span class="serving-target" id="example-pt-pt-spirits-shot" data-type="spirits" data-ml="40" data-abv="40" data-return-id="example-pt-spirits-shot"></span>
+                        <span class="serving-target" id="compare-pt-pt-0" data-type="beer" data-ml="200" data-abv="5" data-return-id="compare-heading"></span>
+                        <span class="serving-target" id="compare-pt-pt-1" data-type="beer" data-ml="330" data-abv="5" data-return-id="compare-heading"></span>
+                        <a hidden class="serving-return" data-guide="/pt/blog/what-counts-as-a-drink-alcohol-units.html" data-guide-label="Voltar à comparação" href="/pt/alcohol-units.html"><span aria-hidden="true">←</span> Voltar aos exemplos</a>
+                        <div class="calculator-fields">
+                            <div class="calculator-field">
+                                <label for="selected-drink-type">Tipo de bebida</label>
+                                <select id="selected-drink-type" class="calculator-input"></select>
+                            </div>
+                            <div class="calculator-field">
+                                <label for="selected-volume">Volume (mL)</label>
+                                <input type="number" id="selected-volume" aria-describedby="volume-hint" class="calculator-input" inputmode="decimal" min="0" max="5000" step="any" value="500">
+                            </div>
+                            <div class="calculator-field">
+                                <label for="selected-abv">Teor alcoólico (% vol.)</label>
+                                <input type="number" id="selected-abv" class="calculator-input" inputmode="decimal" min="0" max="100" step="any" value="5">
+                            </div>
+                            <div class="calculator-field">
+                                <label for="selected-quantity">Quantidade</label>
+                                <input type="number" id="selected-quantity" class="calculator-input" inputmode="numeric" min="1" max="100" step="1" value="1">
+                            </div>
+                        </div>
+
+                        <div class="volume-hint" id="volume-hint">
+                            <span>75 cL = 750 mL</span>
+                            <span>· 0,5 L = 500 mL</span>
+                        </div>
+                        <p id="selected-calculator-status" class="calculator-status" role="status" aria-atomic="true"></p>
+
+                        <div class="calculator-results selected-results">
+                            <div class="result-heading">
+                                <h3 class="results-panel-title">Esta bebida</h3>
+                                <a class="unit-question" id="current-unit-question" href="#what-are-units">Por que varia?</a>
+                            </div>
+                            <div class="calculator-result">
+                                <span class="result-label">Unidades de bebida padrão (10 g)</span>
+                                <span class="result-value" id="selected-global"></span>
+                            </div>
+                            <div class="calculator-result">
+                                <span class="result-label">Unidades do Reino Unido</span>
+                                <span class="result-value" id="selected-uk-units"></span>
+                            </div>
+                            <div class="calculator-result">
+                                <span class="result-label">Bebidas padrão dos EUA</span>
+                                <span class="result-value" id="selected-us"></span>
+                            </div>
+                            <div class="calculator-result">
+                                <span class="result-label">Gramas de álcool</span>
+                                <span class="result-value" id="selected-grams"></span>
+                            </div>
+                            <div class="calculator-result">
+                                <span class="result-label">Calorias do álcool</span>
+                                <span class="result-value" id="selected-calories"></span>
+                            </div>
+                            <div class="total-actions">
+                                <button type="button" id="total-add-row" class="total-btn total-btn-add" aria-describedby="total-status">Adicionar ao total<span id="saved-amount" aria-hidden="true"></span></button>
+                                <p id="total-status" class="calculator-status" role="status" aria-atomic="true">Ainda não foram adicionadas bebidas.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="total-totals" class="total-totals" hidden>
+                        <p class="next-drink">Para adicionar outra bebida, <button type="button" id="edit-drink">altere os dados acima<span aria-hidden="true">.</span></button></p>
+                        <div class="calculator-results total-results">
+                            <div class="result-heading">
+                                <h3 class="results-panel-title" id="totals-heading">Total</h3>
+                                <a class="unit-question" id="saved-unit-question" href="#what-are-units">Por que varia?</a>
+                            </div>
+                            <div id="total-rows" class="total-rows"></div>
+                            <div class="calculator-result">
+                                <span class="result-label">Unidades de bebida padrão (10 g)</span>
+                                <span class="result-value" id="total-global"></span>
+                            </div>
+                            <div class="calculator-result">
+                                <span class="result-label">Unidades do Reino Unido</span>
+                                <span class="result-value" id="total-uk-units"></span>
+                            </div>
+                            <div class="calculator-result">
+                                <span class="result-label">Bebidas padrão dos EUA</span>
+                                <span class="result-value" id="total-us"></span>
+                            </div>
+                            <div class="calculator-result">
+                                <span class="result-label">Gramas de álcool</span>
+                                <span class="result-value" id="total-grams"></span>
+                            </div>
+                            <div class="calculator-result">
+                                <span class="result-label">Calorias do álcool</span>
+                                <span class="result-value" id="total-calories"></span>
+                            </div>
+                            <div id="total-equivalent-container" class="equivalent-container" hidden>
+                                <p class="equivalent-label" id="total-equivalent-label">Total · A mesma quantidade de álcool puro que em</p>
+                                <div class="equivalent-cards">
+                                    <div class="equivalent-card equivalent-card--beer" id="total-equivalent-beer-card" role="group">
+                                        <span class="equivalent-card-icon" aria-hidden="true"></span>
+                                        <span class="equivalent-card-copy" aria-hidden="true">
+                                            <span class="equivalent-card-title">Cerveja · 5%</span>
+                                            <span class="equivalent-amount"><strong class="equivalent-card-value" id="total-equivalent-beer"></strong> × <span>500 mL</span></span>
+                                        </span>
+                                    </div>
+                                    <span class="equivalent-or">ou</span>
+                                    <div class="equivalent-card equivalent-card--wine" id="total-equivalent-wine-card" role="group">
+                                        <span class="equivalent-card-icon" aria-hidden="true"></span>
+                                        <span class="equivalent-card-copy" aria-hidden="true">
+                                            <span class="equivalent-card-title">Vinho · 12%</span>
+                                            <span class="equivalent-amount"><strong class="equivalent-card-value" id="total-equivalent-wine"></strong> × <span>750 mL</span></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="calculator-guide"><a href="/pt/blog/why-weekly-drinking-patterns-matter.html#example-week" data-calculator-guide="weekly_patterns" target="_blank" rel="noopener">Ver uma semana de exemplo <span aria-hidden="true">↗</span><span class="guide-tab-note"> (abre num novo separador)</span></a></p>
+                    </div>
+
+                    <div class="drink-context">
+                        <div id="equivalent-container" class="equivalent-container" hidden>
+                            <p class="equivalent-label" id="equivalent-label"><span id="equivalent-context" hidden>Esta bebida · </span><span id="equivalent-heading">A mesma quantidade de álcool puro que em</span></p>
+                            <div class="equivalent-cards">
+                                <div class="equivalent-card equivalent-card--beer" id="equivalent-beer-card" role="group">
+                                    <span class="equivalent-card-icon" aria-hidden="true"></span>
+                                    <span class="equivalent-card-copy" aria-hidden="true">
+                                        <span class="equivalent-card-title">Cerveja · 5%</span>
+                                        <span class="equivalent-amount"><strong class="equivalent-card-value" id="equivalent-beer"></strong> × <span>500 mL</span></span>
+                                    </span>
+                                </div>
+                                <span class="equivalent-or">ou</span>
+                                <div class="equivalent-card equivalent-card--wine" id="equivalent-wine-card" role="group">
+                                    <span class="equivalent-card-icon" aria-hidden="true"></span>
+                                    <span class="equivalent-card-copy" aria-hidden="true">
+                                        <span class="equivalent-card-title">Vinho · 12%</span>
+                                        <span class="equivalent-amount"><strong class="equivalent-card-value" id="equivalent-wine"></strong> × <span>750 mL</span></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="calculator-guide">O que significam estes números? <a href="/pt/blog/what-counts-as-a-drink-alcohol-units.html" data-calculator-guide="drink_units" target="_blank" rel="noopener">Compare porções e unidades de bebida padrão <span aria-hidden="true">↗</span><span class="guide-tab-note"> (abre num novo separador)</span></a>.</p>
+                    </div>
+                </section>
+
+                <section id="what-are-units" class="answer-block">
+                    <h2>O que esta calculadora mostra</h2>
+                    <p>A quantidade de álcool puro é a mesma. Os valores mudam porque cada unidade corresponde a uma quantidade diferente de álcool puro. Em Portugal, a <a href="https://www.dgs.pt/directrizes-da-dgs/normas-e-circulares-normativas/norma-n-0302012-de-28122012-png.aspx#page=6" aria-description="PDF, página 6" title="PDF, página 6">Direção-Geral da Saúde</a> define uma bebida padrão como uma quantidade de bebida que contém 10&nbsp;g de álcool puro. No Brasil, o <a href="https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/notas-tecnicas/2024/nota-tecnica-conjunta-no-263-2024-svsa-saps-saes-ms.pdf#page=6" aria-description="PDF, página 6" title="PDF, página 6">Ministério da Saúde</a> usa os mesmos 10&nbsp;g para uma dose-padrão. As definições variam noutros países. Não estima a alcoolemia.</p>
+                    <ul class="answer-list">
+                        <li><strong>Unidades de bebida padrão (10 g):</strong> cada unidade de bebida padrão representa 10 g de álcool puro. É uma referência de comparação, não uma definição universal de bebida padrão.</li>
+                        <li><strong>Unidades do Reino Unido:</strong> 10 ml, ou cerca de 8 g, de álcool puro.</li>
+                        <li><strong>Bebidas padrão dos EUA:</strong> 14 g de álcool puro.</li>
+                        <li><strong>Gramas de álcool puro:</strong> a base neutra para comparar todos os sistemas.</li>
+                    </ul>
+                    <a class="unit-return" href="#current-unit-question"><span aria-hidden="true">←</span> Voltar ao resultado</a>
+                </section>
+
+                <section class="answer-block">
+                    <h2>Exemplos comuns</h2>
+                    <div class="drink-examples">
+                        <table role="table" aria-label="Exemplos comuns" data-adjust="Ajustar" data-return="Voltar aos exemplos" data-local-return="Voltar aos exemplos da calculadora"
+                               data-question="Substituir a bebida atual? O total não muda." data-keep="Manter a bebida" data-load="Usar exemplo">
+                            <thead role="rowgroup">
+                                <tr role="row">
+                                    <th scope="col" role="columnheader">Bebida</th>
+                                    <th scope="col" role="columnheader">Unidades de bebida padrão (10 g)</th>
+                                    <th scope="col" role="columnheader">Unidades do Reino Unido</th>
+                                    <th scope="col" role="columnheader">Bebidas padrão dos EUA</th>
+                                    <th scope="col" role="columnheader">Gramas de álcool</th>
+                                </tr>
+                            </thead>
+                            <tbody role="rowgroup">
+                                <tr role="row" data-type="beer" data-ml="200" data-abv="5">
+                                    <th scope="row" role="rowheader">Copo de cerveja <span>20 cL (200 mL) · 5%</span></th>
+                                    <td role="cell"><span aria-hidden="true">Unidades de bebida padrão (10 g)</span>0,8</td>
+                                    <td role="cell"><span aria-hidden="true">Unidades do Reino Unido</span>1,0</td>
+                                    <td role="cell"><span aria-hidden="true">Bebidas padrão dos EUA</span>0,6</td>
+                                    <td role="cell"><span aria-hidden="true">Gramas de álcool</span>7,9 g</td>
+                                </tr>
+                                <tr role="row" data-type="wine" data-ml="175" data-abv="12">
+                                    <th scope="row" role="rowheader">Vinho <span>175 mL · 12%</span></th>
+                                    <td role="cell"><span aria-hidden="true">Unidades de bebida padrão (10 g)</span>1,7</td>
+                                    <td role="cell"><span aria-hidden="true">Unidades do Reino Unido</span>2,1</td>
+                                    <td role="cell"><span aria-hidden="true">Bebidas padrão dos EUA</span>1,2</td>
+                                    <td role="cell"><span aria-hidden="true">Gramas de álcool</span>16,6 g</td>
+                                </tr>
+                                <tr role="row" data-type="spirits" data-ml="25" data-abv="40">
+                                    <th scope="row" role="rowheader">Destilado <span>25 mL · 40%</span></th>
+                                    <td role="cell"><span aria-hidden="true">Unidades de bebida padrão (10 g)</span>0,8</td>
+                                    <td role="cell"><span aria-hidden="true">Unidades do Reino Unido</span>1,0</td>
+                                    <td role="cell"><span aria-hidden="true">Bebidas padrão dos EUA</span>0,6</td>
+                                    <td role="cell"><span aria-hidden="true">Gramas de álcool</span>7,9 g</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <details class="more-servings">
+                        <summary>Outras porções <span>4</span></summary>
+                        <table aria-label="Outras porções">
+                            <thead><tr><th scope="col">Bebida</th><th scope="col">Unidades de bebida padrão (10 g)</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Garrafa de cerveja <span>33 cL (330 mL) · 5%</span></th><td>1,3</td></tr>
+                                <tr><th scope="row">Vinho <span>150 mL · 13%</span></th><td>1,5</td></tr>
+                                <tr><th scope="row">Vinho <span>250 mL · 13%</span></th><td>2,6</td></tr>
+                                <tr><th scope="row">Destilado <span>40 mL · 40%</span></th><td>1,3</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="bottle-and-pour">Uma garrafa de 75 cL (750 mL) de vinho com 13% de álcool contém 7,7 unidades de bebida padrão de 10 g de álcool. Um copo de 125 mL contém 1,3 unidades de bebida padrão. Para fazer o cálculo, indique a quantidade de vinho que serviu no copo.</p>
+                        <a href="/pt/alcohol-units.html#drink-examples" target="_blank" rel="noopener" aria-label="Ver a tabela completa — Abrir a tabela num novo separador">Ver a tabela completa <span aria-hidden="true">↗</span></a>
+                    </details>
+                </section>
+
+                <section class="answer-cta">
+                    <div class="container narrow">
+                        <h2>Entender padrões ao longo do tempo</h2>
+                        <p>A calculadora mostra o álcool de uma bebida. O Mindrink ajuda a registar bebidas e observar padrões ao longo do tempo.</p>
+                        <a href="/pt/" class="cta-button">Explorar Mindrink</a>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text">&copy; <span id="current-year">2026</span> Mindrink. Todos os direitos reservados.</p>
+                <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+                    <a href="/pt/discover/" class="footer-link">Descobrir</a>
+                    <a href="/pt/science/" class="footer-link">Ciência</a>
+                    <a href="/pt/about.html" class="footer-link">Sobre</a>
+                    <a href="/pt/#how-it-works" class="footer-link">Como funciona</a>
+                    <a href="https://tally.so/r/WOr06N?source=website_footer" class="footer-link" target="_blank" rel="noopener noreferrer">Feedback</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261229c"></script>
+    <script type="module" src="/scripts/navigation.js?v=20261219"></script>
+
+    <script type="module" src="/scripts/analytics.js?v=analytics-20261216"></script>
+</body>
+</html>

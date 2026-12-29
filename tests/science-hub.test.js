@@ -31,6 +31,8 @@ function englishHtmlFiles(directory = ROOT) {
     const topLevel = relative(ROOT, path).split(/[\\/]/)[0];
 
     if (entry.isDirectory()) {
+      // This calculator-only edition reuses /pt/ navigation and has no English or regional Science tree.
+      if (topLevel === 'pt-pt') continue;
       if (!LOCALE_DIRECTORIES.has(topLevel)) files.push(...englishHtmlFiles(path));
     } else if (entry.name.endsWith('.html')) {
       files.push(path);

@@ -8,6 +8,7 @@ body.article-page main .drink-comparison {
   overflow-wrap: anywhere;
 }
 body.article-page main .drink-comparison h2 {
+  scroll-margin-top: 6rem;
   color: #1a1a1a;
   font-weight: 650;
   font-size: 1.26rem;
