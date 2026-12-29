@@ -8,7 +8,7 @@
     <meta name="robots" content="index, follow">
     <title>Alcohol Unit Calculator | Standard Drinks &amp; Grams | Mindrink</title>
     <link rel="preload" href="/styles.css?v=calculator-20261227" as="style">
-    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261223" as="script">
+    <link rel="preload" href="/scripts/alcohol-unit-calculator.js?v=calculator-20261229" as="script">
     <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicons/favicon-256x256.png">
     <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicons/favicon-512x512.png">
     <link rel="apple-touch-icon" sizes="1024x1024" href="/assets/favicons/apple-touch-icon.png">
@@ -125,7 +125,7 @@
                             </div>
                             <div class="calculator-field">
                                 <label for="selected-quantity">Quantity</label>
-                                <input type="number" id="selected-quantity" class="calculator-input" inputmode="numeric" min="1" max="100" step="1" value="1">
+                                <input type="number" id="selected-quantity" class="calculator-input" inputmode="numeric" min="1" max="100" step="1" value="1" data-partial-message="Enter the volume you drank and set Quantity to 1.">
                             </div>
                         </div>
 
@@ -322,6 +322,7 @@
                     </div>
                     <details class="more-servings">
                         <summary>More serving sizes <span>4</span></summary>
+                        <p>Pint sizes and beer strengths vary. Check the serving size in mL and the ABV on the label or tap.</p>
                         <table aria-label="More serving sizes">
                             <thead><tr><th scope="col">Drink</th><th scope="col">10 g units</th></tr></thead>
                             <tbody>
@@ -342,7 +343,7 @@
                     <div class="faq-list">
                         <div class="faq-item">
                             <h3>How do you calculate alcohol units?</h3>
-                            <p>For one drink, UK units = volume (ml) × ABV (%) ÷ 1000. Pure alcohol (g) = volume (ml) × (ABV (%) ÷ 100) × 0.789. Multiply by quantity for several identical drinks. See the <a href="/methodology.html">methodology</a>.</p>
+                            <p>For one drink, UK units = volume (ml) × ABV (%) ÷ 1000. Pure alcohol (g) = volume (ml) × (ABV (%) ÷ 100) × 0.789. Multiply by quantity for several identical drinks. If a positive unit count rounds to zero, we show &#60;0.1. A true zero is shown as 0.0. See the <a href="/methodology.html">methodology</a>.</p>
                         </div>
                         <div class="faq-item">
                             <h3>What is a UK alcohol unit?</h3>
@@ -390,7 +391,7 @@
                       "name": "How do you calculate alcohol units?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "For one drink, UK units = volume (ml) × ABV (%) ÷ 1000. Pure alcohol (g) = volume (ml) × (ABV (%) ÷ 100) × 0.789. Multiply by quantity for several identical drinks. See the methodology."
+                        "text": "For one drink, UK units = volume (ml) × ABV (%) ÷ 1000. Pure alcohol (g) = volume (ml) × (ABV (%) ÷ 100) × 0.789. Multiply by quantity for several identical drinks. If a positive unit count rounds to zero, we show \u003c0.1. A true zero is shown as 0.0. See the methodology."
                       }
                     },
                     {
@@ -491,7 +492,8 @@
     </footer>
 
     <!-- Calculator Script (ES Module) -->
-    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261223"></script>
+    <script type="module" src="/scripts/alcohol-unit-calculator.js?v=calculator-20261229"></script>
+    <script type="module" src="/scripts/alcohol-calculator-agent.js?v=calculator-20261229"></script>
 
     <script type="module" src="/scripts/navigation.js?v=20261219"></script>
 

@@ -231,7 +231,10 @@ const fieldWords = {
             assert.equal(await input.getAttribute('aria-describedby'), name === 'volume' ? 'volume-hint' : null);
             assert.equal(await status.textContent(), '');
             if (name === 'quantity') {
-              const whole = await checkError(name, '1.5', /500\s*ml.*250\s*ml.*1/i);
+              const partial = edition === 'en'
+                ? /^Enter the volume you drank and set Quantity to 1\.$/
+                : /500\s*ml.*250\s*ml.*1/i;
+              const whole = await checkError(name, '1.5', partial);
               assert.notEqual(whole, below);
               await checkError(name, '0', word);
             }

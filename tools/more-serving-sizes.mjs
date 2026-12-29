@@ -99,6 +99,9 @@ export function panel(lang, html) {
   return [
     '                    <details class="more-servings">',
     '                        <summary>' + summary + ' <span>' + rows.length + '</span></summary>',
+    ...(lang === 'en'
+      ? ['                        <p>Pint sizes and beer strengths vary. Check the serving size in mL and the ABV on the label or tap.</p>']
+      : []),
     '                        <table aria-label="' + summary + '">',
     '                            <thead><tr><th scope="col">' +
       drink +

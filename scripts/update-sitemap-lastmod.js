@@ -73,6 +73,9 @@ export function sourcesForPage(pagePath) {
   if (pagePath.endsWith(CALCULATOR_PAGE_SUFFIX)) {
     sources.push(...CALCULATOR_DEPENDENCIES);
   }
+  if (pagePath === CALCULATOR_PAGE_SUFFIX) {
+    sources.push('scripts/alcohol-calculator-agent.js', 'shared/alcohol/agent-contract.js');
+  }
 
   return sources;
 }
@@ -102,6 +105,11 @@ export function significantPathsFromDiff(diff) {
   let added = [], removed = [];
   function finishFile() {
     if (!path || !(added.length || removed.length)) return;
+    // The edition-specific message lives in HTML. Adding its optional lookup
+    // alone leaves every calculator without that attribute unchanged.
+    if (path === 'scripts/alcohol-unit-calculator.js' && removed.length === 1 && added.length === 1
+      && removed[0].includes('partial ? copy.partial :')
+      && added[0] === removed[0].replace('partial ? copy.partial :', 'partial ? (input.dataset?.partialMessage || copy.partial) :')) return;
     if (!path.endsWith('.html') || !navigationLoaderOnly(removed, added)) paths.add(path);
   }
   for (const line of diff.split(/\r?\n/)) {

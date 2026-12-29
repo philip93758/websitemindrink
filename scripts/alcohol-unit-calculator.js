@@ -303,7 +303,7 @@ function renderValidation(issues) {
 
     const quantity = calculatorState.draftDrink.quantity;
     const partial = field === 'quantity' && quantity > 0 && quantity <= max && !Number.isInteger(quantity);
-    const message = partial ? copy.partial : issues[field]
+    const message = partial ? (input.dataset?.partialMessage || copy.partial) : issues[field]
       ? t(copy.validation[field][issues[field]], { max: max.toLocaleString(language) }) : '';
     if (error.textContent !== message) error.textContent = message;
     error.hidden = !message;

@@ -32,6 +32,22 @@ test('tracks shared calculator logic as a significant page dependency', () => {
   ]);
 });
 
+test('only International tracks the optional tool and edition-specific help', () => {
+  const page = 'alcohol-unit-calculator/index.html';
+  for (const path of ['scripts/alcohol-calculator-agent.js', 'shared/alcohol/agent-contract.js']) {
+    assert.ok(sourcesForPage(page).includes(path));
+    assert.ok(!sourcesForPage('en-gb/' + page).includes(path));
+  }
+  const script = 'scripts/alcohol-unit-calculator.js';
+  const diff = [
+    `diff --git a/${script} b/${script}`,
+    '-const message = partial ? copy.partial : issues[field]',
+    '+const message = partial ? (input.dataset?.partialMessage || copy.partial) : issues[field]',
+  ].join('\n');
+  assert.deepEqual([...significantPathsFromDiff(diff)], []);
+  assert.deepEqual([...significantPathsFromDiff(diff + '\n+renderResults();')], [script]);
+});
+
 test('keeps sitemap lastmod values synchronized with page sources', () => {
   const sitemapText = readFileSync(SITEMAP_PATH, 'utf8');
   const { changes, entries, output } = buildExpectedSitemap(sitemapText);

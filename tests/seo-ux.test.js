@@ -101,7 +101,8 @@ test('English FAQ structured answers match the visible revised answers', () => {
     assert.ok(html.includes(`<h3>${question.name}</h3>`));
     const visible = html.match(new RegExp(`<h3>${question.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</h3>\\s*<p>([\\s\\S]*?)</p>`));
     assert.ok(visible, question.name);
-    assert.equal(visible[1].replace(/<[^>]*>/g, ''), question.acceptedAnswer.text);
+    // Compare rendered text, including the escaped less-than sign for small unit counts.
+    assert.equal(visible[1].replace(/<[^>]*>/g, '').replace(/&#60;|&lt;/g, '<'), question.acceptedAnswer.text);
   }
   assert.match(html, /See the <a href="\/methodology.html">methodology<\/a>\./);
   assert.ok(schema.mainEntity[0].acceptedAnswer.text.includes('See the methodology.'));

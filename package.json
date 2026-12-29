@@ -23,6 +23,7 @@
     "test:visitor": "node tools/visitor-qa.cjs",
     "test:visitor-decisions": "node tools/visitor-decisions-qa.cjs",
     "test:calculator-continuity": "node tools/calculator-continuity-qa.cjs",
+    "test:calculator-agent": "node tools/calculator-agent-qa.cjs",
     "test:calculator-discovery": "node tools/calculator-discovery-qa.cjs",
     "test:reading-paths": "node tools/reading-paths-qa.cjs",
     "test:reading-continuity": "node tools/reading-continuity-qa.cjs",
