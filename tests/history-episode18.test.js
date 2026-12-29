@@ -3,11 +3,16 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import test from 'node:test';
-import { americasFigures, americasSlug } from '../scripts/history-episode18-config.js';
+import { americasFigures, americasFigureText, americasSlug } from '../scripts/history-episode18-config.js';
 
 const root = resolve(import.meta.dirname, '..');
 const read = file => readFileSync(resolve(root, file), 'utf8');
 const digest = data => createHash('sha256').update(data).digest('hex');
+const escapeHtml = value => String(value)
+  .replaceAll('&', '&amp;')
+  .replaceAll('<', '&lt;')
+  .replaceAll('>', '&gt;')
+  .replaceAll('"', '&quot;');
 const route = lang => (lang === 'en' ? '/' : `/${lang}/`) + 'science/';
 // Normalized article text including localized source notes and original publication titles.
 const hashes = {
@@ -20,6 +25,15 @@ const hashes = {
   ja: 'c4fe623f875192d2a717bf86fac551a84ea7b879542e2837ed679ddd4e040458',
   id: '3eb9c504366e9bed7001e2623038c38c7762b614ff87c1e60ef9ada99ba2c64c',
 };
+
+test('Episode 1.8 has complete localized alt text and crop disclosures', () => {
+  assert.deepEqual(Object.keys(americasFigureText).sort(), Object.keys(hashes).sort());
+  const expectedKeys = ['codex-wedding', 'met-hand', 'codex-pulque', 'cropPanel', 'cropVignette'].sort();
+  for (const [locale, text] of Object.entries(americasFigureText)) {
+    assert.deepEqual(Object.keys(text).sort(), expectedKeys, locale);
+    for (const value of Object.values(text)) assert.ok(value.trim().length > 0, locale);
+  }
+});
 
 function markdown(html) {
   const article = html.slice(html.indexOf('<h1 class="history-title">'), html.indexOf('<nav class="history-series-navigation'));
@@ -86,20 +100,27 @@ for (const [locale, hash] of Object.entries(hashes)) {
     }
     const figures = [...html.matchAll(/<figure [^>]+data-illustration="([^"]+)">([^]*?)<\/figure>/g)];
     assert.deepEqual(figures.map(match => match[1]), Object.keys(americasFigures));
+    const figureText = americasFigureText[locale];
     for (const [key, figure] of figures.map(m => [m[1], m[2]])) {
       const config = americasFigures[key];
       assert.ok(figure.includes(`href="${config.record}"`), key + ' record link');
       assert.match(figure, /<figcaption>/, key + ' caption');
       if (config.image) {
         assert.ok(figure.includes(`src="${assets}${config.file}"`), key + ' image');
-        assert.match(figure, /alt="[^"]+"/, key + ' alt text');
+        assert.ok(figure.includes(`alt="${escapeHtml(figureText[key])}"`), key + ' localized alt text');
       } else {
         assert.doesNotMatch(figure, /<img /, key + ' must not embed an image');
       }
+      const crop = key === 'codex-wedding' ? figureText.cropPanel : key === 'codex-pulque' ? figureText.cropVignette : null;
+      if (crop) assert.ok(figure.includes(`<span class="history-image-credit">${escapeHtml(crop)}</span>`), key + ' localized crop disclosure');
+      else assert.doesNotMatch(figure, /history-image-credit/, key + ' has no crop disclosure');
     }
+    const socialAlt = escapeHtml(figureText['codex-wedding']);
+    assert.ok(html.includes(`<meta property="og:image:alt" content="${socialAlt}">`), 'Open Graph alt text');
+    assert.ok(html.includes(`<meta name="twitter:image:alt" content="${socialAlt}">`), 'Twitter alt text');
+    assert.equal((html.match(/<span class="history-image-credit">/g) || []).length, 2, 'two crop disclosures');
     assert.ok(html.includes('CC BY 4.0'), 'Bodleian licence');
     assert.ok(html.includes('1979.206.1096'), 'Met object credit');
-    assert.ok(html.includes('cropped by Mindrink') || html.includes('Cropped by Mindrink') || /cropped|recortad|recadr|ritagliat|zugeschnitten|potong|切り出/.test(html), 'crop disclosure');
     assert.doesNotMatch(html, /noindex|episode-1-8-preview|\.md\b|<!-- section:|pipeline-output|APPROVAL_PENDING/);
     assert.ok(html.includes(`rel="canonical" href="${url}"`));
     assert.ok(html.includes(`<title>${title} | Mindrink</title>`));
