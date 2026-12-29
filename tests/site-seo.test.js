@@ -110,6 +110,7 @@ test('Around the web editions share the same listings, attribution and language 
   const routes = ['/around-the-web/', '/de/around-the-web/'];
   const badgeEntry = 'https://apptierlist.com/apps/mindrink-alcohol-tracker-6756892721/';
   const entries = [
+    'https://www.winealchemy.co.uk/responsible-drinking/',
     'https://www.gesund-informiert.at/gesundheitsthemen/alkohol/',
     'https://www.helpfully.de/dry-january-bier-pause-alkoholfreier-monat-pdf/',
     'https://fragfitty.de/artikel/alkohol-tracker-apps-dry-january-training',
@@ -127,12 +128,12 @@ test('Around the web editions share the same listings, attribution and language 
     assert.deepEqual(options.map(match => match[1]), routes);
     assert.deepEqual(options.filter(match => match[0].includes('aria-current="page"')).map(match => match[1]), [route]);
     const listings = [...html.matchAll(/<h3><a href="([^"]+)"([^>]*)>([^<]+)<\/a><\/h3>/g)];
-    assert.equal(listings.length, 9);
-    assert.equal(new Set(listings.map(match => match[3])).size, 9);
+    assert.equal(listings[0][3], 'Wine Alchemy');
+    assert.equal(new Set(listings.map(match => match[3])).size, entries.length);
     assert.deepEqual(listings.map(match => match[1]), entries);
     const resources = html.match(/<section aria-labelledby="resources">([\s\S]*?)<\/section>/)[1];
     const directories = html.match(/<section aria-labelledby="directories">([\s\S]*?)<\/section>/)[1];
-    assert.equal([...resources.matchAll(/<h3><a href=/g)].length, 6);
+    assert.equal([...resources.matchAll(/<h3><a href=/g)].length, 7);
     assert.equal([...directories.matchAll(/<h3><a href=/g)].length, 3);
     for (const [, , attributes] of listings.slice(0, -1)) assert.equal(attributes, '');
     assert.match(listings.at(-1)[2], /target="_blank" rel="nofollow noopener"/);
