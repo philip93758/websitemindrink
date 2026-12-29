@@ -31,6 +31,7 @@ const pages = {
 const families = ['tracker', 'reduce', 'binge', 'dry', 'faq', 'discover', 'privacy'];
 const topics = ['dry', 'units', 'reduce', 'binge', 'week', 'tracker'];
 const prefix = (lang) => (lang === 'en' ? '/' : '/' + lang + '/');
+const htmlLang = (lang) => (lang === 'pt' ? 'pt-BR' : lang);
 const checks = [],
   errors = [],
   issues = [],
@@ -111,7 +112,7 @@ async function scan(s, name) {
   await p.goto(base + pages[name]);
   await p.evaluate(() => document.fonts.ready);
   await waitFrame(p);
-  assert.equal(await loc('html').getAttribute('lang'), lang);
+  assert.equal(await loc('html').getAttribute('lang'), htmlLang(lang));
   const metrics = await p.evaluate(() => {
     const all = (q) => [...document.querySelectorAll(q)];
     const rect = (n) => {
@@ -209,7 +210,7 @@ async function checkPage(s, name, hash = '') {
     document.querySelectorAll('h1').length,
     document.documentElement.scrollWidth - innerWidth,
   ]);
-  assert.deepEqual(status, [lang, pagePath(lang, name), 1, 0], name + ' destination');
+  assert.deepEqual(status, [htmlLang(lang), pagePath(lang, name), 1, 0], name + ' destination');
 }
 async function destination(s, name, hash, record = {}) {
   const { loc, p, lang } = s;
