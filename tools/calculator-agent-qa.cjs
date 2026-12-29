@@ -141,6 +141,44 @@ async function nativeChecks(browser, mode, privacy) {
   await s.close();
 }
 
+async function delayedAdapter(browser) {
+  const s = await session(browser, sizes[0], { browser: { isMobile: true } });
+  const { page } = s;
+  // An immediate abort unblocks ordered modules. Hold the request until the
+  // editor and navigation have actually been used, then serve the real file.
+  let release, pending = false;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route('**/alcohol-calculator-agent.js*', async route => {
+    pending = true;
+    await gate;
+    await route.fallback();
+  });
+  try {
+    await page.goto(url, { waitUntil: 'commit' });
+    await page.waitForFunction(() => document.getElementById('selected-uk-units')?.textContent === '2.5');
+    await page.waitForLoadState('domcontentloaded');
+    assert.ok(pending, 'Expected a pending WebMCP adapter request');
+    const menu = page.locator('.menu-toggle');
+    assert.equal(await menu.getAttribute('aria-controls'), 'main-nav');
+    await menu.tap();
+    assert.equal(await menu.getAttribute('aria-expanded'), 'true');
+    await page.locator('header .nav a').first().waitFor({ state: 'visible' });
+    await page.keyboard.press('Escape');
+    assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+    assert.ok(await menu.evaluate(button => button === document.activeElement));
+    await page.keyboard.press('Enter');
+    assert.equal(await menu.getAttribute('aria-expanded'), 'true');
+    await page.keyboard.press('Escape');
+    await edit(page, 175, 12, 1);
+    assert.equal((await readResults(page))[2], '2.1');
+  } finally {
+    release();
+  }
+  await page.waitForLoadState('load');
+  assert.equal((await readResults(page))[2], '2.1');
+  await s.close();
+}
+
 async function fallback(browser, size, mode) {
   const s = await session(browser, size, { mode: 'synthetic' });
   const { page } = s;
@@ -249,6 +287,8 @@ async function layout(browser, size, js, zoom) {
 async function main() {
   const browser = await chromium.launch({ channel });
   try {
+    await delayedAdapter(browser);
+    console.log('Mobile navigation and calculator work while the WebMCP adapter is pending');
     const s = await session(browser, sizes[0]);
     await s.page.goto(url);
     console.log('Default profile', browser.version(), await s.page.evaluate(() => typeof document.modelContext?.registerTool));
