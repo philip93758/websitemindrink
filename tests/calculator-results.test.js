@@ -10,6 +10,22 @@ const plain = (html) =>
     .replace(/&nbsp;|\s+/g, ' ')
     .trim();
 
+test('Portuguese unit explanation links both 10 g definitions to page six of the official sources', () => {
+  const html = read(pages.pt.path);
+  const intro = html.match(/<h2>O que esta calculadora mostra<\/h2>\s*<p>(.*?)<\/p>/s)[1];
+  const links = [...intro.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+  assert.deepEqual(links.map(([, href, name]) => [name, href]), [
+    [
+      'Ministério da Saúde',
+      'https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/notas-tecnicas/2024/nota-tecnica-conjunta-no-263-2024-svsa-saps-saes-ms.pdf#page=6',
+    ],
+    [
+      'Direção-Geral da Saúde',
+      'https://www.dgs.pt/directrizes-da-dgs/normas-e-circulares-normativas/norma-n-0302012-de-28122012-png.aspx#page=6',
+    ],
+  ]);
+});
+
 for (const [locale, page] of Object.entries(pages)) {
   test(locale + ' exposes one static unit explanation and both comparison contexts', () => {
     const html = read(page.path),

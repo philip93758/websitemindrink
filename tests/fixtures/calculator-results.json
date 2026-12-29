@@ -128,7 +128,7 @@
     "wine": "Vinho · 12%",
     "separator": "ou",
     "back": "Voltar ao resultado",
-    "intro": "A quantidade de álcool puro é a mesma. Os valores mudam porque cada unidade corresponde a uma quantidade diferente de álcool puro. No Brasil fala-se em doses padrão e em Portugal em unidades; as referências não são iguais. Não estima a alcoolemia.",
+    "intro": "A quantidade de álcool puro é a mesma. Os valores mudam porque cada unidade corresponde a uma quantidade diferente de álcool puro. No Brasil, o Ministério da Saúde define uma dose-padrão como 10 g de álcool puro. Em Portugal, a Direção-Geral da Saúde usa os mesmos 10 g para uma bebida padrão. Não estima a alcoolemia.",
     "words": [
       "menos de",
       "vezes"
