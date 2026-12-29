@@ -111,6 +111,18 @@ async function nativeChecks(browser, mode, privacy) {
     await edit(page, volume, abv, qty);
     assert.deepEqual((await readResults(page)).slice(0, 4), expected);
   }
+  // Even an underflowing positive serving counts in a list of zero-ABV drinks.
+  await edit(page, 500, 0, 1);
+  await page.locator('#total-add-row').press('Enter');
+  await edit(page, 1e-300, 1e-300, 1);
+  await page.locator('#total-add-row').press('Enter');
+  assert.match(await page.locator('.drink-list-units').last().textContent(), /^<0\.1/);
+  for (const id of ['total-global', 'total-uk-units', 'total-us', 'equivalent-beer', 'total-equivalent-beer']) {
+    assert.equal(await page.locator('#' + id).textContent(), '<0.1');
+  }
+  await page.locator('.total-remove').last().press('Enter');
+  assert.equal(await page.locator('#total-global').textContent(), '0.0');
+  await page.locator('.total-remove').press('Enter');
   await saveAndEdit(page);
   await isolated(s, async () => {
     const outputs = await page.evaluate(async ({ cases, toolName }) => {

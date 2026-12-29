@@ -325,6 +325,11 @@ async function arrival(p, f, lang, entry) {
   await b.click();
   await l('.example-load').click();
   assert.equal(await l('.example-back').textContent(), f.back);
+  await focused(l('.example-back'));
+  assert.ok(await l('.serving-return').evaluate(link => {
+    const box = link.getBoundingClientRect();
+    return box.top >= document.querySelector('.header').getBoundingClientRect().bottom && box.bottom <= innerHeight;
+  }), 'serving guide return is visible above the local return');
   assert.equal(await l('.serving-return').evaluate((a) => a.href), source + hash);
   await l('.example-back').click();
   await focused(b);

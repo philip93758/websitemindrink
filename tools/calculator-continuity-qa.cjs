@@ -45,6 +45,8 @@ async function run(setup, lang, width) {
       if (lang === 'en') assert.equal(await l('main a[href="/alcohol-unit-calculator/"]').count(), 1);
     }
     await go('alcohol-unit-calculator/');
+    const methodology = l('#faq a[href="/methodology.html"]');
+    if (lang === 'en') assert.equal(await methodology.getAttribute('target'), null);
     const product = l('.answer-cta a.cta-button');
     const home = origin + (lang === 'en-gb' ? '' : prefix) + '/';
     assert.equal(await product.evaluate(a => a.href), home);
@@ -56,6 +58,7 @@ async function run(setup, lang, width) {
     await field('volume').fill('330');
     await field('abv').fill('4.5');
     if (!before) {
+      if (lang === 'en') await checkReadingTab(p, methodology, origin + '/methodology.html', () => act(methodology));
       await checkReadingTab(p, product, home, () => act(product));
       assert.equal(await rows.count(), 0);
     }
@@ -123,6 +126,13 @@ async function run(setup, lang, width) {
       }
       await field('quantity').fill('0.5');
       assert.ok(await add.isDisabled());
+      if (lang === 'en') {
+        assert.equal(await methodology.locator('.guide-tab-note').count(), 1);
+        await checkReadingTab(p, methodology, origin + '/methodology.html', () => act(methodology));
+        assert.equal(await rows.count(), 2);
+        assert.equal(await field('quantity').getAttribute('aria-invalid'), 'true');
+        assert.ok(await add.isDisabled());
+      }
       await checkReadingTab(p, product, home, () => act(product));
       assert.ok(await add.isDisabled());
       for (const name of ['weekly_patterns', 'drink_units']) {

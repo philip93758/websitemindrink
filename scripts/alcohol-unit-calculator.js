@@ -342,7 +342,7 @@ function unroundedAlcoholGrams({ volumeMl, abvPercent, quantity }) {
   return volumeMl * (abvPercent / 100) * ETHANOL_DENSITY_G_PER_ML * quantity;
 }
 
-function fillEquivalentCards(prefix, alcoholGrams) {
+function fillEquivalentCards(prefix, alcoholGrams, positive) {
   const container = document.getElementById(prefix + 'equivalent-container');
   if (!container) return;
   container.hidden = alcoholGrams == null;
@@ -359,12 +359,24 @@ function fillEquivalentCards(prefix, alcoholGrams) {
     const title = card.querySelector('.equivalent-card-title').textContent;
     const volume = card.querySelector('.equivalent-amount span').textContent;
     // Each reference rounds independently. A true zero is still a numeric zero.
-    const small = alcoholGrams > 0 && value === 0;
+    const small = positive && value === 0;
     const number = formatNumber(small ? 0.1 : value);
     setText(id, (small ? '<' : '') + number);
     const spoken = small ? t(less, { number }) : number;
     card.setAttribute('aria-label', [title, spoken, times, volume].join(' '));
   }
+}
+
+// The sticky header can grow beyond the CSS scroll margin when the new-tab
+// notice wraps. Keep the focus outline clear, including links above a heading.
+function focusAndReveal(target, section = target, block = 'start') {
+  target.focus({ preventScroll: true });
+  section.scrollIntoView({ block, behavior: 'instant' });
+  const header = document.querySelector('.header');
+  if (!header) return;
+  const top = Math.min(target.getBoundingClientRect().top, section.getBoundingClientRect().top);
+  const clearance = top - header.getBoundingClientRect().bottom;
+  if (clearance < 8) window.scrollBy({ top: clearance - 8, behavior: 'instant' });
 }
 
 // Native fragments work without scripts. While editing, leave the incoming
@@ -381,9 +393,7 @@ function setupUnitLinks() {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
       const destination = target();
-      destination.focus({ preventScroll: true });
-      const section = destination.closest('.result-heading') || destination;
-      section.scrollIntoView({ block: 'start', behavior: 'instant' });
+      focusAndReveal(destination, destination.closest('.result-heading') || destination);
     });
   }
 
@@ -413,13 +423,15 @@ function renderDraftResults(syncFields = false) {
   if (addButton) addButton.disabled = !valid;
 
   const draftGrams = valid ? unroundedAlcoholGrams(draft) : null;
-  setUnit('selected-uk-units', result?.ukUnits, draftGrams > 0);
-  setUnit('selected-global', result?.globalStandardDrinks, draftGrams > 0);
-  setUnit('selected-italian', result?.referenceUnits, draftGrams > 0);
-  setUnit('selected-us', result?.usStandardDrinks, draftGrams > 0);
+  // Valid volume and quantity are positive. Multiplying tiny values can underflow.
+  const positive = valid && draft.abvPercent > 0;
+  setUnit('selected-uk-units', result?.ukUnits, positive);
+  setUnit('selected-global', result?.globalStandardDrinks, positive);
+  setUnit('selected-italian', result?.referenceUnits, positive);
+  setUnit('selected-us', result?.usStandardDrinks, positive);
   setText('selected-grams', formatNumber(result?.alcoholGrams));
   setText('selected-calories', formatCalories(result?.calories));
-  fillEquivalentCards('', draftGrams);
+  fillEquivalentCards('', draftGrams, positive);
 }
 
 function renderTotalRows(totals) {
@@ -452,7 +464,7 @@ function renderTotalRows(totals) {
 
     const units = document.createElement('span');
     units.className = 'drink-list-units';
-    const positive = unroundedAlcoholGrams(row) > 0;
+    const positive = row.abvPercent > 0;
     displayedTenths += Math.round(10 * (edition === 'uk' ? result.ukUnits : result.globalStandardDrinks));
     italianTenths += Math.round(10 * result.referenceUnits);
     if (result.isValid) {
@@ -497,12 +509,13 @@ function renderTotalTotals(totals) {
     return;
   }
 
+  const positive = calculatorState.totalRows.some(row => row.abvPercent > 0);
   const totalGrams = calculatorState.totalRows.reduce((sum, row) => sum + unroundedAlcoholGrams(row), 0);
   if (totals.isValid) {
-    setUnit('total-global', totals.totalGlobalStandardDrinks, totalGrams > 0);
-    setUnit('total-italian', totals.totalReferenceUnits, totalGrams > 0);
-    setUnit('total-uk-units', totals.totalUkUnits, totalGrams > 0);
-    setUnit('total-us', totals.totalUsStandardDrinks, totalGrams > 0);
+    setUnit('total-global', totals.totalGlobalStandardDrinks, positive);
+    setUnit('total-italian', totals.totalReferenceUnits, positive);
+    setUnit('total-uk-units', totals.totalUkUnits, positive);
+    setUnit('total-us', totals.totalUsStandardDrinks, positive);
     setText('total-grams', grams);
     setText('total-calories', formatCalories(totals.totalCalories));
   } else {
@@ -510,7 +523,7 @@ function renderTotalTotals(totals) {
       .forEach((id) => setText(id, ''));
   }
 
-  fillEquivalentCards('total-', totals.isValid && totalGrams > 0 ? totalGrams : null);
+  fillEquivalentCards('total-', totals.isValid && positive ? totalGrams : null, positive);
   totalsContainer.hidden = !totals.isValid;
 }
 
@@ -543,7 +556,7 @@ function restoreServingReturnNote() {
 function protectReadingLinks() {
   if (!readingNotice && !readingProtected) return;
   const links = document.querySelectorAll(
-    '.serving-return:not([hidden]), #what-are-units p a[href], .answer-cta a.cta-button, .logo-section a[href]'
+    '.serving-return:not([hidden]), #what-are-units p a[href], #faq a[href="/methodology.html"], .answer-cta a.cta-button, .logo-section a[href]'
   );
   for (const link of links) markReadingLink(link);
   readingProtected = true;
@@ -715,8 +728,7 @@ function exampleButton(label, className) {
 }
 
 function focusExample(button, block = 'center') {
-  button.focus({ preventScroll: true });
-  button.scrollIntoView({ block, behavior: 'instant' });
+  focusAndReveal(button, button, block);
 }
 
 function setupCommonExamples() {
@@ -778,12 +790,7 @@ function setupCommonExamples() {
     renderDraftResults(true);
     back.hidden = false;
     restoreServingReturnNote();
-    if (guide && !guide.hidden) {
-      back.focus({ preventScroll: true });
-      guide.scrollIntoView({ block: 'start', behavior: 'instant' });
-    } else {
-      focusExample(back, 'start');
-    }
+    focusAndReveal(back, guide && !guide.hidden ? guide : back);
   }
 
   // A reader can scroll back to the editor without answering the question.

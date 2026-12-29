@@ -1,4 +1,4 @@
-import { calculateAlcoholGrams, calculateDrinkResult, validateCalculatorDraft } from './formulas.js?v=calculator-20261209';
+import { calculateDrinkResult, validateCalculatorDraft } from './formulas.js?v=calculator-20261209';
 import { ETHANOL_DENSITY_G_PER_ML, GLOBAL_STANDARD_DRINK_GRAMS, US_STANDARD_DRINK_GRAMS,
   MAX_VOLUME_ML, MAX_ABV_PERCENT, MAX_QUANTITY } from './constants.js?v=calculator-20261012it';
 
@@ -45,7 +45,8 @@ export function calculateAlcoholUnits(input) {
       return failure('calculation_failed');
     }
 
-    const containsAlcohol = calculateAlcoholGrams(draft.volumeMl, draft.abvPercent) > 0;
+    // Validated volume and quantity are positive even when the product underflows.
+    const containsAlcohol = draft.abvPercent > 0;
     const displayed = value => ({ value, display: containsAlcohol && value === 0 ? '<0.1' : value.toFixed(1) });
     return {
       version: 1, ok: true, alcoholGrams, containsAlcohol,

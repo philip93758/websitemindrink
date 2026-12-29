@@ -35,7 +35,8 @@ test('homepage skip link and reassurance dots stay readable', () => {
 
 test('calculator keeps the serving-guide return clear of the sticky header', () => {
   const js = read('scripts/alcohol-unit-calculator.js');
-  assert.match(js, /guide\.scrollIntoView\(\{ block: 'start', behavior: 'instant' \}\)/);
+  assert.match(js, /focusAndReveal\(back, guide && !guide\.hidden \? guide : back\)/);
+  assert.match(js, /function focusAndReveal\(target, section = target, block = 'start'\)[^]*?section\.scrollIntoView\(\{ block, behavior: 'instant' \}\)/);
   assert.match(read('assets/serving-examples.css'), /serving-return \{ justify-self: start; gap: 5px; scroll-margin-top: 96px; \}/);
 });
 
