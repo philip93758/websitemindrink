@@ -171,8 +171,10 @@ async function drinks({ page, width, edition, locale, row, shot, fieldWords }) {
     ...(locale === 'it' ? { italian: '2.1' } : { 'uk-units': '3.2' }) })) {
     assert.equal(await page.locator('#total-' + unit).innerText(), number(value));
   }
-  const title = await page.locator('.selected-results h3').textContent();
-  assert.equal(await equivalent.innerText(), title + ' · ' + simple);
+  const title = await page.locator('.total-results h3').textContent();
+  assert.ok(await equivalent.isHidden());
+  assert.ok(await page.locator('#total-equivalent-label').isVisible());
+  assert.equal(await page.locator('#total-equivalent-label').innerText(), title + ' · ' + simple);
   const weekly = page.locator('#total-totals [data-calculator-guide="weekly_patterns"]');
   const units = page.locator('.drink-context [data-calculator-guide="drink_units"]');
   assert.equal(await weekly.getAttribute('href'), prefix(locale) + 'blog/why-weekly-drinking-patterns-matter.html#example-week');
@@ -181,7 +183,7 @@ async function drinks({ page, width, edition, locale, row, shot, fieldWords }) {
   const y = el => el.evaluate(e => e.getBoundingClientRect().top + scrollY);
   row.twoGuide = await y(units);
   assert.ok(await y(page.locator('#total-equivalent-container')) < await y(weekly));
-  assert.ok(await y(weekly) < await y(equivalent) && await y(equivalent) < row.twoGuide);
+  assert.ok(await y(weekly) < row.twoGuide);
   await page.locator('#total-totals').evaluate(e => e.scrollIntoView({ block: 'center' }));
   await shot('totals');
   await remove.last().focus();
@@ -198,6 +200,8 @@ async function drinks({ page, width, edition, locale, row, shot, fieldWords }) {
   await remove.first().press('Enter');
   await checkSaved(0);
   await focusCheck(add);
+  assert.ok(await equivalent.isVisible());
+  assert.ok(await page.locator('#total-equivalent-container').isHidden());
   assert.equal(await equivalent.innerText(), simple);
   assert.equal(await field('grams').innerText(), number('12.3'));
   await shot('removed');

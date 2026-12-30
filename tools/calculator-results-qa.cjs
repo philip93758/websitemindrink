@@ -123,7 +123,8 @@ async function run(setup, lang, [width, height], mode) {
         };
       }),
     );
-    const expected = [ml, total > 0 ? total : null].map((v) =>
+    // A saved zero still owns the total. An edited draft must not supply its illustration.
+    const expected = [total === null ? ml : null, total > 0 ? total : null].map((v) =>
       v === null
         ? null
         : [25, 90].map((unit) =>
@@ -143,7 +144,7 @@ async function run(setup, lang, [width, height], mode) {
     for (const [i, v] of values.entries()) {
       if (!v) continue;
       assert.ok(!v.clipped && !v.overlap && v.overflow <= 1, state + ' geometry ' + JSON.stringify(v));
-      assert.equal(norm(v.label), (total === null ? '' : (i ? c.saved : c.current) + ' · ') + c.heading);
+      assert.equal(norm(v.label), (i ? c.saved + ' · ' : '') + c.heading);
       assert.equal(v.separator, c.separator);
       for (const [j, [num, title, line, name]] of v.cards.entries()) {
         const vol = (j ? 750 : 500) + ' mL',
@@ -328,8 +329,32 @@ async function run(setup, lang, [width, height], mode) {
       return;
     }
     await act(remove);
+    await check('last pint removed', 28.4);
+    await l('#selected-drink-type').selectOption('wine');
+    await fill(175, 12);
+    await check('first glass', 21);
+    await act(add);
+    await check('saved glass', 21, 21);
+    await l('#selected-abv').fill('13');
+    await check('editing second glass', 22.75, 21);
+    assert.equal(await l('#selected-grams').innerText(), pretty(17.9));
+    assert.equal(await l('#total-grams').innerText(), pretty(16.6));
+    await act(add);
+    // The beer equivalent is exactly on a rounding boundary. Check which result
+    // is illustrated independently of how the formula engine rounds that tie.
+    assert.ok(await l('#equivalent-container').isHidden());
+    assert.ok(await l('#total-equivalent-container').isVisible());
+    assert.equal(await l('#total-equivalent-wine').innerText(), pretty(0.5));
+    assert.equal(await l('#total-grams').innerText(), pretty(34.5));
+    await l(remove).last().click();
+    await check('first glass remains', 22.75, 21);
+    await act(remove);
+    await check('live draft restored', 22.75);
+    await fill(5000, 100, 100);
+    await check('maximum standalone', 500000);
     await fill(750, 12);
     await check('750/12', 90);
+    await l('#selected-drink-type').selectOption('beer');
     for (const q of [1, 2, 3]) {
       await fill(330, 0.5, q);
       await check('330/0.5 x' + q, 1.65 * q);
@@ -353,11 +378,13 @@ async function run(setup, lang, [width, height], mode) {
     await act(add);
     await check('saved zero', 0, 0);
     await fill(500, 5);
+    await check('positive draft beside saved zero', 25, 0);
     await act(add);
     await check('mixed', 25, 25);
     await l(remove).last().click();
     await check('zero left', 25, 0);
     await act(remove);
+    await check('positive draft after removing zero', 25);
     await act(add);
     await l('#selected-drink-type').selectOption('wine');
     await fill(175, 12);

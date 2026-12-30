@@ -46,9 +46,9 @@ for (const [locale, page] of Object.entries(pages)) {
     );
     assert.deepEqual(
       matches(/<p class="equivalent-label"[^>]*>(.*?)<\/p>/g),
-      [copy.saved, copy.current].map((s) => s + ' · ' + copy.heading),
+      [copy.saved + ' · ' + copy.heading, copy.heading],
     );
-    assert.ok(html.includes('id="equivalent-context" hidden'));
+    assert.deepEqual(matches(/<h3 class="results-panel-title"[^>]*>([^<]+)<\/h3>/g), [copy.current, copy.saved]);
     assert.deepEqual(
       matches(/<span class="equivalent-card-title">(.*?)<\/span>/g),
       [copy.beer, copy.wine, copy.beer, copy.wine].map(plain),

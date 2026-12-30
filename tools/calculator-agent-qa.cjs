@@ -117,12 +117,15 @@ async function nativeChecks(browser, mode, privacy) {
   await edit(page, 1e-300, 1e-300, 1);
   await page.locator('#total-add-row').press('Enter');
   assert.match(await page.locator('.drink-list-units').last().textContent(), /^<0\.1/);
-  for (const id of ['total-global', 'total-uk-units', 'total-us', 'equivalent-beer', 'total-equivalent-beer']) {
+  assert.ok(await page.locator('#equivalent-container').isHidden());
+  for (const id of ['total-global', 'total-uk-units', 'total-us', 'total-equivalent-beer']) {
     assert.equal(await page.locator('#' + id).textContent(), '<0.1');
   }
   await page.locator('.total-remove').last().press('Enter');
   assert.equal(await page.locator('#total-global').textContent(), '0.0');
   await page.locator('.total-remove').press('Enter');
+  assert.ok(await page.locator('#equivalent-container').isVisible());
+  assert.equal(await page.locator('#equivalent-beer').innerText(), '<0.1');
   await saveAndEdit(page);
   await isolated(s, async () => {
     const outputs = await page.evaluate(async ({ cases, toolName }) => {

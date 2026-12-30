@@ -32,13 +32,15 @@ async function calculator(page, base, lang) {
   await page.locator('#selected-abv').pressSequentially('4.5');
   assert.equal(await page.innerText('#selected-grams'), local('23.4'));
   const add = page.locator('#total-add-row');
+  const draft = page.locator('#equivalent-container');
+  const saved = page.locator('#total-equivalent-container');
+  assert.ok(await draft.isVisible() && await saved.isHidden());
+  assert.deepEqual(await draft.locator('.equivalent-card strong').allInnerTexts(), ['1.2', '0.3'].map(local));
   await add.press('Enter');
   assert.ok((await page.innerText('#total-rows')).includes(local('4.5%')));
   assert.equal(await page.innerText('#total-grams'), local('23.4'));
-  for (const prefix of ['', 'total-']) {
-    const amounts = page.locator('#' + prefix + 'equivalent-container .equivalent-card strong');
-    assert.deepEqual(await amounts.allInnerTexts(), ['1.2', '0.3'].map(local));
-  }
+  assert.ok(await saved.isVisible() && await draft.isHidden());
+  assert.deepEqual(await saved.locator('.equivalent-card strong').allInnerTexts(), ['1.2', '0.3'].map(local));
   await page.fill('#selected-quantity', '1');
   await add.press('Enter');
   assert.equal(await page.innerText('#total-grams'), local('35.1'));

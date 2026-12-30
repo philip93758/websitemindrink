@@ -445,7 +445,8 @@ function renderDraftResults(syncFields = false) {
   const addButton = document.getElementById('total-add-row');
   if (addButton) addButton.disabled = !valid;
 
-  const draftGrams = valid ? unroundedAlcoholGrams(draft) : null;
+  // Once a row is saved, only the total can show a comparison, even if it is zero.
+  const draftGrams = valid && !calculatorState.totalRows.length ? unroundedAlcoholGrams(draft) : null;
   // Valid volume and quantity are positive. Multiplying tiny values can underflow.
   const positive = valid && draft.abvPercent > 0;
   setUnit('selected-uk-units', result?.ukUnits, positive);
@@ -521,7 +522,6 @@ function renderTotalTotals(totals) {
   const summary = hasRows && totals.isValid ? `${copy.savedPrefix} ${grams} g` : '';
   setText('saved-amount', summary);
   setText('total-status', summary || copy.totalEmpty);
-  document.getElementById('equivalent-context').hidden = !hasRows;
 
   const totalsContainer = document.getElementById('total-totals');
   if (!totalsContainer) return;
@@ -550,7 +550,8 @@ function renderTotalTotals(totals) {
   totalsContainer.hidden = !totals.isValid;
 }
 
-function renderSavedDrinks() {
+function renderCalculator(syncFields = false) {
+  renderDraftResults(syncFields);
   const totals = calculateTotals(calculatorState.totalRows, referenceGrams);
   renderTotalRows(totals);
   renderTotalTotals(totals);
@@ -619,7 +620,7 @@ function addDraftToTotal() {
     id: generateRowId(),
     ...calculatorState.draftDrink,
   });
-  renderSavedDrinks();
+  renderCalculator();
   trackCompletedDraft();
   analytics?.trackCalculatorTotalAdded?.();
 }
@@ -708,7 +709,7 @@ function setupListEvents() {
       const index = calculatorState.totalRows.findIndex(row => row.id === removeButton.dataset.rowId);
       if (index < 0) return;
       calculatorState.totalRows.splice(index, 1);
-      renderSavedDrinks();
+      renderCalculator();
 
       const remaining = container.querySelectorAll('.total-remove');
       const next = remaining[index] || remaining[index - 1]
@@ -943,8 +944,7 @@ function initCalculator() {
   window.addEventListener('pageshow', restoreEditor, { once: true });
   setupListEvents();
   setupCTAEvent();
-  renderDraftResults(true);
-  renderSavedDrinks();
+  renderCalculator(true);
   setupCommonExamples();
   setupUnitLinks();
 }
