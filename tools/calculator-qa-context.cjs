@@ -14,7 +14,9 @@ const types = {
   '.avif': 'image/avif',
   '.jpg': 'image/jpeg',
 };
-const sdk = `let config; const memoryId = crypto.randomUUID();
+// Reserve the Portuguese draft canary in generated fixture IDs only. Never
+// filter captured events: a real 501 in the payload must still fail the test.
+const sdk = `let config; const memoryId = crypto.randomUUID().replaceAll('501', '50a');
 export default { init(token, options) { config = options; }, capture(event, properties) {
  const safe = config.before_send({ event, properties: { ...properties, distinct_id: memoryId,
    $current_url: location.href, $referrer: 'private-test', volume: 999, result: 123 } });
