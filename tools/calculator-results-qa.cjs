@@ -357,6 +357,17 @@ async function run(setup, lang, [width, height], mode) {
     await fill(750, 12);
     await check('750/12', 90);
     await l('#selected-drink-type').selectOption('beer');
+    if (lang === 'en' && (width === 390 || width === 1280)) {
+      // 176.25 mL of pure alcohol is 7.05 beers, displayed as 7.1 either way.
+      await fill(250, 4.7, 15);
+      await act(add);
+      await check('15 servings in one row', 176.25, 176.25);
+      await act(remove);
+      await fill(250, 4.7);
+      for (let i = 0; i < 15; i++) await act(add);
+      await check('15 servings in separate rows', 11.75, 176.25);
+      for (let i = 0; i < 15; i++) await act(remove);
+    }
     for (const q of [1, 2, 3]) {
       await fill(330, 0.5, q);
       await check('330/0.5 x' + q, 1.65 * q);

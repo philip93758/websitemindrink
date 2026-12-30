@@ -365,6 +365,19 @@ function unroundedAlcoholGrams({ volumeMl, abvPercent, quantity }) {
   return volumeMl * (abvPercent / 100) * ETHANOL_DENSITY_G_PER_ML * quantity;
 }
 
+function sumAlcoholGrams(rows) {
+  // Kahan summation keeps repeated additions from shifting a half-tenth tie.
+  let total = 0;
+  let compensation = 0;
+  for (const row of rows) {
+    const grams = unroundedAlcoholGrams(row) - compensation;
+    const next = total + grams;
+    compensation = (next - total) - grams;
+    total = next;
+  }
+  return total;
+}
+
 function fillEquivalentCards(prefix, alcoholGrams, positive) {
   const container = document.getElementById(prefix + 'equivalent-container');
   if (!container) return;
@@ -533,7 +546,7 @@ function renderTotalTotals(totals) {
   }
 
   const positive = calculatorState.totalRows.some(row => row.abvPercent > 0);
-  const totalGrams = calculatorState.totalRows.reduce((sum, row) => sum + unroundedAlcoholGrams(row), 0);
+  const totalGrams = sumAlcoholGrams(calculatorState.totalRows);
   if (totals.isValid) {
     setUnit('total-global', totals.totalGlobalStandardDrinks, positive);
     setUnit('total-italian', totals.totalReferenceUnits, positive);
