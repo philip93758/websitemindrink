@@ -128,9 +128,17 @@ export function calculateAlcoholCalories(alcoholGrams) {
   return alcoholGrams * ALCOHOL_KCAL_PER_GRAM;
 }
 
+// Splitting a serving can move an exact half-tenth just below the midpoint
+// in binary arithmetic. Correct only machine-scale error at the final rounding.
+function roundEquivalent(grams, servingGrams) {
+  const tenths = (grams / servingGrams) * 10;
+  const midpoint = Math.floor(tenths) + 0.5;
+  const atMidpoint = Math.abs(tenths - midpoint) <= 2 * Number.EPSILON * Math.abs(tenths);
+  return Math.round(atMidpoint ? midpoint : tenths) / 10;
+}
+
 /**
  * Calculate equivalent drinks based on pure alcohol grams
- * Baseline: 500ml beer at 5% ABV = 19.725g alcohol, 750ml wine at 12% ABV = 70.236g alcohol
  * @param {number} alcoholGrams - Total pure alcohol grams
  * @returns {Object} - Equivalent counts
  */
@@ -138,12 +146,9 @@ export function calculateEquivalents(alcoholGrams) {
   if (alcoholGrams === null || alcoholGrams === undefined) {
     return { beer500mlAt5Percent: null, wine750mlAt12Percent: null };
   }
-  const beerBaselineGrams = 500 * 0.05 * 0.789;
-  const wineBaselineGrams = 750 * 0.12 * 0.789;
-
   return {
-    beer500mlAt5Percent: roundValue(alcoholGrams / beerBaselineGrams, 1),
-    wine750mlAt12Percent: roundValue(alcoholGrams / wineBaselineGrams, 1),
+    beer500mlAt5Percent: roundEquivalent(alcoholGrams, calculateAlcoholGrams(500, 5)),
+    wine750mlAt12Percent: roundEquivalent(alcoholGrams, calculateAlcoholGrams(750, 12)),
   };
 }
 

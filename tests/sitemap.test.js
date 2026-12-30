@@ -61,6 +61,18 @@ test('keeps sitemap lastmod values synchronized with page sources', () => {
   assert.equal(output, sitemapText);
 });
 
+test('French question-mark spacing preserves lastmod without hiding editorial changes', () => {
+  const file = 'fr/science/egypt-drinking-with-the-gods.html';
+  const diff = [
+    'diff --git a/' + file + ' b/' + file,
+    '-<p>Le culte ?</p>',
+    '+<p>Le culte\u202f?</p>',
+  ].join('\n');
+  assert.deepEqual([...significantPathsFromDiff(diff)], []);
+  assert.deepEqual([...significantPathsFromDiff(diff.replace('+<p>Le', '+<p>Quel'))], [file]);
+  assert.deepEqual([...significantPathsFromDiff(diff + '\n+<p>Suite.</p>')], [file]);
+});
+
 test('analytics loader cache changes alone are not significant sitemap modifications', () => {
   const diff = [
     'diff --git a/index.html b/index.html', '--- a/index.html', '+++ b/index.html', '@@ -1 +1 @@',

@@ -4,7 +4,7 @@ import {
   calculateEquivalents,
   calculateTotals,
   validateCalculatorDraft,
-} from '/shared/alcohol/formulas.js?v=calculator-20261209';
+} from '/shared/alcohol/formulas.js?v=calculator-20261230b';
 import {
   ETHANOL_DENSITY_G_PER_ML,
   GLOBAL_STANDARD_DRINK_GRAMS,

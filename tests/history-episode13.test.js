@@ -14,7 +14,8 @@ const hash = text => createHash('sha256').update(text).digest('hex');
 const schemas = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
 const decode = text => text.replaceAll('&quot;', '"').replaceAll('&gt;', '>').replaceAll('&lt;', '<').replaceAll('&amp;', '&');
 function markdownInline(html) {
-  return decode(html.replace(/<a class="citation"[^>]+>(\[\d+\])<\/a>/g, '$1')
+  // Reverse the renderer's narrow nonbreaking space for the original Markdown hash.
+  return decode(html.replaceAll('\u202f?', ' ?').replace(/<a class="citation"[^>]+>(\[\d+\])<\/a>/g, '$1')
     .replace(/<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, '[$2]($1)')
     .replaceAll('<em>', '*').replaceAll('</em>', '*').replaceAll('<strong>', '**').replaceAll('</strong>', '**'));
 }
@@ -148,6 +149,12 @@ test('Egypt importer preserves selected paragraph/image order and rejects incomp
   assert.throws(() => parseEpisode13(marked.replace('section:desirable-life', 'section:unknown'), 'fr'));
   assert.throws(() => parseEpisode13(fixture(), 'xx'));
   assert.deepEqual(parseEpisode13(fixture().replaceAll('\n', '\r\n'), 'en'), parsed);
+});
+
+test('Egypt keeps French question marks with the preceding word without changing URLs', () => {
+  assert.equal(episode13Inline('Le culte ? [Source](https://example.org/?q=1)', 'fr'),
+    'Le culte\u202f? <a href="https://example.org/?q=1" rel="noopener noreferrer">Source</a>');
+  assert.equal(episode13Inline('Example ?', 'en'), 'Example ?');
 });
 
 test('Egypt inline links preserve balanced URLs, emphasis and reference fragments', () => {

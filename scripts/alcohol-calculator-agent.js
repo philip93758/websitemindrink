@@ -9,7 +9,7 @@ async function register() {
   try {
     const context = document.modelContext;
     if (typeof context?.registerTool !== 'function') return;
-    const { inputSchema, calculateAlcoholUnits } = await import('/shared/alcohol/agent-contract.js?v=calculator-20261229b');
+    const { inputSchema, calculateAlcoholUnits } = await import('/shared/alcohol/agent-contract.js?v=calculator-20261230b');
     if (signal.aborted) return;
     await context.registerTool({
       name: 'calculate_alcohol_units',

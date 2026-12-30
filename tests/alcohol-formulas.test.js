@@ -184,6 +184,29 @@ describe('alcohol formulas', () => {
     assert.equal(equivalents.wine750mlAt12Percent, 1.0);
   });
 
+  it('rounds the same 43.75 mL of alcohol to 1.8 beers however the wine is split', () => {
+    for (const grams of [
+      calculateAlcoholGrams(175, 12) + calculateAlcoholGrams(175, 13),
+      calculateAlcoholGrams(350, 12.5),
+      2 * calculateAlcoholGrams(175, 12.5),
+    ]) {
+      assert.deepEqual(calculateEquivalents(grams), { beer500mlAt5Percent: 1.8, wine750mlAt12Percent: 0.5 });
+    }
+  });
+
+  it('rounds half-tenths up without rounding nearby values or small amounts prematurely', () => {
+    for (const [grams, field, below, at] of [
+      [34.51875, 'beer500mlAt5Percent', 1.7, 1.8],
+      [3.5505, 'wine750mlAt12Percent', 0, 0.1],
+    ]) {
+      assert.equal(calculateEquivalents(grams - 1e-10)[field], below);
+      assert.equal(calculateEquivalents(grams)[field], at);
+      assert.equal(calculateEquivalents(grams + 1e-10)[field], at);
+      assert.equal(calculateEquivalents(0)[field], 0);
+      assert.equal(calculateEquivalents(0.001)[field], 0);
+    }
+  });
+
   it('returns null equivalents for null input', () => {
     const equivalents = calculateEquivalents(null);
     assert.equal(equivalents.beer500mlAt5Percent, null);

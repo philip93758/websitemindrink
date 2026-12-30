@@ -386,6 +386,18 @@ async function checkNativeHomepageZoom() {
         assert.equal(await page.locator('.history-copy h3').count(), 9);
         assert.equal(await page.locator('.history-references li').count(), 16);
         assert.equal(await page.locator('figure').count(), 5);
+        if (locale === 'fr') {
+          const intro = page.locator('main p').filter({ hasText: /dans le culte\s\?/ });
+          const lines = await intro.evaluate(async p => {
+            await document.fonts.ready;
+            const text = p.lastChild;
+            const range = document.createRange();
+            range.setStart(text, text.data.lastIndexOf('culte'));
+            range.setEnd(text, text.length);
+            return range.getClientRects().length;
+          });
+          assert.equal(lines, 1, 'French question mark must stay with the preceding word');
+        }
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth<=innerWidth+1));
         if (width < 768) await page.locator('.menu-toggle').click();
         await page.locator('.language-toggle').click();

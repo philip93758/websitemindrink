@@ -68,6 +68,8 @@ export function loadEpisode13Handoff(sourceDirectory) {
 }
 
 function plain(text, locale, citations) {
+  // French punctuation stays with its word, including at a line break.
+  if (locale === 'fr') text = text.replaceAll(' ?', '\u202f?');
   let html = escapeHtml(text).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
   if (html.includes('*')) throw new Error(`Unbalanced emphasis in ${locale}: ${text.slice(0, 80)}`);
   const citation = (number, label) => `<a class="citation" href="#ref-${number}" aria-label="${EPISODE13_LOCALES[locale].reference} ${number}">${label}</a>`;

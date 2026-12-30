@@ -340,16 +340,18 @@ async function run(setup, lang, [width, height], mode) {
     assert.equal(await l('#selected-grams').innerText(), pretty(17.9));
     assert.equal(await l('#total-grams').innerText(), pretty(16.6));
     await act(add);
-    // The beer equivalent is exactly on a rounding boundary. Check which result
-    // is illustrated independently of how the formula engine rounds that tie.
-    assert.ok(await l('#equivalent-container').isHidden());
-    assert.ok(await l('#total-equivalent-container').isVisible());
-    assert.equal(await l('#total-equivalent-wine').innerText(), pretty(0.5));
+    // 43.75 mL of alcohol is exactly 1.75 beers, the same as a single 350 mL glass.
+    await check('two glasses saved', 22.75, 43.75);
     assert.equal(await l('#total-grams').innerText(), pretty(34.5));
     await l(remove).last().click();
     await check('first glass remains', 22.75, 21);
     await act(remove);
     await check('live draft restored', 22.75);
+    await fill(350, 12.5);
+    await check('equivalent single glass', 43.75);
+    await act(add);
+    await check('equivalent single glass saved', 43.75, 43.75);
+    await act(remove);
     await fill(5000, 100, 100);
     await check('maximum standalone', 500000);
     await fill(750, 12);

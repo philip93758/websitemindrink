@@ -105,6 +105,9 @@ export function significantPathsFromDiff(diff) {
   let added = [], removed = [];
   function finishFile() {
     if (!path || !(added.length || removed.length)) return;
+    // French question-mark spacing alone is typography, not a content update.
+    if (path.startsWith('fr/') && path.endsWith('.html') && added.length === removed.length
+      && added.every((line, i) => line.replaceAll('\u202f?', ' ?') === removed[i])) return;
     // The edition-specific message lives in HTML. Adding its optional lookup
     // alone leaves every calculator without that attribute unchanged.
     if (path === 'scripts/alcohol-unit-calculator.js' && removed.length === 1 && added.length === 1
